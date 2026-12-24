@@ -1,0 +1,2141 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LA Galaxy [LA] • Sitio Oficial 2026</title>
+  <link id="dynamic-favicon" rel="icon" type="image/svg+xml" href="img/asset_1.webp">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display (editorial serif italic) & Inter / Montserrat -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Montserrat:wght@600;700;800;900&amp;family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,700&amp;display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            la: {
+              deep: '#001F54',
+              navy: '#00245D',
+              dark: '#040E21',
+              steel: '#0A4F8B',
+              gold: '#FFD200',
+              goldMid: '#FFC700',
+              goldDark: '#E5A100',
+              goldDeep: '#D99500',
+              white: '#FFFFFF'
+            }
+          },
+          fontFamily: {
+            serifEdit: ['"Playfair Display"', 'Georgia', 'serif'],
+            display: ['"Montserrat"', 'sans-serif'],
+            sans: ['"Inter"', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      background-color: #040E21;
+      color: #FFFFFF;
+      background-image:
+        radial-gradient(circle at 15% 8%, rgba(10, 79, 139, 0.28) 0%, transparent 45%),
+        radial-gradient(circle at 85% 15%, rgba(255, 210, 0, 0.10) 0%, transparent 40%),
+        repeating-linear-gradient(
+          -45deg,
+          rgba(255, 255, 255, 0.014) 0px,
+          rgba(255, 255, 255, 0.014) 1px,
+          transparent 1px,
+          transparent 8px
+        );
+      overflow-x: hidden;
+    }
+
+    /* Marquee Ticker */
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .ticker-track {
+      display: flex;
+      width: max-content;
+      animation: tickerMove 36s linear infinite;
+    }
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    /* Hero jersey mesh background */
+    .hero-mesh {
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(255, 210, 0, 0.13) 0%, transparent 45%),
+        repeating-radial-gradient(circle at 0 0, rgba(255, 255, 255, 0.025) 0, rgba(255, 255, 255, 0.025) 1px, transparent 1px, transparent 5px),
+        linear-gradient(135deg, #001F54 0%, #00245D 55%, #040E21 100%);
+    }
+
+    /* Premium Club Card */
+    .la-card {
+      background: linear-gradient(160deg, rgba(0, 36, 93, 0.62) 0%, rgba(4, 14, 33, 0.96) 100%);
+      border: 1px solid rgba(255, 210, 0, 0.28);
+      box-shadow: 0 12px 30px -12px rgba(0, 0, 0, 0.78);
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .la-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 210, 0, 0.85);
+      box-shadow: 0 18px 36px -12px rgba(255, 210, 0, 0.18);
+    }
+
+    /* 4:5 Flyer Poster Frame */
+    .flyer-frame {
+      aspect-ratio: 4 / 5;
+      position: relative;
+      overflow: hidden;
+      border-radius: 1rem;
+      border: 1px solid rgba(255, 210, 0, 0.45);
+      box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.85);
+      background: #040E21;
+    }
+
+    /* Haxball avatar disc */
+    .hax-disc {
+      background: radial-gradient(circle at 30% 30%, #0A4F8B 0%, #001F54 78%);
+      border: 2.5px solid #FFD200;
+      box-shadow: 0 0 0 2px #040E21, inset 0 2px 6px rgba(255, 255, 255, 0.15);
+    }
+
+    /* Vertical tactical pitch */
+    .tactical-pitch {
+      background:
+        radial-gradient(circle at 50% 50%, rgba(255, 255, 255, 0.05) 0%, transparent 55%),
+        repeating-linear-gradient(
+          0deg,
+          #082A2F 0px,
+          #082A2F 40px,
+          #0A3339 40px,
+          #0A3339 80px
+        );
+      border: 2px solid rgba(255, 210, 0, 0.55);
+      box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.65), 0 18px 36px -12px rgba(0, 0, 0, 0.8);
+    }
+
+    /* SPA views */
+    .spa-view { display: none; animation: fadeIn 0.24s ease forwards; }
+    .spa-view.active { display: block; }
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Custom scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #040E21; }
+    ::-webkit-scrollbar-thumb { background: #0A4F8B; border-radius: 999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #FFD200; }
+  </style>
+<style>*, ::before, ::after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / 0.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/* ! tailwindcss v3.4.17 | MIT License | https://tailwindcss.com */*,::after,::before{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}::after,::before{--tw-content:''}:host,html{line-height:1.5;-webkit-text-size-adjust:100%;-moz-tab-size:4;tab-size:4;font-family:"Inter", sans-serif;font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}hr{height:0;color:inherit;border-top-width:1px}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;font-feature-settings:normal;font-variation-settings:normal;font-size:1em}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{text-indent:0;border-color:inherit;border-collapse:collapse}button,input,optgroup,select,textarea{font-family:inherit;font-feature-settings:inherit;font-variation-settings:inherit;font-size:100%;font-weight:inherit;line-height:inherit;letter-spacing:inherit;color:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0;padding:0}legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::placeholder,textarea::placeholder{opacity:1;color:#9ca3af}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{max-width:100%;height:auto}[hidden]:where(:not([hidden=until-found])){display:none}.pointer-events-none{pointer-events:none}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.sticky{position:sticky}.inset-0{inset:0px}.-bottom-16{bottom:-4rem}.-right-12{right:-3rem}.bottom-6{bottom:1.5rem}.right-3{right:0.75rem}.right-4{right:1rem}.right-6{right:1.5rem}.top-0{top:0px}.top-3{top:0.75rem}.top-4{top:1rem}.z-10{z-index:10}.z-30{z-index:30}.z-40{z-index:40}.z-50{z-index:50}.col-span-2{grid-column:span 2 / span 2}.mx-auto{margin-left:auto;margin-right:auto}.my-0\.5{margin-top:0.125rem;margin-bottom:0.125rem}.my-1{margin-top:0.25rem;margin-bottom:0.25rem}.my-2{margin-top:0.5rem;margin-bottom:0.5rem}.mb-1{margin-bottom:0.25rem}.mb-2{margin-bottom:0.5rem}.mb-6{margin-bottom:1.5rem}.ml-2{margin-left:0.5rem}.mt-0\.5{margin-top:0.125rem}.mt-1{margin-top:0.25rem}.mt-16{margin-top:4rem}.mt-2{margin-top:0.5rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.grid{display:grid}.hidden{display:none}.h-10{height:2.5rem}.h-12{height:3rem}.h-16{height:4rem}.h-20{height:5rem}.h-44{height:11rem}.h-6{height:1.5rem}.h-9{height:2.25rem}.h-96{height:24rem}.h-1\.5{height:0.375rem}.h-14{height:3.5rem}.h-24{height:6rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-auto{height:auto}.h-full{height:100%}.max-h-\[90vh\]{max-height:90vh}.max-h-\[92vh\]{max-height:92vh}.max-h-\[95vh\]{max-height:95vh}.min-h-\[400px\]{min-height:400px}.min-h-screen{min-height:100vh}.w-11{width:2.75rem}.w-16{width:4rem}.w-40{width:10rem}.w-6{width:1.5rem}.w-80{width:20rem}.w-9{width:2.25rem}.w-full{width:100%}.w-1\/2{width:50%}.w-12{width:3rem}.w-14{width:3.5rem}.w-7{width:1.75rem}.min-w-0{min-width:0px}.max-w-2xl{max-width:42rem}.max-w-4xl{max-width:56rem}.max-w-7xl{max-width:80rem}.max-w-\[360px\]{max-width:360px}.max-w-lg{max-width:32rem}.max-w-md{max-width:28rem}.max-w-xl{max-width:36rem}.max-w-sm{max-width:24rem}.flex-1{flex:1 1 0%}.flex-shrink-0{flex-shrink:0}.flex-grow{flex-grow:1}.translate-y-20{--tw-translate-y:5rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.translate-y-0{--tw-translate-y:0px;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-rotate-6{--tw-rotate:-6deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.rotate-6{--tw-rotate:6deg;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.transform{transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.select-none{-webkit-user-select:none;user-select:none}.resize-none{resize:none}.grid-cols-1{grid-template-columns:repeat(1, minmax(0, 1fr))}.grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-end{align-items:flex-end}.items-center{align-items:center}.items-stretch{align-items:stretch}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:0.25rem}.gap-2{gap:0.5rem}.gap-3{gap:0.75rem}.gap-4{gap:1rem}.gap-5{gap:1.25rem}.gap-6{gap:1.5rem}.gap-8{gap:2rem}.gap-1\.5{gap:0.375rem}.space-y-1 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.25rem * var(--tw-space-y-reverse))}.space-y-10 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2.5rem * var(--tw-space-y-reverse))}.space-y-2 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.5rem * var(--tw-space-y-reverse))}.space-y-3 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.75rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.75rem * var(--tw-space-y-reverse))}.space-y-4 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1rem * var(--tw-space-y-reverse))}.space-y-5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.25rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.25rem * var(--tw-space-y-reverse))}.space-y-6 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(1.5rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(1.5rem * var(--tw-space-y-reverse))}.space-y-8 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(2rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(2rem * var(--tw-space-y-reverse))}.space-y-1\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.375rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.375rem * var(--tw-space-y-reverse))}.space-y-2\.5 > :not([hidden]) ~ :not([hidden]){--tw-space-y-reverse:0;margin-top:calc(0.625rem * calc(1 - var(--tw-space-y-reverse)));margin-bottom:calc(0.625rem * var(--tw-space-y-reverse))}.divide-y > :not([hidden]) ~ :not([hidden]){--tw-divide-y-reverse:0;border-top-width:calc(1px * calc(1 - var(--tw-divide-y-reverse)));border-bottom-width:calc(1px * var(--tw-divide-y-reverse))}.divide-white\/10 > :not([hidden]) ~ :not([hidden]){border-color:rgb(255 255 255 / 0.1)}.self-start{align-self:flex-start}.overflow-hidden{overflow:hidden}.overflow-x-auto{overflow-x:auto}.overflow-y-auto{overflow-y:auto}.scroll-smooth{scroll-behavior:smooth}.truncate{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.whitespace-nowrap{white-space:nowrap}.whitespace-pre-wrap{white-space:pre-wrap}.rounded{border-radius:0.25rem}.rounded-2xl{border-radius:1rem}.rounded-3xl{border-radius:1.5rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:0.5rem}.rounded-xl{border-radius:0.75rem}.rounded-md{border-radius:0.375rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-t{border-top-width:1px}.border-dashed{border-style:dashed}.border-la-gold\/25{border-color:rgb(255 210 0 / 0.25)}.border-la-gold\/30{border-color:rgb(255 210 0 / 0.3)}.border-la-gold\/35{border-color:rgb(255 210 0 / 0.35)}.border-la-gold\/40{border-color:rgb(255 210 0 / 0.4)}.border-la-gold\/45{border-color:rgb(255 210 0 / 0.45)}.border-la-gold\/50{border-color:rgb(255 210 0 / 0.5)}.border-la-gold\/55{border-color:rgb(255 210 0 / 0.55)}.border-la-gold\/60{border-color:rgb(255 210 0 / 0.6)}.border-la-goldDark{--tw-border-opacity:1;border-color:rgb(229 161 0 / var(--tw-border-opacity, 1))}.border-transparent{border-color:transparent}.border-white\/10{border-color:rgb(255 255 255 / 0.1)}.border-white\/15{border-color:rgb(255 255 255 / 0.15)}.border-white\/20{border-color:rgb(255 255 255 / 0.2)}.border-white\/25{border-color:rgb(255 255 255 / 0.25)}.border-la-gold{--tw-border-opacity:1;border-color:rgb(255 210 0 / var(--tw-border-opacity, 1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255 / var(--tw-border-opacity, 1))}.bg-black\/80{background-color:rgb(0 0 0 / 0.8)}.bg-black\/85{background-color:rgb(0 0 0 / 0.85)}.bg-emerald-500\/20{background-color:rgb(16 185 129 / 0.2)}.bg-la-dark{--tw-bg-opacity:1;background-color:rgb(4 14 33 / var(--tw-bg-opacity, 1))}.bg-la-dark\/80{background-color:rgb(4 14 33 / 0.8)}.bg-la-deep{--tw-bg-opacity:1;background-color:rgb(0 31 84 / var(--tw-bg-opacity, 1))}.bg-la-deep\/40{background-color:rgb(0 31 84 / 0.4)}.bg-la-deep\/80{background-color:rgb(0 31 84 / 0.8)}.bg-la-deep\/95{background-color:rgb(0 31 84 / 0.95)}.bg-la-gold{--tw-bg-opacity:1;background-color:rgb(255 210 0 / var(--tw-bg-opacity, 1))}.bg-la-navy{--tw-bg-opacity:1;background-color:rgb(0 36 93 / var(--tw-bg-opacity, 1))}.bg-la-steel{--tw-bg-opacity:1;background-color:rgb(10 79 139 / var(--tw-bg-opacity, 1))}.bg-slate-700{--tw-bg-opacity:1;background-color:rgb(51 65 85 / var(--tw-bg-opacity, 1))}.bg-white\/5{background-color:rgb(255 255 255 / 0.05)}.bg-\[\#001F54\]{--tw-bg-opacity:1;background-color:rgb(0 31 84 / var(--tw-bg-opacity, 1))}.bg-\[\#081A38\]\/90{background-color:rgb(8 26 56 / 0.9)}.bg-black\/45{background-color:rgb(0 0 0 / 0.45)}.bg-black\/50{background-color:rgb(0 0 0 / 0.5)}.bg-black\/60{background-color:rgb(0 0 0 / 0.6)}.bg-emerald-400{--tw-bg-opacity:1;background-color:rgb(52 211 153 / var(--tw-bg-opacity, 1))}.bg-la-gold\/20{background-color:rgb(255 210 0 / 0.2)}.bg-red-700{--tw-bg-opacity:1;background-color:rgb(185 28 28 / var(--tw-bg-opacity, 1))}.bg-red-900{--tw-bg-opacity:1;background-color:rgb(127 29 29 / var(--tw-bg-opacity, 1))}.bg-la-gold\/10{background-color:rgb(255 210 0 / 0.1)}.bg-gradient-to-b{background-image:linear-gradient(to bottom, var(--tw-gradient-stops))}.from-\[\#04142E\]{--tw-gradient-from:#04142E var(--tw-gradient-from-position);--tw-gradient-to:rgb(4 20 46 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.from-\[\#1A1405\]{--tw-gradient-from:#1A1405 var(--tw-gradient-from-position);--tw-gradient-to:rgb(26 20 5 / 0) var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), var(--tw-gradient-to)}.via-\[\#00245D\]{--tw-gradient-to:rgb(0 36 93 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #00245D var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#050C1B\]{--tw-gradient-to:rgb(5 12 27 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #050C1B var(--tw-gradient-via-position), var(--tw-gradient-to)}.via-\[\#090B10\]{--tw-gradient-to:rgb(9 11 16 / 0)  var(--tw-gradient-to-position);--tw-gradient-stops:var(--tw-gradient-from), #090B10 var(--tw-gradient-via-position), var(--tw-gradient-to)}.to-\[\#020A18\]{--tw-gradient-to:#020A18 var(--tw-gradient-to-position)}.to-\[\#1A1405\]{--tw-gradient-to:#1A1405 var(--tw-gradient-to-position)}.object-contain{object-fit:contain}.object-cover{object-fit:cover}.p-2{padding:0.5rem}.p-3{padding:0.75rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.p-1{padding:0.25rem}.p-2\.5{padding:0.625rem}.px-2{padding-left:0.5rem;padding-right:0.5rem}.px-2\.5{padding-left:0.625rem;padding-right:0.625rem}.px-3{padding-left:0.75rem;padding-right:0.75rem}.px-3\.5{padding-left:0.875rem;padding-right:0.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0\.5{padding-top:0.125rem;padding-bottom:0.125rem}.py-1\.5{padding-top:0.375rem;padding-bottom:0.375rem}.py-2{padding-top:0.5rem;padding-bottom:0.5rem}.py-2\.5{padding-top:0.625rem;padding-bottom:0.625rem}.py-3{padding-top:0.75rem;padding-bottom:0.75rem}.py-4{padding-top:1rem;padding-bottom:1rem}.py-6{padding-top:1.5rem;padding-bottom:1.5rem}.py-8{padding-top:2rem;padding-bottom:2rem}.px-0\.5{padding-left:0.125rem;padding-right:0.125rem}.px-1{padding-left:0.25rem;padding-right:0.25rem}.px-1\.5{padding-left:0.375rem;padding-right:0.375rem}.px-10{padding-left:2.5rem;padding-right:2.5rem}.px-6{padding-left:1.5rem;padding-right:1.5rem}.py-1{padding-top:0.25rem;padding-bottom:0.25rem}.pb-3{padding-bottom:0.75rem}.pb-4{padding-bottom:1rem}.pr-8{padding-right:2rem}.pt-2{padding-top:0.5rem}.pt-4{padding-top:1rem}.pt-1{padding-top:0.25rem}.text-left{text-align:left}.text-center{text-align:center}.font-display{font-family:"Montserrat", sans-serif}.font-mono{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace}.font-sans{font-family:"Inter", sans-serif}.font-serifEdit{font-family:"Playfair Display", Georgia, serif}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:0.875rem;line-height:1.25rem}.text-xl{font-size:1.25rem;line-height:1.75rem}.text-xs{font-size:0.75rem;line-height:1rem}.text-\[6\.5px\]{font-size:6.5px}.text-\[6px\]{font-size:6px}.text-\[7px\]{font-size:7px}.text-\[8px\]{font-size:8px}.text-\[9px\]{font-size:9px}.font-black{font-weight:900}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.italic{font-style:italic}.leading-none{line-height:1}.leading-snug{line-height:1.375}.leading-tight{line-height:1.25}.tracking-\[0\.22em\]{letter-spacing:0.22em}.tracking-\[0\.2em\]{letter-spacing:0.2em}.tracking-\[0\.35em\]{letter-spacing:0.35em}.tracking-normal{letter-spacing:0em}.tracking-tight{letter-spacing:-0.025em}.tracking-wide{letter-spacing:0.025em}.tracking-wider{letter-spacing:0.05em}.tracking-widest{letter-spacing:0.1em}.text-amber-300{--tw-text-opacity:1;color:rgb(252 211 77 / var(--tw-text-opacity, 1))}.text-emerald-300{--tw-text-opacity:1;color:rgb(110 231 183 / var(--tw-text-opacity, 1))}.text-la-deep{--tw-text-opacity:1;color:rgb(0 31 84 / var(--tw-text-opacity, 1))}.text-la-gold{--tw-text-opacity:1;color:rgb(255 210 0 / var(--tw-text-opacity, 1))}.text-slate-100{--tw-text-opacity:1;color:rgb(241 245 249 / var(--tw-text-opacity, 1))}.text-slate-200{--tw-text-opacity:1;color:rgb(226 232 240 / var(--tw-text-opacity, 1))}.text-slate-200\/90{color:rgb(226 232 240 / 0.9)}.text-slate-300{--tw-text-opacity:1;color:rgb(203 213 225 / var(--tw-text-opacity, 1))}.text-slate-400{--tw-text-opacity:1;color:rgb(148 163 184 / var(--tw-text-opacity, 1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.text-red-500{--tw-text-opacity:1;color:rgb(239 68 68 / var(--tw-text-opacity, 1))}.text-emerald-400{--tw-text-opacity:1;color:rgb(52 211 153 / var(--tw-text-opacity, 1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.placeholder-slate-400::placeholder{--tw-placeholder-opacity:1;color:rgb(148 163 184 / var(--tw-placeholder-opacity, 1))}.opacity-0{opacity:0}.opacity-\[0\.07\]{opacity:0.07}.opacity-100{opacity:1}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgb(0 0 0 / 0.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color), 0 4px 6px -4px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow{--tw-shadow:0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1);--tw-shadow-colored:0 1px 3px 0 var(--tw-shadow-color), 0 1px 2px -1px var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow, 0 0 #0000), var(--tw-ring-shadow, 0 0 #0000), var(--tw-shadow)}.shadow-la-gold\/20{--tw-shadow-color:rgb(255 210 0 / 0.2);--tw-shadow:var(--tw-shadow-colored)}.shadow-la-gold\/25{--tw-shadow-color:rgb(255 210 0 / 0.25);--tw-shadow:var(--tw-shadow-colored)}.drop-shadow-\[0_14px_30px_rgba\(255\2c 210\2c 0\2c 0\.28\)\]{--tw-drop-shadow:drop-shadow(0 14px 30px rgba(255,210,0,0.28));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.drop-shadow-\[0_24px_38px_rgba\(0\2c 0\2c 0\2c 0\.8\)\]{--tw-drop-shadow:drop-shadow(0 24px 38px rgba(0,0,0,0.8));filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur-md{--tw-backdrop-blur:blur(12px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px);-webkit-backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia);backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.transition-all{transition-property:all;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-colors{transition-property:color, background-color, border-color, fill, stroke, -webkit-text-decoration-color;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke;transition-property:color, background-color, border-color, text-decoration-color, fill, stroke, -webkit-text-decoration-color;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.transition-transform{transition-property:transform;transition-timing-function:cubic-bezier(0.4, 0, 0.2, 1);transition-duration:150ms}.duration-200{transition-duration:200ms}.duration-300{transition-duration:300ms}.hover\:-translate-y-0\.5:hover{--tw-translate-y:-0.125rem;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:scale-\[1\.02\]:hover{--tw-scale-x:1.02;--tw-scale-y:1.02;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.hover\:border-la-gold:hover{--tw-border-opacity:1;border-color:rgb(255 210 0 / var(--tw-border-opacity, 1))}.hover\:bg-la-gold:hover{--tw-bg-opacity:1;background-color:rgb(255 210 0 / var(--tw-bg-opacity, 1))}.hover\:bg-la-goldMid:hover{--tw-bg-opacity:1;background-color:rgb(255 199 0 / var(--tw-bg-opacity, 1))}.hover\:bg-la-navy:hover{--tw-bg-opacity:1;background-color:rgb(0 36 93 / var(--tw-bg-opacity, 1))}.hover\:bg-rose-900\/50:hover{background-color:rgb(136 19 55 / 0.5)}.hover\:bg-white\/5:hover{background-color:rgb(255 255 255 / 0.05)}.hover\:text-la-deep:hover{--tw-text-opacity:1;color:rgb(0 31 84 / var(--tw-text-opacity, 1))}.hover\:text-la-gold:hover{--tw-text-opacity:1;color:rgb(255 210 0 / var(--tw-text-opacity, 1))}.hover\:text-white:hover{--tw-text-opacity:1;color:rgb(255 255 255 / var(--tw-text-opacity, 1))}.hover\:underline:hover{-webkit-text-decoration-line:underline;text-decoration-line:underline}.focus\:border-la-gold:focus{--tw-border-opacity:1;border-color:rgb(255 210 0 / var(--tw-border-opacity, 1))}.focus\:outline-none:focus{outline:2px solid transparent;outline-offset:2px}.group:hover .group-hover\:scale-105{--tw-scale-x:1.05;--tw-scale-y:1.05;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.group:hover .group-hover\:scale-110{--tw-scale-x:1.1;--tw-scale-y:1.1;transform:translate(var(--tw-translate-x), var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}@media (min-width: 640px){.sm\:h-56{height:14rem}.sm\:w-48{width:12rem}.sm\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-5{gap:1.25rem}.sm\:p-10{padding:2.5rem}.sm\:p-8{padding:2rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:text-left{text-align:left}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-\[13px\]{font-size:13px}.sm\:text-base{font-size:1rem;line-height:1.5rem}.sm\:text-sm{font-size:0.875rem;line-height:1.25rem}}@media (min-width: 768px){.md\:mx-0{margin-left:0px;margin-right:0px}.md\:h-14{height:3.5rem}.md\:h-20{height:5rem}.md\:h-64{height:16rem}.md\:w-12{width:3rem}.md\:w-56{width:14rem}.md\:grid-cols-2{grid-template-columns:repeat(2, minmax(0, 1fr))}.md\:flex-row{flex-direction:row}.md\:items-end{align-items:flex-end}.md\:justify-start{justify-content:flex-start}.md\:gap-12{gap:3rem}.md\:self-auto{align-self:auto}.md\:p-14{padding:3.5rem}.md\:py-10{padding-top:2.5rem;padding-bottom:2.5rem}.md\:text-left{text-align:left}.md\:text-2xl{font-size:1.5rem;line-height:2rem}.md\:text-4xl{font-size:2.25rem;line-height:2.5rem}.md\:text-6xl{font-size:3.75rem;line-height:1}.md\:text-lg{font-size:1.125rem;line-height:1.75rem}}@media (min-width: 1024px){.lg\:col-span-5{grid-column:span 5 / span 5}.lg\:col-span-7{grid-column:span 7 / span 7}.lg\:grid-cols-12{grid-template-columns:repeat(12, minmax(0, 1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3, minmax(0, 1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4, minmax(0, 1fr))}.lg\:flex-row{flex-direction:row}.lg\:items-center{align-items:center}.lg\:px-8{padding-left:2rem;padding-right:2rem}}@media (min-width: 1280px){.xl\:flex{display:flex}.xl\:hidden{display:none}}</style><script>window.__EMBEDDED_ASSETS__ = {"image_1e8992.jpg":"img/asset_2.png","image_1e8971.jpg":"img/asset_3.png","image_1e8912.jpg":"img/asset_4.webp","image_1e892c.jpg":"img/asset_5.png","image_1e8935.jpg":"img/asset_6.jpg","image_1e896d.jpg":"img/asset_7.png","image_1e894f.jpg":"img/asset_8.png","image_1e8930.jpg":"img/asset_9.png","logo":"img/asset_10.webp"};</script></head>
+<body class="font-sans antialiased min-h-screen flex flex-col">
+
+  <!-- ==================== 1. MARQUEE TICKER SUPERIOR ==================== -->
+  <div class="bg-la-gold text-la-deep font-display font-extrabold text-xs sm:text-[13px] tracking-wider uppercase overflow-hidden py-1.5 border-b border-la-goldDark">
+    <div class="ticker-track">
+      <div class="flex items-center gap-8 pr-8 whitespace-nowrap">
+        <span>🏆 CAMPEONES COPA DE VERANO 2K26 (5-4 vs Colo-Colo)</span>
+        <span>•</span>
+        <span>🔥 ACH #REBIRTH FECHA 1: Victoria 5-2 vs Los Peligrosos FC (MVP: 17.5)</span>
+        <span>•</span>
+        <span>⚡ 2K AMERICA CUP (AHPL T8): 4-1 Oficial (4-4 en cancha) vs Instituto (Figura: xzen)</span>
+        <span>•</span>
+        <span>🎄 PLANTEL LIBRE POR NAVIDAD HASTA EL SÁBADO 26 DE DICIEMBRE</span>
+      </div>
+      <div class="flex items-center gap-8 pr-8 whitespace-nowrap" aria-hidden="true">
+        <span>🏆 CAMPEONES COPA DE VERANO 2K26 (5-4 vs Colo-Colo)</span>
+        <span>•</span>
+        <span>🔥 ACH #REBIRTH FECHA 1: Victoria 5-2 vs Los Peligrosos FC (MVP: 17.5)</span>
+        <span>•</span>
+        <span>⚡ 2K AMERICA CUP (AHPL T8): 4-1 Oficial (4-4 en cancha) vs Instituto (Figura: xzen)</span>
+        <span>•</span>
+        <span>🎄 PLANTEL LIBRE POR NAVIDAD HASTA EL SÁBADO 26 DE DICIEMBRE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== 2. NAVBAR FIJA ==================== -->
+  <header class="sticky top-0 z-40 bg-la-dark/94 backdrop-blur-md border-b border-la-gold/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <!-- Logo + Nombre -->
+        <button onclick="navigateTo('inicio')" class="flex items-center gap-3 text-left group focus:outline-none">
+          <div class="w-11 h-12 md:w-12 md:h-14 flex-shrink-0 transition-transform duration-200 group-hover:scale-105" data-brand-logo=""><img src="img/asset_11.webp" alt="LA Galaxy Logo Oficial" class="w-full h-full object-contain"></div>
+          <div class="leading-none">
+            <div class="font-display font-black text-lg md:text-2xl tracking-wide text-white uppercase">
+              LA GALAXY <span class="text-la-gold">[LA]</span>
+            </div>
+            <div class="text-[10px] uppercase tracking-[0.22em] text-slate-300 font-semibold mt-0.5">
+              Sitio Oficial 2026 • Haxball x5
+            </div>
+          </div>
+        </button>
+
+        <!-- Nav Desktop -->
+        <nav class="hidden xl:flex items-center gap-1" aria-label="Navegación principal">
+          <button data-nav="inicio" onclick="navigateTo('inicio')" class="nav-btn px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-la-gold bg-la-navy border border-la-gold/50">Inicio</button>
+          <button data-nav="noticias" onclick="navigateTo('noticias')" class="nav-btn px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-white/5 border border-transparent">Noticias</button>
+          <button data-nav="plantel" onclick="navigateTo('plantel')" class="nav-btn px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-white/5 border border-transparent">Plantel</button>
+          <button data-nav="flyers" onclick="navigateTo('flyers')" class="nav-btn px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-white/5 border border-transparent">Flyers</button>
+          <button data-nav="camisetas" onclick="navigateTo('camisetas')" class="nav-btn px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-white/5 border border-transparent">Camisetas</button>
+          <button data-nav="competiciones" onclick="navigateTo('competiciones')" class="nav-btn px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-white/5 border border-transparent">Competiciones</button>
+          <button data-nav="discord" onclick="navigateTo('discord')" class="nav-btn px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-white/5 border border-transparent">Discord</button>
+          <button onclick="openAssetManager()" class="ml-2 px-3.5 py-2 rounded-lg bg-la-gold hover:bg-la-goldMid text-la-deep font-display font-extrabold text-xs uppercase tracking-wider shadow-lg shadow-la-gold/20 transition-transform hover:-translate-y-0.5">
+            Logo y Flyers
+          </button>
+        </nav>
+
+        <!-- Móvil: botón Logo y Flyers + Hamburguesa -->
+        <div class="flex xl:hidden items-center gap-2">
+          <button onclick="openAssetManager()" class="px-2.5 py-1.5 rounded-lg bg-la-gold text-la-deep font-display font-extrabold text-[11px] uppercase">
+            Logo y Flyers
+          </button>
+          <button onclick="toggleMobileMenu()" class="p-2 rounded-lg text-slate-200 hover:text-la-gold bg-white/5 border border-white/10" aria-label="Menú">
+            <svg id="m-open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+            <svg id="m-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Drawer Móvil -->
+    <div id="mobile-menu" class="hidden xl:hidden bg-la-deep border-t border-la-gold/25 px-4 py-3 space-y-1">
+      <button data-nav="inicio" onclick="navigateTo('inicio'); closeMobileMenu();" class="nav-btn-m w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-la-gold bg-la-navy border border-la-gold/40">Inicio</button>
+      <button data-nav="noticias" onclick="navigateTo('noticias'); closeMobileMenu();" class="nav-btn-m w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-200">Noticias</button>
+      <button data-nav="plantel" onclick="navigateTo('plantel'); closeMobileMenu();" class="nav-btn-m w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-200">Plantel</button>
+      <button data-nav="flyers" onclick="navigateTo('flyers'); closeMobileMenu();" class="nav-btn-m w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-200">Flyers</button>
+      <button data-nav="camisetas" onclick="navigateTo('camisetas'); closeMobileMenu();" class="nav-btn-m w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-200">Camisetas</button>
+      <button data-nav="competiciones" onclick="navigateTo('competiciones'); closeMobileMenu();" class="nav-btn-m w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-200">Competiciones</button>
+      <button data-nav="discord" onclick="navigateTo('discord'); closeMobileMenu();" class="nav-btn-m w-full text-left px-4 py-2.5 rounded-lg text-sm font-bold text-slate-200">Discord</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT ==================== -->
+  <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 md:py-10">
+
+    <!-- ==================== VISTA: INICIO ==================== -->
+    <section id="view-inicio" class="spa-view active space-y-10">
+      <!-- 3. Hero Editorial -->
+      <div class="hero-mesh rounded-3xl border border-la-gold/45 p-6 sm:p-10 md:p-14 shadow-2xl">
+        <!-- Escudo sutil de fondo -->
+        <div class="w-80 h-96 absolute -right-12 -bottom-16 opacity-[0.07] pointer-events-none select-none" data-brand-logo=""><img src="img/asset_12.webp" alt="LA Galaxy Logo Oficial" class="w-full h-full object-contain"></div>
+        <div class="relative z-10 flex flex-col md:flex-row items-center gap-8 md:gap-12">
+          <div class="w-40 h-44 sm:w-48 sm:h-56 md:w-56 md:h-64 flex-shrink-0 drop-shadow-[0_14px_30px_rgba(255,210,0,0.28)]" data-brand-logo=""><img src="img/asset_13.webp" alt="LA Galaxy Logo Oficial" class="w-full h-full object-contain"></div>
+          <div class="text-center md:text-left space-y-4 flex-1">
+            <div class="text-la-gold text-sm tracking-[0.35em] font-bold">★ ★ ★ ★ ★</div>
+            <h1 class="font-display font-black text-4xl sm:text-5xl md:text-6xl tracking-tight text-white uppercase leading-none">
+              LA GALAXY <span class="text-la-gold">[LA]</span>
+              <span class="block font-serifEdit italic font-bold text-2xl sm:text-3xl md:text-4xl text-slate-200 tracking-normal mt-2">• Temporada 2026</span>
+            </h1>
+            <p class="text-sm sm:text-base md:text-lg text-slate-200/90 max-w-2xl mx-auto md:mx-0">
+              Haxball Competitivo Modalidad x5 • <strong>Dignity Health Sports Park</strong>
+            </p>
+            <div class="flex flex-wrap items-center justify-center md:justify-start gap-3 pt-2">
+              <button onclick="navigateTo('flyers')" class="px-5 py-3 rounded-xl bg-la-gold hover:bg-la-goldMid text-la-deep font-display font-extrabold uppercase tracking-wider text-xs sm:text-sm shadow-lg shadow-la-gold/25 transition-all hover:-translate-y-0.5">
+                Ver Flyers Oficiales
+              </button>
+              <button onclick="navigateTo('plantel')" class="px-5 py-3 rounded-xl bg-la-steel hover:bg-la-navy text-white font-display font-extrabold uppercase tracking-wider text-xs sm:text-sm border border-la-gold/50 transition-all hover:-translate-y-0.5">
+                Plantel 2026
+              </button>
+              <button onclick="openAssetManager()" class="px-5 py-3 rounded-xl bg-la-dark/80 hover:bg-la-navy text-la-gold font-display font-extrabold uppercase tracking-wider text-xs sm:text-sm border border-la-gold/45 transition-all hover:-translate-y-0.5">
+                Subir Imágenes Reales
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- KPIs -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <div class="la-card rounded-2xl p-5">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-la-gold">Palmarés Reciente</div>
+          <div class="font-display font-black text-3xl sm:text-4xl text-white mt-1">CAMPEÓN</div>
+          <div class="text-xs text-slate-300 mt-1">Copa de Verano 2K26</div>
+        </div>
+        <div class="la-card rounded-2xl p-5">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-la-gold">En Curso</div>
+          <div class="font-display font-black text-3xl sm:text-4xl text-white mt-1">2 Torneos</div>
+          <div class="text-xs text-slate-300 mt-1">ACH #REBIRTH &amp; 2K America</div>
+        </div>
+        <div class="la-card rounded-2xl p-5">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-la-gold">Nómina Oficial</div>
+          <div class="font-display font-black text-3xl sm:text-4xl text-white mt-1">20</div>
+          <div class="text-xs text-slate-300 mt-1">Jugadores en Plantel</div>
+        </div>
+        <div class="la-card rounded-2xl p-5">
+          <div class="text-[11px] font-bold uppercase tracking-widest text-la-gold">Archivo Gráfico</div>
+          <div class="font-display font-black text-3xl sm:text-4xl text-white mt-1">9 Flyers</div>
+          <div class="text-xs text-slate-300 mt-1">Oficiales Temporada 2026</div>
+        </div>
+      </div>
+
+      <!-- Preview Flyers en Inicio -->
+      <div class="space-y-4">
+        <div class="flex items-end justify-between border-b border-white/10 pb-3">
+          <div>
+            <h2 class="font-serifEdit italic font-bold text-3xl text-white">Flyers <span class="text-la-gold">Oficiales</span></h2>
+            <p class="text-xs text-slate-300">Réplicas de alta fidelidad listas para vincular con tus JPG reales.</p>
+          </div>
+          <button onclick="navigateTo('flyers')" class="text-xs sm:text-sm font-bold text-la-gold hover:underline">Ver los 9 flyers →</button>
+        </div>
+        <div id="home-flyers-preview" class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="openFlyerLightbox('image_1e8992.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform"><img src="img/asset_14.png" alt="5X Inicial: LA Galaxy vs Los Peligrosos FC" class="w-full h-full object-cover"></div>
+      
+        <div onclick="openFlyerLightbox('image_1e8971.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform"><img src="img/asset_15.png" alt="Hoy juega LA vs Peligrosos" class="w-full h-full object-cover"></div>
+      
+        <div onclick="openFlyerLightbox('image_1e896d.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform"><img src="img/asset_16.png" alt="Hoy juega LA vs Instituto" class="w-full h-full object-cover"></div>
+      
+        <div onclick="openFlyerLightbox('image_1e8935.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform"><img src="img/asset_17.jpg" alt="Gran Final • Copa de Verano 2K26" class="w-full h-full object-cover"></div>
+      </div>
+      </div>
+
+      <!-- Preview Noticias en Inicio -->
+      <div class="space-y-4">
+        <div class="flex items-end justify-between border-b border-white/10 pb-3">
+          <div>
+            <h2 class="font-serifEdit italic font-bold text-3xl text-white">Noticias &amp; <span class="text-la-gold">Momento de Forma</span></h2>
+            <p class="text-xs text-slate-300">Últimas crónicas oficiales de LA Galaxy [LA].</p>
+          </div>
+          <button onclick="navigateTo('noticias')" class="text-xs sm:text-sm font-bold text-la-gold hover:underline">Ver las 14 noticias →</button>
+        </div>
+        <div id="home-news-preview" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <article onclick="openNewsModal(1)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">🎄 Oficial</span>
+            <span class="text-slate-400">24 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Comunicado Oficial — Días libres por Navidad hasta el sábado 26 de diciembre</h3>
+          <p class="text-xs text-slate-300 flex-1">El plantel descansa y recarga energías tras una exigente Fecha 1; vuelve para la Fecha 2.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(2)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">ACH #REBIRTH</span>
+            <span class="text-slate-400">23 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">¡Triunfo en el debut de ACH #REBIRTH! 5-2 ante Los Peligrosos FC</h3>
+          <p class="text-xs text-slate-300 flex-1">MVP 17.5 con hat-trick, gol y 2 asistencias de gotvyy, asistencia de Fepi y bnjijrr.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(3)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">2K America Cup</span>
+            <span class="text-slate-400">23 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Fallo en 2K America Cup (AHPL T8): 4-1 oficial ante Instituto tras empate 4-4 en cancha</h3>
+          <p class="text-xs text-slate-300 flex-1">Incidente reglamentario con jotaerre' (Dark Empires) sin cancelar/firmar: descuento de 3 participaciones.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(4)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">🏆 Campeón</span>
+            <span class="text-slate-400">Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">¡CAMPEONES de la Copa de Verano 2K26!</h3>
+          <p class="text-xs text-slate-300 flex-1">Épica final 5-4 frente a Colo-Colo en el Estadio Monumental.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. VISTA: NOTICIAS (14+) ==================== -->
+    <section id="view-noticias" class="spa-view space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-la-gold">Editorial Oficial</span>
+          <h2 class="font-serifEdit italic font-bold text-4xl sm:text-5xl text-white">Noticias &amp; Momento de Forma</h2>
+        </div>
+        <span id="news-counter" class="text-xs font-display font-bold text-la-gold bg-la-navy border border-la-gold/40 px-4 py-2 rounded-xl self-start">14 noticias</span>
+      </div>
+
+      <div class="flex flex-col lg:flex-row gap-3 items-stretch lg:items-center justify-between bg-la-deep/80 border border-white/10 rounded-2xl p-4">
+        <input id="news-search" type="text" oninput="renderNews()" placeholder="Buscar noticia, jugador o torneo..." class="flex-1 max-w-md px-4 py-2.5 rounded-xl bg-la-dark border border-white/15 focus:border-la-gold focus:outline-none text-sm text-white placeholder-slate-400">
+        <div class="flex flex-wrap gap-2">
+          <button onclick="setNewsCat('Todas')" data-ncat="Todas" class="ncat-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-gold text-la-deep">Todas</button>
+          <button onclick="setNewsCat('Partidos')" data-ncat="Partidos" class="ncat-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">Partidos</button>
+          <button onclick="setNewsCat('Momento de Forma')" data-ncat="Momento de Forma" class="ncat-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">Momento de Forma</button>
+          <button onclick="setNewsCat('Plantel')" data-ncat="Plantel" class="ncat-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">Plantel</button>
+          <button onclick="setNewsCat('Oficial')" data-ncat="Oficial" class="ncat-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">Oficial</button>
+        </div>
+      </div>
+
+      <div id="news-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <article onclick="openNewsModal(1)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">🎄 Oficial</span>
+            <span class="text-slate-400">24 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Comunicado Oficial — Días libres por Navidad hasta el sábado 26 de diciembre</h3>
+          <p class="text-xs text-slate-300 flex-1">El plantel descansa y recarga energías tras una exigente Fecha 1; vuelve para la Fecha 2.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(2)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">ACH #REBIRTH</span>
+            <span class="text-slate-400">23 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">¡Triunfo en el debut de ACH #REBIRTH! 5-2 ante Los Peligrosos FC</h3>
+          <p class="text-xs text-slate-300 flex-1">MVP 17.5 con hat-trick, gol y 2 asistencias de gotvyy, asistencia de Fepi y bnjijrr.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(3)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">2K America Cup</span>
+            <span class="text-slate-400">23 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Fallo en 2K America Cup (AHPL T8): 4-1 oficial ante Instituto tras empate 4-4 en cancha</h3>
+          <p class="text-xs text-slate-300 flex-1">Incidente reglamentario con jotaerre' (Dark Empires) sin cancelar/firmar: descuento de 3 participaciones.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(4)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">🏆 Campeón</span>
+            <span class="text-slate-400">Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">¡CAMPEONES de la Copa de Verano 2K26!</h3>
+          <p class="text-xs text-slate-300 flex-1">Épica final 5-4 frente a Colo-Colo en el Estadio Monumental.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(5)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">Semifinales</span>
+            <span class="text-slate-400">Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Semifinales de infarto vs U. de Chile en el Estadio Nacional</h3>
+          <p class="text-xs text-slate-300 flex-1">1-0 con gol de Fepi asistido por Bnjijrr (58%-42% posesión); luego 2-4 con goles de alexitiko, AryR y nakamura.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(6)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">🔥 Capitán</span>
+            <span class="text-slate-400">24 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Momento de forma — 17.5 (Capitán)</h3>
+          <p class="text-xs text-slate-300 flex-1">Intratable de cara al arco, MVP en ACH #REBIRTH con triplete ante Los Peligrosos FC.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(7)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">⚡ Figura</span>
+            <span class="text-slate-400">24 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Momento de forma — xzen (#10)</h3>
+          <p class="text-xs text-slate-300 flex-1">Figura excluyente en 2K America Cup tras su hat-trick contra Instituto de Córdoba.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(8)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">🧤 Polifuncional</span>
+            <span class="text-slate-400">24 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Momento de forma — Fepi (#11 / GK)</h3>
+          <p class="text-xs text-slate-300 flex-1">Arquerazo sólido (06:31 vs Los Peligrosos FC, asistencia incluida), lateral confiable y gol en semis.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(9)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">🛡️ Defensa</span>
+            <span class="text-slate-400">24 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Momento de forma — AryR (#32 / #4)</h3>
+          <p class="text-xs text-slate-300 flex-1">Nominado entre los mejores defensores (ILF/ANFP), doblete de asistencias ante Instituto.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(10)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">🎯 Sociedad</span>
+            <span class="text-slate-400">24 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Momento de forma — gotayy / gotvyy (G)</h3>
+          <p class="text-xs text-slate-300 flex-1">Partidazo en ACH #REBIRTH con gol y doble asistencia.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(11)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">🧤 Subcapitán</span>
+            <span class="text-slate-400">24 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Momento de forma — Benja Villa (#1 / SC)</h3>
+          <p class="text-xs text-slate-300 flex-1">Garante bajo los tres palos (3:22 ante Instituto) y voz de mando como subcapitán.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(12)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">🧠 DT / SC</span>
+            <span class="text-slate-400">24 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Momento de forma — bnjijrr / bnji (SC &amp; DT)</h3>
+          <p class="text-xs text-slate-300 flex-1">Dirección táctica, organización de plantillas/Discord y asistencias clave.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(13)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">⚡ Banda</span>
+            <span class="text-slate-400">24 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Momento de forma — nakamura (#67)</h3>
+          <p class="text-xs text-slate-300 flex-1">Profundidad y desborde por banda, asistiendo a xzen en America Cup.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      
+        <article onclick="openNewsModal(14)" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">👥 Nómina</span>
+            <span class="text-slate-400">24 Dic 2026</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">Momento de forma — toni (SC) y profundidad del plantel</h3>
+          <p class="text-xs text-slate-300 flex-1">Pilar defensivo junto a pope, mvxi, Prada, Gordo Carlos, bebe xock, kevincito, lleray, alexitiko, m7k, tauter y MssCris.</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== 5. VISTA: GALERÍA DE 9 FLYERS ==================== -->
+    <section id="view-flyers" class="spa-view space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-[0.2em] text-la-gold">Archivo Oficial 4:5</span>
+          <h2 class="font-serifEdit italic font-bold text-4xl sm:text-5xl text-white">Galería de 9 Flyers</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Réplicas fieles HTML/CSS. Sube tus imágenes reales para reemplazarlas en IndexedDB y exportar tu HTML final.</p>
+        </div>
+        <button onclick="openAssetManager()" class="px-4 py-2.5 rounded-xl bg-la-gold hover:bg-la-goldMid text-la-deep font-display font-extrabold text-xs uppercase tracking-wider self-start md:self-auto">
+          Subir Logo y Flyers Reales
+        </button>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        <button onclick="setFlyerFilter('Todos')" data-ff="Todos" class="ff-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-gold text-la-deep">Todos (9)</button>
+        <button onclick="setFlyerFilter('ACH #REBIRTH')" data-ff="ACH #REBIRTH" class="ff-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">ACH #REBIRTH (3)</button>
+        <button onclick="setFlyerFilter('2K America Cup')" data-ff="2K America Cup" class="ff-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">2K America Cup (1)</button>
+        <button onclick="setFlyerFilter('Copa de Verano 2K26')" data-ff="Copa de Verano 2K26" class="ff-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">Copa de Verano 2K26 (5)</button>
+      </div>
+
+      <div id="flyers-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="space-y-2">
+          <div onclick="openFlyerLightbox('image_1e8992.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform">
+            <img src="img/asset_18.png" alt="5X Inicial: LA Galaxy vs Los Peligrosos FC" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-start justify-between gap-2 px-1">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">5X Inicial: LA Galaxy vs Los Peligrosos FC</div>
+              <div class="text-[10px] text-slate-400 truncate">ACH #REBIRTH • Fecha 1 • 21:30 HRS • Dignity Health Sports Park</div>
+            </div>
+            <label class="cursor-pointer flex-shrink-0 px-2 py-1 rounded bg-white/5 hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-slate-300 border border-white/15">
+              Reemplazar
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e8992.jpg')">
+            </label>
+          </div>
+        </div>
+      
+        <div class="space-y-2">
+          <div onclick="openFlyerLightbox('image_1e898b.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform">
+            <div class="w-full h-full p-3 flex flex-col justify-between bg-gradient-to-b from-[#04142E] via-[#00245D] to-[#020A18] text-center">
+            <div class="flex justify-between items-start"><span class="text-[7px] bg-la-gold text-la-deep font-bold px-1.5 py-0.5 rounded">ACH #REBIRTH</span><span class="text-[7px] text-la-gold">ALT</span></div>
+            <div><div class="font-serifEdit italic text-2xl text-white leading-none">5X Inicial</div><div class="text-[8px] text-slate-300 tracking-wider uppercase mt-0.5">LA Galaxy vs Los Peligrosos FC</div></div>
+            <div class="space-y-1.5 my-1">
+              <div class="grid grid-cols-2 gap-1.5 px-6">
+        <div class="bg-[#081A38]/90 border border-la-gold/60 rounded-md px-1 py-1.5 flex flex-col items-center justify-between text-center shadow">
+          <div class="w-full flex items-center justify-between text-[7px] font-bold text-la-gold px-0.5"><span>EXT</span><span class="text-white">67</span></div>
+          <div class="w-7 h-7 rounded-full border border-la-gold bg-[#001F54] flex items-center justify-center text-[10px] font-bold text-white my-0.5">67</div>
+          <div class="text-[7px] italic font-serifEdit text-white truncate w-full">nakamura</div>
+        </div>
+      
+        <div class="bg-[#081A38]/90 border border-la-gold/60 rounded-md px-1 py-1.5 flex flex-col items-center justify-between text-center shadow">
+          <div class="w-full flex items-center justify-between text-[7px] font-bold text-la-gold px-0.5"><span>EXT</span><span class="text-white">10</span></div>
+          <div class="w-7 h-7 rounded-full border border-la-gold bg-[#001F54] flex items-center justify-center text-[10px] font-bold text-white my-0.5">10</div>
+          <div class="text-[7px] italic font-serifEdit text-white truncate w-full">xzen</div>
+        </div>
+      </div>
+              <div class="grid grid-cols-2 gap-1.5 px-6">
+        <div class="bg-[#081A38]/90 border border-la-gold/60 rounded-md px-1 py-1.5 flex flex-col items-center justify-between text-center shadow">
+          <div class="w-full flex items-center justify-between text-[7px] font-bold text-la-gold px-0.5"><span>LAT</span><span class="text-white">11</span></div>
+          <div class="w-7 h-7 rounded-full border border-la-gold bg-[#001F54] flex items-center justify-center text-[10px] font-bold text-white my-0.5">💂</div>
+          <div class="text-[7px] italic font-serifEdit text-white truncate w-full">Fepi</div>
+        </div>
+      
+        <div class="bg-[#081A38]/90 border border-la-gold/60 rounded-md px-1 py-1.5 flex flex-col items-center justify-between text-center shadow">
+          <div class="w-full flex items-center justify-between text-[7px] font-bold text-la-gold px-0.5"><span>LAT</span><span class="text-white">32</span></div>
+          <div class="w-7 h-7 rounded-full border border-la-gold bg-[#001F54] flex items-center justify-center text-[10px] font-bold text-white my-0.5">32</div>
+          <div class="text-[7px] italic font-serifEdit text-white truncate w-full">Ary R</div>
+        </div>
+      </div>
+              <div class="grid grid-cols-2 gap-1.5 px-6">
+        <div class="bg-[#081A38]/90 border border-la-gold/60 rounded-md px-1 py-1.5 flex flex-col items-center justify-between text-center shadow">
+          <div class="w-full flex items-center justify-between text-[7px] font-bold text-la-gold px-0.5"><span>GK</span><span class="text-white">GK</span></div>
+          <div class="w-7 h-7 rounded-full border border-la-gold bg-[#001F54] flex items-center justify-center text-[10px] font-bold text-white my-0.5">🎅</div>
+          <div class="text-[7px] italic font-serifEdit text-white truncate w-full">Benja Villa</div>
+        </div>
+      
+        <div class="bg-[#081A38]/90 border border-la-gold/60 rounded-md px-1 py-1.5 flex flex-col items-center justify-between text-center shadow">
+          <div class="w-full flex items-center justify-between text-[7px] font-bold text-la-gold px-0.5"><span>DT</span><span class="text-white">DT</span></div>
+          <div class="w-7 h-7 rounded-full border border-la-gold bg-[#001F54] flex items-center justify-center text-[10px] font-bold text-white my-0.5">bn</div>
+          <div class="text-[7px] italic font-serifEdit text-white truncate w-full">bnjijrr</div>
+        </div>
+      </div>
+            </div>
+            <div class="text-[6.5px] text-slate-200 border-t border-la-gold/30 pt-1"><strong>Suplentes:</strong> 17.5 • POPE • TONI • MVXI • PRADA • LOS QUE SE UNAN.</div>
+          </div>
+          </div>
+          <div class="flex items-start justify-between gap-2 px-1">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">5X Inicial (Alt.): LA Galaxy vs Los Peligrosos FC</div>
+              <div class="text-[10px] text-slate-400 truncate">ACH #REBIRTH • Fecha 1 • 21:30 HRS • Dignity Health Sports Park</div>
+            </div>
+            <label class="cursor-pointer flex-shrink-0 px-2 py-1 rounded bg-white/5 hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-slate-300 border border-white/15">
+              Reemplazar
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e898b.jpg')">
+            </label>
+          </div>
+        </div>
+      
+        <div class="space-y-2">
+          <div onclick="openFlyerLightbox('image_1e8971.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform">
+            <img src="img/asset_19.png" alt="Hoy juega LA vs Peligrosos" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-start justify-between gap-2 px-1">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">Hoy juega LA vs Peligrosos</div>
+              <div class="text-[10px] text-slate-400 truncate">ACH #REBIRTH • Fecha 1 • 21:30 HRS • Hoy 23/12</div>
+            </div>
+            <label class="cursor-pointer flex-shrink-0 px-2 py-1 rounded bg-white/5 hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-slate-300 border border-white/15">
+              Reemplazar
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e8971.jpg')">
+            </label>
+          </div>
+        </div>
+      
+        <div class="space-y-2">
+          <div onclick="openFlyerLightbox('image_1e896d.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform">
+            <img src="img/asset_20.png" alt="Hoy juega LA vs Instituto" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-start justify-between gap-2 px-1">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">Hoy juega LA vs Instituto</div>
+              <div class="text-[10px] text-slate-400 truncate">2K America Cup • 22:30 HRS • Jueves 24/12</div>
+            </div>
+            <label class="cursor-pointer flex-shrink-0 px-2 py-1 rounded bg-white/5 hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-slate-300 border border-white/15">
+              Reemplazar
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e896d.jpg')">
+            </label>
+          </div>
+        </div>
+      
+        <div class="space-y-2">
+          <div onclick="openFlyerLightbox('image_1e894f.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform">
+            <img src="img/asset_21.png" alt="5X Inicial: LA Galaxy vs Colo-Colo" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-start justify-between gap-2 px-1">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">5X Inicial: LA Galaxy vs Colo-Colo</div>
+              <div class="text-[10px] text-slate-400 truncate">Copa de Verano 2K26 • 21:00 HRS • Dignity Health Sports Park</div>
+            </div>
+            <label class="cursor-pointer flex-shrink-0 px-2 py-1 rounded bg-white/5 hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-slate-300 border border-white/15">
+              Reemplazar
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e894f.jpg')">
+            </label>
+          </div>
+        </div>
+      
+        <div class="space-y-2">
+          <div onclick="openFlyerLightbox('image_1e8935.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform">
+            <img src="img/asset_22.jpg" alt="Gran Final • Copa de Verano 2K26" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-start justify-between gap-2 px-1">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">Gran Final • Copa de Verano 2K26</div>
+              <div class="text-[10px] text-slate-400 truncate">Colo-Colo V. LA Galaxy [LA] • 22:00 HRS • Estadio Monumental</div>
+            </div>
+            <label class="cursor-pointer flex-shrink-0 px-2 py-1 rounded bg-white/5 hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-slate-300 border border-white/15">
+              Reemplazar
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e8935.jpg')">
+            </label>
+          </div>
+        </div>
+      
+        <div class="space-y-2">
+          <div onclick="openFlyerLightbox('image_1e8930.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform">
+            <img src="img/asset_23.png" alt="5X Inicial: LA Galaxy vs U. de Chile" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-start justify-between gap-2 px-1">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">5X Inicial: LA Galaxy vs U. de Chile</div>
+              <div class="text-[10px] text-slate-400 truncate">Copa de Verano 2K26 • 22:00 HRS • Estadio Nacional</div>
+            </div>
+            <label class="cursor-pointer flex-shrink-0 px-2 py-1 rounded bg-white/5 hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-slate-300 border border-white/15">
+              Reemplazar
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e8930.jpg')">
+            </label>
+          </div>
+        </div>
+      
+        <div class="space-y-2">
+          <div onclick="openFlyerLightbox('image_1e892c.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform">
+            <img src="img/asset_24.png" alt="Citación Oficial Semifinales vs U. de Chile" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-start justify-between gap-2 px-1">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">Citación Oficial Semifinales vs U. de Chile</div>
+              <div class="text-[10px] text-slate-400 truncate">Copa de Verano 2K26 • 22:00 HRS • Estadio Nacional</div>
+            </div>
+            <label class="cursor-pointer flex-shrink-0 px-2 py-1 rounded bg-white/5 hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-slate-300 border border-white/15">
+              Reemplazar
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e892c.jpg')">
+            </label>
+          </div>
+        </div>
+      
+        <div class="space-y-2">
+          <div onclick="openFlyerLightbox('image_1e8912.jpg')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform">
+            <img src="img/asset_25.webp" alt="Semifinales • Copa de Verano 2K26" class="w-full h-full object-cover">
+          </div>
+          <div class="flex items-start justify-between gap-2 px-1">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">Semifinales • Copa de Verano 2K26</div>
+              <div class="text-[10px] text-slate-400 truncate">Universidad de Chile V. LA Galaxy [LA] • Estadio Nacional</div>
+            </div>
+            <label class="cursor-pointer flex-shrink-0 px-2 py-1 rounded bg-white/5 hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-slate-300 border border-white/15">
+              Reemplazar
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e8912.jpg')">
+            </label>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 6. VISTA: PLANTEL 2026 + CANCHA 5X ==================== -->
+    <section id="view-plantel" class="spa-view space-y-8">
+      <div class="border-b border-white/10 pb-4">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-la-gold">Nómina Oficial x5</span>
+        <h2 class="font-serifEdit italic font-bold text-4xl sm:text-5xl text-white">Plantel 2026 &amp; Cancha Táctica 5X</h2>
+      </div>
+
+      <!-- Cancha Táctica Interactiva (4 Presets exactos de los flyers) -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+        <div class="lg:col-span-7 space-y-3">
+          <div class="flex flex-wrap gap-2">
+            <button onclick="setPitchPreset('ach1')" id="pp-ach1" class="px-3 py-2 rounded-lg text-xs font-bold bg-la-gold text-la-deep">ACH #REBIRTH Op. 1</button>
+            <button onclick="setPitchPreset('ach2')" id="pp-ach2" class="px-3 py-2 rounded-lg text-xs font-bold bg-la-deep text-slate-200 border border-white/15">ACH #REBIRTH Op. 2</button>
+            <button onclick="setPitchPreset('veranoFinal')" id="pp-veranoFinal" class="px-3 py-2 rounded-lg text-xs font-bold bg-la-deep text-slate-200 border border-white/15">Final vs Colo-Colo</button>
+            <button onclick="setPitchPreset('veranoSemi')" id="pp-veranoSemi" class="px-3 py-2 rounded-lg text-xs font-bold bg-la-deep text-slate-200 border border-white/15">Semi vs U. de Chile</button>
+          </div>
+          <div id="pitch-box" class="tactical-pitch rounded-3xl p-5 sm:p-8 min-h-[400px] flex flex-col justify-between">
+        <div class="text-center"><span class="px-3 py-1 rounded-full bg-la-dark border border-la-gold/50 text-la-gold text-xs font-bold uppercase">ACH #REBIRTH Op. 1 (vs Peligrosos)</span></div>
+        <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto w-full"><button onclick="showPitchDetail('17.5')" class="flex flex-col items-center gap-1 group">
+          <span class="text-[10px] font-bold bg-la-dark text-la-gold px-2 py-0.5 rounded border border-la-gold/40">EXT</span>
+          <div class="w-14 h-14 rounded-full hax-disc flex items-center justify-center text-xl font-display font-bold text-white group-hover:scale-110 transition-transform">2</div>
+          <span class="text-xs font-bold text-white">17.5</span>
+        </button><button onclick="showPitchDetail('nakamura')" class="flex flex-col items-center gap-1 group">
+          <span class="text-[10px] font-bold bg-la-dark text-la-gold px-2 py-0.5 rounded border border-la-gold/40">EXT</span>
+          <div class="w-14 h-14 rounded-full hax-disc flex items-center justify-center text-xl font-display font-bold text-white group-hover:scale-110 transition-transform">67</div>
+          <span class="text-xs font-bold text-white">nakamura</span>
+        </button></div>
+        <div class="border-t border-white/20 my-2"></div>
+        <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto w-full"><button onclick="showPitchDetail('bnjijrr')" class="flex flex-col items-center gap-1 group">
+          <span class="text-[10px] font-bold bg-la-dark text-la-gold px-2 py-0.5 rounded border border-la-gold/40">LAT</span>
+          <div class="w-14 h-14 rounded-full hax-disc flex items-center justify-center text-xl font-display font-bold text-white group-hover:scale-110 transition-transform">bn</div>
+          <span class="text-xs font-bold text-white">bnjijrr</span>
+        </button><button onclick="showPitchDetail('gotayy')" class="flex flex-col items-center gap-1 group">
+          <span class="text-[10px] font-bold bg-la-dark text-la-gold px-2 py-0.5 rounded border border-la-gold/40">LAT</span>
+          <div class="w-14 h-14 rounded-full hax-disc flex items-center justify-center text-xl font-display font-bold text-white group-hover:scale-110 transition-transform">G</div>
+          <span class="text-xs font-bold text-white">gotayy</span>
+        </button></div>
+        <div class="flex justify-center mt-2"><button onclick="showPitchDetail('Fepi')" class="flex flex-col items-center gap-1 group">
+          <span class="text-[10px] font-bold bg-la-dark text-la-gold px-2 py-0.5 rounded border border-la-gold/40">GK</span>
+          <div class="w-14 h-14 rounded-full hax-disc flex items-center justify-center text-xl font-display font-bold text-white group-hover:scale-110 transition-transform">💂</div>
+          <span class="text-xs font-bold text-white">Fepi</span>
+        </button></div>
+      </div>
+        </div>
+        <div class="lg:col-span-5 la-card rounded-3xl p-6 space-y-4">
+          <div class="text-xs font-bold uppercase tracking-widest text-la-gold">Ficha del Jugador</div>
+          <div id="pitch-detail">
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-full hax-disc flex items-center justify-center text-2xl font-display font-bold">2</div>
+          <div><div class="font-display font-bold text-2xl text-white">17.5</div><div class="text-xs font-bold text-la-gold">Capitán • EXT • #2</div></div>
+        </div>
+        <p class="text-sm text-slate-200">MVP ACH #REBIRTH (x3 goles)</p>
+        <div class="text-xs text-la-gold font-bold">Momento de Forma: 97/100</div>
+      </div>
+        </div>
+      </div>
+
+      <!-- Filtros Plantel (20 jugadores) -->
+      <div class="flex flex-wrap gap-2 bg-la-deep/80 border border-white/10 rounded-2xl p-4">
+        <button onclick="setSquadFilter('Todos')" data-sf="Todos" class="sf-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-gold text-la-deep">Todos (20)</button>
+        <button onclick="setSquadFilter('Capitanía')" data-sf="Capitanía" class="sf-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">Capitanía</button>
+        <button onclick="setSquadFilter('Arqueros')" data-sf="Arqueros" class="sf-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">Arqueros</button>
+        <button onclick="setSquadFilter('Defensa / LAT')" data-sf="Defensa / LAT" class="sf-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">Defensa / LAT</button>
+        <button onclick="setSquadFilter('Ataque / EXT')" data-sf="Ataque / EXT" class="sf-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">Ataque / EXT</button>
+        <button onclick="setSquadFilter('Polivalentes / Rotación')" data-sf="Polivalentes / Rotación" class="sf-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">Polivalentes / Rotación</button>
+      </div>
+
+      <div id="squad-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">2</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">17.5 <span class="text-xs text-la-gold">#2</span></div>
+              <div class="text-[11px] text-slate-300">Capitán • EXT</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">97/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-emerald-400" style="width:97%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">MVP ACH #REBIRTH (x3 goles)</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">10</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">xzen <span class="text-xs text-la-gold">#10</span></div>
+              <div class="text-[11px] text-slate-300">EXT / LAT</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">95/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-emerald-400" style="width:95%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Figura 2K America Cup (x3 goles)</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">G</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">gotayy <span class="text-xs text-la-gold">#G</span></div>
+              <div class="text-[11px] text-slate-300">LAT / EXT</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">92/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-emerald-400" style="width:92%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">x1 Gol y x2 Asist. ACH #REBIRTH</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">💂</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">Fepi <span class="text-xs text-la-gold">#11</span></div>
+              <div class="text-[11px] text-slate-300">GK / LAT / EXT</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">90/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-emerald-400" style="width:90%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Valla 06:31, x1 Asist. y gol en semis</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">32</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">AryR <span class="text-xs text-la-gold">#32</span></div>
+              <div class="text-[11px] text-slate-300">DEF / LAT</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">89/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:89%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">x2 Asist. vs Instituto, nominado ILF/ANFP</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">bn</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">bnjijrr <span class="text-xs text-la-gold">#C</span></div>
+              <div class="text-[11px] text-slate-300">Subcapitán • DT / LAT</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">88/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:88%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Asistencias en ACH y semis vs U. de Chile</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">🎅</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">Benja Villa <span class="text-xs text-la-gold">#1</span></div>
+              <div class="text-[11px] text-slate-300">Subcapitán • GK</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">86/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:86%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Valla 3:22 vs Instituto + Informes</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">67</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">nakamura <span class="text-xs text-la-gold">#67</span></div>
+              <div class="text-[11px] text-slate-300">EXT</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">85/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:85%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">x1 Asist. America Cup y gol en Copa de Verano</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">TP</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">toni <span class="text-xs text-la-gold">#TP</span></div>
+              <div class="text-[11px] text-slate-300">Subcapitán • DEF</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">82/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:82%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Pilar defensivo y voz de mando</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">LA</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">pope <span class="text-xs text-la-gold">#LA</span></div>
+              <div class="text-[11px] text-slate-300">Rotación</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">78/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:78%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Convocado permanente</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">?+</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">mvxi <span class="text-xs text-la-gold">#?+</span></div>
+              <div class="text-[11px] text-slate-300">Rotación</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">77/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:77%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Convocado permanente</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">😊</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">Prada <span class="text-xs text-la-gold">#P</span></div>
+              <div class="text-[11px] text-slate-300">Rotación / GK</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">76/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:76%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Disponible en sala</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">GC</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">Gordo Carlos <span class="text-xs text-la-gold">#GC</span></div>
+              <div class="text-[11px] text-slate-300">Rotación</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">75/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:75%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Citado semis Copa de Verano</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">A</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">alexitiko <span class="text-xs text-la-gold">#A</span></div>
+              <div class="text-[11px] text-slate-300">Rotación / EXT</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">76/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:76%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Gol en semifinal vs U. de Chile</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">LL</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">lleray <span class="text-xs text-la-gold">#LL</span></div>
+              <div class="text-[11px] text-slate-300">Rotación</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">74/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:74%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Plantel activo 2026</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">BX</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">bebe xock <span class="text-xs text-la-gold">#BX</span></div>
+              <div class="text-[11px] text-slate-300">Rotación</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">73/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:73%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Citado semis Copa de Verano</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">K</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">kevincito <span class="text-xs text-la-gold">#K</span></div>
+              <div class="text-[11px] text-slate-300">Rotación</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">73/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:73%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Citado semis Copa de Verano</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">M7</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">m7k <span class="text-xs text-la-gold">#M7</span></div>
+              <div class="text-[11px] text-slate-300">Rotación</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">71/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:71%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Plantel activo 2026</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">T</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">tauter <span class="text-xs text-la-gold">#T</span></div>
+              <div class="text-[11px] text-slate-300">Rotación</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">72/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:72%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Citado semis Copa de Verano</div>
+        </div>
+      
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">MC</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">MssCris <span class="text-xs text-la-gold">#MC</span></div>
+              <div class="text-[11px] text-slate-300">Rotación</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">71/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full bg-la-gold" style="width:71%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">Plantel activo 2026</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 7. VISTA: VESTUARIO / CAMISETAS ==================== -->
+    <section id="view-camisetas" class="spa-view space-y-8">
+      <div class="border-b border-white/10 pb-4">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-la-gold">Kit Room 2026</span>
+        <h2 class="font-serifEdit italic font-bold text-4xl sm:text-5xl text-white">Vestuario • Camisetas Oficiales</h2>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-7 la-card rounded-3xl p-6 sm:p-10 flex flex-col items-center">
+          <div class="flex flex-wrap gap-2 mb-6">
+            <button onclick="setKitType('home')" id="kb-home" class="px-4 py-2 rounded-lg text-xs font-bold uppercase bg-la-gold text-la-deep">Local 2026</button>
+            <button onclick="setKitType('away')" id="kb-away" class="px-4 py-2 rounded-lg text-xs font-bold uppercase bg-la-dark text-slate-200 border border-white/15">Visita / Tercera 2026</button>
+            <button onclick="setKitSide('front')" id="kb-front" class="px-4 py-2 rounded-lg text-xs font-bold uppercase bg-la-steel text-white border border-la-gold/50">Frente</button>
+            <button onclick="setKitSide('back')" id="kb-back" class="px-4 py-2 rounded-lg text-xs font-bold uppercase bg-la-dark text-slate-200 border border-white/15">Espalda</button>
+          </div>
+          <div id="kit-stage" class="w-full max-w-[360px] mx-auto drop-shadow-[0_24px_38px_rgba(0,0,0,0.8)]">
+        <svg viewBox="0 0 300 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+          <path d="M85 45 L115 28 C135 45 165 45 185 28 L215 45 L285 95 L258 145 L220 120 L225 295 L75 295 L80 120 L42 145 L15 95 Z" fill="#FFFFFF" stroke="#64748B" stroke-width="2"></path>
+          <path d="M115 28 C135 55 165 55 185 28" fill="none" stroke="#001F54" stroke-width="7"></path>
+          
+            <path d="M60 258 L195 72 L232 72 L98 278 Z" fill="#001F54"></path>
+            <path d="M52 248 L187 72 L194 72 L59 258 Z" fill="#FFD200"></path>
+            <path d="M98 278 L232 72 L239 72 L105 288 Z" fill="#FFD200"></path>
+            <text x="150" y="196" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="800" font-size="19" fill="#001F54" opacity="0.9">HERBALIFE</text>
+            <text x="188" y="96" text-anchor="middle" font-size="8" fill="#FFD200">★★★★★</text>
+            <image href="img/asset_26.webp" x="166" y="102" width="44" height="48" preserveAspectRatio="xMidYMid meet"></image>
+          
+        </svg>
+      </div>
+        </div>
+
+        <div class="lg:col-span-5 la-card rounded-3xl p-6 space-y-5">
+          <h3 class="font-display font-extrabold text-xl text-white uppercase">Personalización en Vivo</h3>
+          <div class="grid grid-cols-3 gap-3">
+            <div class="col-span-2">
+              <label class="block text-xs text-slate-300 mb-1">Nombre</label>
+              <input id="kit-name" type="text" maxlength="14" value="17.5" oninput="kitSide='back'; updateKitButtons(); renderKit();" class="w-full px-3.5 py-2.5 rounded-xl bg-la-dark border border-white/15 focus:border-la-gold text-sm text-white uppercase">
+            </div>
+            <div>
+              <label class="block text-xs text-slate-300 mb-1">Dorsal</label>
+              <input id="kit-num" type="text" maxlength="3" value="2" oninput="kitSide='back'; updateKitButtons(); renderKit();" class="w-full px-3.5 py-2.5 rounded-xl bg-la-dark border border-white/15 focus:border-la-gold text-sm text-white text-center uppercase">
+            </div>
+          </div>
+          <div>
+            <div class="text-xs text-slate-300 mb-2">Clic rápido:</div>
+            <div class="flex flex-wrap gap-2">
+              <button onclick="quickKit('17.5','2')" class="px-3 py-1.5 rounded-lg bg-la-navy border border-la-gold/40 text-xs font-bold text-white hover:bg-la-gold hover:text-la-deep">17.5 #2</button>
+              <button onclick="quickKit('xzen','10')" class="px-3 py-1.5 rounded-lg bg-la-navy border border-la-gold/40 text-xs font-bold text-white hover:bg-la-gold hover:text-la-deep">xzen #10</button>
+              <button onclick="quickKit('AryR','32')" class="px-3 py-1.5 rounded-lg bg-la-navy border border-la-gold/40 text-xs font-bold text-white hover:bg-la-gold hover:text-la-deep">AryR #32</button>
+              <button onclick="quickKit('nakamura','67')" class="px-3 py-1.5 rounded-lg bg-la-navy border border-la-gold/40 text-xs font-bold text-white hover:bg-la-gold hover:text-la-deep">nakamura #67</button>
+              <button onclick="quickKit('Fepi','11')" class="px-3 py-1.5 rounded-lg bg-la-navy border border-la-gold/40 text-xs font-bold text-white hover:bg-la-gold hover:text-la-deep">Fepi #11</button>
+              <button onclick="quickKit('Benja Villa','1')" class="px-3 py-1.5 rounded-lg bg-la-navy border border-la-gold/40 text-xs font-bold text-white hover:bg-la-gold hover:text-la-deep">Benja Villa #1</button>
+              <button onclick="quickKit('bnjijrr','bn')" class="px-3 py-1.5 rounded-lg bg-la-navy border border-la-gold/40 text-xs font-bold text-white hover:bg-la-gold hover:text-la-deep">bnjijrr bn</button>
+              <button onclick="quickKit('gotayy','G')" class="px-3 py-1.5 rounded-lg bg-la-navy border border-la-gold/40 text-xs font-bold text-white hover:bg-la-gold hover:text-la-deep">gotayy G</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 8. VISTA: COMPETICIONES & INFORMES ==================== -->
+    <section id="view-competiciones" class="spa-view space-y-8">
+      <div class="border-b border-white/10 pb-4">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-la-gold">Torneos &amp; Palmarés</span>
+        <h2 class="font-serifEdit italic font-bold text-4xl sm:text-5xl text-white">Competiciones, Informes &amp; Evolución</h2>
+      </div>
+
+      <div class="la-card rounded-2xl overflow-hidden">
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead>
+              <tr class="bg-la-navy border-b border-la-gold/40 text-xs uppercase font-bold text-la-gold">
+                <th class="px-5 py-4">Torneo</th>
+                <th class="px-5 py-4">Estado</th>
+                <th class="px-5 py-4">Resultado</th>
+                <th class="px-5 py-4">Informe</th>
+              </tr>
+            </thead>
+            <tbody class="divide-y divide-white/10">
+              <tr class="hover:bg-white/5">
+                <td class="px-5 py-4 font-bold">ACH #REBIRTH</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">En curso (Fecha 1)</span></td>
+                <td class="px-5 py-4">Victoria <strong class="text-la-gold">5-2</strong> vs Los Peligrosos FC</td>
+                <td class="px-5 py-4"><button onclick="openReportModal('ach')" class="px-3 py-1.5 rounded-lg bg-la-gold text-la-deep text-xs font-bold">Ver Informe .hbr2</button></td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="px-5 py-4 font-bold">2K America Cup / AHPL T8</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">En curso (Fecha 1)</span></td>
+                <td class="px-5 py-4"><strong class="text-la-gold">4-1</strong> oficial (4-4 en cancha) vs Instituto</td>
+                <td class="px-5 py-4"><button onclick="openReportModal('america')" class="px-3 py-1.5 rounded-lg bg-la-gold text-la-deep text-xs font-bold">Ver Informe .hbr2</button></td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="px-5 py-4 font-bold">Copa de Verano 2K26</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-0.5 rounded-full bg-la-gold text-la-deep text-xs font-bold">Campeón</span></td>
+                <td class="px-5 py-4">Final <strong>5-4</strong> vs Colo-Colo</td>
+                <td class="px-5 py-4 text-xs text-slate-400">Título oficial</td>
+              </tr>
+              <tr class="hover:bg-white/5">
+                <td class="px-5 py-4 font-bold">Copa ILF &amp; ANFP</td>
+                <td class="px-5 py-4"><span class="px-2.5 py-0.5 rounded-full bg-slate-700 text-slate-200 text-xs font-bold">Finalizado</span></td>
+                <td class="px-5 py-4">Finalista / nominaciones mejor defensa</td>
+                <td class="px-5 py-4 text-xs text-slate-400">Histórico 2026</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Comparativa Evolución 2014 vs 2026 -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+        <div class="la-card rounded-2xl p-6 border-white/20">
+          <div class="text-xs font-bold uppercase text-amber-300 mb-2">Webnode Clásico • 2014</div>
+          <h3 class="font-display font-bold text-2xl text-white mb-2">lagalaxy.webnode.cl</h3>
+          <p class="text-sm text-slate-300">"Actualmente el club no está en ninguna competencia oficial esperando la Liga Amateur." Hito destacado: <strong>4° Lugar en la CNV 2014</strong>.</p>
+        </div>
+        <div class="la-card rounded-2xl p-6 border-la-gold/60">
+          <div class="text-xs font-bold uppercase text-la-gold mb-2">Edición Oficial • 2026</div>
+          <h3 class="font-display font-bold text-2xl text-white mb-2">LA Galaxy [LA] Renovado</h3>
+          <p class="text-sm text-slate-200"><strong>Campeón Copa de Verano 2K26</strong>, 2 torneos oficiales en curso (ACH #REBIRTH y 2K America Cup), 20 jugadores activos, 9 flyers oficiales e informes `.hbr2`.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 9. VISTA: GENERADORES DISCORD ==================== -->
+    <section id="view-discord" class="spa-view space-y-6">
+      <div class="border-b border-white/10 pb-4">
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-la-gold">Utilidades del Staff</span>
+        <h2 class="font-serifEdit italic font-bold text-4xl sm:text-5xl text-white">Generador Rápido para Discord</h2>
+      </div>
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="la-card rounded-2xl p-5 flex flex-col gap-3">
+          <h3 class="font-display font-bold text-lg text-white uppercase">1. Convocatoria x5</h3>
+          <textarea id="d-tpl-1" rows="10" class="flex-1 p-3 rounded-xl bg-la-dark border border-white/15 text-[11px] font-mono text-slate-100 resize-none">**⚽ CONVOCATORIA OFICIAL x5 • LA GALAXY [LA]**
+👑 **Capitán:** 17.5 (C)
+🛡️ **Subcapitanes:** bnji (SC), Benja Villa (SC), toni (SC)
+📋 **Plantel:** Fepi (GK), gotayy, AryR, xzen, nakamura, pope, mvxi, Prada, Gordo Carlos, bebe xock, kevincito, lleray, alexitiko, m7k, tauter, MssCris
+Confirmen asistencia reaccionando con ✅ @everyone</textarea>
+          <button onclick="copyFrom('d-tpl-1','Convocatoria copiada')" class="py-2.5 rounded-xl bg-la-gold text-la-deep font-bold text-xs uppercase">Copiar Markdown</button>
+        </div>
+
+        <div class="la-card rounded-2xl p-5 flex flex-col gap-3">
+          <h3 class="font-display font-bold text-lg text-white uppercase">2. Navidad hasta 26/12</h3>
+          <textarea id="d-tpl-2" rows="10" class="flex-1 p-3 rounded-xl bg-la-dark border border-white/15 text-[11px] font-mono text-slate-100 resize-none"># 🎄✨ COMUNICADO OFICIAL — NAVIDAD
+
+Informamos a todo el plantel de **LA Galaxy [LA]** que quedan con **días libres por Navidad hasta el sábado 26 de diciembre** inclusive.
+
+Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo para la Fecha 2!
+
+**¡Felices Fiestas! 💙💛** @everyone</textarea>
+          <button onclick="copyFrom('d-tpl-2','Comunicado copiado')" class="py-2.5 rounded-xl bg-la-gold text-la-deep font-bold text-xs uppercase">Copiar Markdown</button>
+        </div>
+
+        <div class="la-card rounded-2xl p-5 flex flex-col gap-3">
+          <h3 class="font-display font-bold text-lg text-white uppercase">3. Hoy Juega (Editable)</h3>
+          <div class="grid grid-cols-3 gap-2 text-xs">
+            <input id="hj-rival" value="Los Peligrosos FC" oninput="updateHoyJuega()" class="px-2 py-1.5 rounded bg-la-dark border border-white/15 text-white">
+            <input id="hj-torneo" value="ACH #REBIRTH" oninput="updateHoyJuega()" class="px-2 py-1.5 rounded bg-la-dark border border-white/15 text-white">
+            <input id="hj-hora" value="21:30" oninput="updateHoyJuega()" class="px-2 py-1.5 rounded bg-la-dark border border-white/15 text-white">
+          </div>
+          <pre id="d-tpl-3" class="flex-1 p-3 rounded-xl bg-la-dark border border-white/15 text-[11px] font-mono text-slate-100 whitespace-pre-wrap">**🔥 HOY JUEGA LA GALAXY [LA]**
+🏆 **Torneo:** ACH #REBIRTH
+🆚 **Rival:** Los Peligrosos FC
+🕘 **Hora:** 21:30 hrs (Chile)
+🏟️ **Estadio:** Dignity Health Sports Park
+¡Vamos equipo! 💙💛 @everyone</pre>
+          <button onclick="copyText(document.getElementById('d-tpl-3').textContent,'Hoy Juega copiado')" class="py-2.5 rounded-xl bg-la-gold text-la-deep font-bold text-xs uppercase">Copiar Markdown</button>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ==================== 10. FOOTER ==================== -->
+  <footer class="border-t border-white/10 bg-la-deep/95 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-300">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-10" data-brand-logo=""><img src="img/asset_27.webp" alt="LA Galaxy Logo Oficial" class="w-full h-full object-contain"></div>
+        <span>© 2026 <strong class="text-white">LA Galaxy [LA]</strong> • Portal Oficial (Edición renovada desde Webnode 2014)</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <button onclick="navigateTo('discord')" class="px-3 py-1.5 rounded-lg bg-la-dark border border-white/15 hover:border-la-gold text-slate-200">Discord del Club</button>
+        <button onclick="openAssetManager()" class="px-3 py-1.5 rounded-lg bg-la-gold text-la-deep font-bold">Logo y Flyers</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MODAL: GESTOR DE IMÁGENES REALES (INDEXEDDB + EXPORT) ==================== -->
+  <div id="asset-modal" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/85 backdrop-blur-sm flex">
+    <div class="bg-la-dark border border-la-gold/60 rounded-3xl max-w-4xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto space-y-6">
+      <button onclick="closeAssetManager()" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-la-navy border border-white/20 text-white hover:text-la-gold text-xl flex items-center justify-center">×</button>
+      <div>
+        <h3 class="font-serifEdit italic font-bold text-3xl text-white">Subir Logo y <span class="text-la-gold">Flyers Reales</span></h3>
+        <p class="text-xs text-slate-300 mt-1">Se guardan en <strong>IndexedDB</strong> para persistir al recargar. Luego puedes descargar un único HTML con todo incrustado en Base64.</p>
+      </div>
+
+      <!-- Logo Oficial -->
+      <div class="p-4 rounded-2xl bg-la-deep/80 border border-la-gold/35 flex flex-col sm:flex-row items-center gap-4">
+        <div class="w-16 h-20 flex-shrink-0" data-brand-logo=""><img src="img/asset_28.webp" alt="LA Galaxy Logo Oficial" class="w-full h-full object-contain"></div>
+        <div class="flex-1 text-center sm:text-left">
+          <div class="font-display font-bold text-white uppercase text-sm">Logo Oficial de LA Galaxy</div>
+          <div class="text-xs text-slate-300">Reemplaza todos los escudos de la web (navbar, hero, camiseta, flyers y favicon).</div>
+        </div>
+        <label class="cursor-pointer px-4 py-2 rounded-xl bg-la-gold text-la-deep font-bold text-xs uppercase">
+          Subir Logo
+          <input type="file" accept="image/*" class="hidden" onchange="handleLogoUpload(event)">
+        </label>
+      </div>
+
+      <!-- Subida múltiple Drag & Drop para los 9 flyers -->
+      <div id="drop-zone" class="p-6 rounded-2xl border-2 border-dashed border-la-gold/50 bg-la-deep/40 text-center space-y-2 transition-colors">
+        <div class="text-sm font-bold text-white">Arrastra y suelta aquí tus 9 flyers reales</div>
+        <div class="text-xs text-slate-300">Se emparejan automáticamente por nombre de archivo (ej. <code>image_1e8992.jpg</code>) o por orden.</div>
+        <label class="inline-block cursor-pointer mt-2 px-4 py-2 rounded-xl bg-la-steel hover:bg-la-navy text-white text-xs font-bold uppercase border border-la-gold/40">
+          Seleccionar varios archivos
+          <input type="file" accept="image/*" multiple="" class="hidden" onchange="handleMultiFlyerUpload(event.target.files)">
+        </label>
+      </div>
+
+      <!-- Lista de las 9 ranuras -->
+      <div id="asset-slots" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+        <div class="p-2.5 rounded-xl bg-la-deep/80 border border-white/10 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">5X Inicial: LA Galaxy vs Los Peligrosos FC</div>
+            <div class="text-[10px] font-mono text-emerald-400">✅ Real cargado</div>
+          </div>
+          <label class="cursor-pointer px-2 py-1 rounded bg-la-navy hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-white flex-shrink-0">
+            Subir
+            <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e8992.jpg')">
+          </label>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-la-deep/80 border border-white/10 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">5X Inicial (Alt.): LA Galaxy vs Los Peligrosos FC</div>
+            <div class="text-[10px] font-mono text-slate-400">image_1e898b.jpg</div>
+          </div>
+          <label class="cursor-pointer px-2 py-1 rounded bg-la-navy hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-white flex-shrink-0">
+            Subir
+            <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e898b.jpg')">
+          </label>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-la-deep/80 border border-white/10 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">Hoy juega LA vs Peligrosos</div>
+            <div class="text-[10px] font-mono text-emerald-400">✅ Real cargado</div>
+          </div>
+          <label class="cursor-pointer px-2 py-1 rounded bg-la-navy hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-white flex-shrink-0">
+            Subir
+            <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e8971.jpg')">
+          </label>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-la-deep/80 border border-white/10 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">Hoy juega LA vs Instituto</div>
+            <div class="text-[10px] font-mono text-emerald-400">✅ Real cargado</div>
+          </div>
+          <label class="cursor-pointer px-2 py-1 rounded bg-la-navy hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-white flex-shrink-0">
+            Subir
+            <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e896d.jpg')">
+          </label>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-la-deep/80 border border-white/10 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">5X Inicial: LA Galaxy vs Colo-Colo</div>
+            <div class="text-[10px] font-mono text-emerald-400">✅ Real cargado</div>
+          </div>
+          <label class="cursor-pointer px-2 py-1 rounded bg-la-navy hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-white flex-shrink-0">
+            Subir
+            <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e894f.jpg')">
+          </label>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-la-deep/80 border border-white/10 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">Gran Final • Copa de Verano 2K26</div>
+            <div class="text-[10px] font-mono text-emerald-400">✅ Real cargado</div>
+          </div>
+          <label class="cursor-pointer px-2 py-1 rounded bg-la-navy hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-white flex-shrink-0">
+            Subir
+            <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e8935.jpg')">
+          </label>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-la-deep/80 border border-white/10 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">5X Inicial: LA Galaxy vs U. de Chile</div>
+            <div class="text-[10px] font-mono text-emerald-400">✅ Real cargado</div>
+          </div>
+          <label class="cursor-pointer px-2 py-1 rounded bg-la-navy hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-white flex-shrink-0">
+            Subir
+            <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e8930.jpg')">
+          </label>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-la-deep/80 border border-white/10 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">Citación Oficial Semifinales vs U. de Chile</div>
+            <div class="text-[10px] font-mono text-emerald-400">✅ Real cargado</div>
+          </div>
+          <label class="cursor-pointer px-2 py-1 rounded bg-la-navy hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-white flex-shrink-0">
+            Subir
+            <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e892c.jpg')">
+          </label>
+        </div>
+      
+        <div class="p-2.5 rounded-xl bg-la-deep/80 border border-white/10 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">Semifinales • Copa de Verano 2K26</div>
+            <div class="text-[10px] font-mono text-emerald-400">✅ Real cargado</div>
+          </div>
+          <label class="cursor-pointer px-2 py-1 rounded bg-la-navy hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-white flex-shrink-0">
+            Subir
+            <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'image_1e8912.jpg')">
+          </label>
+        </div>
+      </div>
+
+      <!-- Acciones Exportar / Restaurar -->
+      <div class="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-white/10">
+        <button onclick="clearAllAssets()" class="px-4 py-2.5 rounded-xl bg-white/5 hover:bg-rose-900/50 text-slate-300 hover:text-white text-xs font-bold">Restaurar SVG por defecto</button>
+        <button onclick="exportStandaloneHTML()" class="px-5 py-2.5 rounded-xl bg-la-gold hover:bg-la-goldMid text-la-deep font-display font-extrabold text-xs uppercase tracking-wider shadow-lg">
+          Descargar HTML con mis Imágenes Incrustadas
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL NOTICIA ==================== -->
+  <div id="news-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-la-dark border border-la-gold/55 rounded-3xl max-w-2xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('news-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-la-navy border border-white/20 text-white text-xl">×</button>
+      <div id="news-modal-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL INFORME .HBR2 ==================== -->
+  <div id="report-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/80 backdrop-blur-sm">
+    <div class="bg-la-dark border border-la-gold/55 rounded-3xl max-w-xl w-full p-6 sm:p-8 shadow-2xl relative max-h-[90vh] overflow-y-auto">
+      <button onclick="closeModal('report-modal')" class="absolute top-4 right-4 w-9 h-9 rounded-full bg-la-navy border border-white/20 text-white text-xl">×</button>
+      <div id="report-modal-body" class="space-y-4"></div>
+    </div>
+  </div>
+
+  <!-- ==================== LIGHTBOX FLYER ==================== -->
+  <div id="flyer-modal" class="fixed inset-0 z-50 items-center justify-center p-4 bg-black/88 backdrop-blur-sm hidden">
+    <div class="bg-la-dark border border-la-gold/55 rounded-3xl max-w-lg w-full p-5 shadow-2xl relative max-h-[95vh] overflow-y-auto">
+      <button onclick="closeModal('flyer-modal')" class="absolute top-3 right-3 z-30 w-9 h-9 rounded-full bg-la-navy border border-white/25 text-white text-xl">×</button>
+      <div id="flyer-modal-body" class="space-y-3">
+        <div class="flyer-frame w-full"><div class="w-full h-full p-3 flex flex-col justify-between text-center bg-gradient-to-b from-[#1A1405] via-[#090B10] to-[#1A1405]">
+            <div class="text-la-gold text-sm">🏆</div>
+            <div class="font-serifEdit italic text-lg text-la-gold leading-tight">GRAN FINAL<br>COPA DE VERANO 2K26</div>
+            <div class="flex items-center justify-center gap-2 my-1">
+              <div class="w-16 h-24 bg-[#001F54] border-2 border-la-gold rounded-lg -rotate-6 flex flex-col items-center justify-center p-1"><span class="text-[9px] font-black text-white">CC</span><span class="text-[7px] text-la-gold">Colo-Colo</span></div>
+              <span class="font-serifEdit italic text-2xl text-la-gold">V.</span>
+              <div class="w-16 h-24 bg-[#001F54] border-2 border-la-gold rounded-lg rotate-6 flex flex-col items-center justify-center p-1"><div class="w-7 h-8" data-brand-logo=""><img src="img/asset_29.webp" alt="LA Galaxy Logo Oficial" class="w-full h-full object-contain"></div><span class="text-[6px] text-la-gold font-bold">LA [LA]</span></div>
+            </div>
+            <div class="text-[7px] text-la-gold font-bold border-t border-la-gold/30 pt-1">22:00 HRS • ESTADIO MONUMENTAL</div>
+          </div></div>
+        <div class="pt-1">
+          <div class="font-display font-bold text-lg text-white">Gran Final • Copa de Verano 2K26</div>
+          <div class="text-xs text-slate-300">Colo-Colo V. LA Galaxy [LA] • 22:00 HRS • Estadio Monumental</div>
+          <div class="text-[10px] font-mono text-la-gold mt-1">Ranura: image_1e8935.jpg</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 transform transition-all duration-300 pointer-events-none translate-y-0 opacity-100">
+    <div class="px-5 py-3 rounded-xl bg-la-gold text-la-deep font-bold text-sm shadow-2xl flex items-center gap-2">
+      <span>✅</span>
+      <span id="toast-msg">HTML exportado con imágenes incrustadas</span>
+    </div>
+  </div>
+
+  <!-- ==================== SCRIPT ==================== -->
+  <script>
+    // ---------- 1. ESCUDO SVG DE ALTÍSIMA FIDELIDAD ----------
+    const LA_CREST_SVG = `
+      <svg viewBox="0 0 220 250" class="w-full h-full" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Escudo Oficial LA Galaxy">
+        <!-- Borde exterior dorado biselado 3D (dos tonos) -->
+        <path d="M110 8 C134 30 176 52 204 58 C200 132 184 196 110 242 C36 196 20 132 16 58 C44 52 86 30 110 8 Z" fill="#FFD200"/>
+        <path d="M110 8 C134 30 176 52 204 58 C200 132 184 196 110 242 L110 8 Z" fill="#E5A100"/>
+        <!-- Filete interior azul rey/acero -->
+        <path d="M110 22 C132 41 168 60 191 66 C188 129 174 184 110 226 C46 184 32 129 29 66 C52 60 88 41 110 22 Z" fill="#0A4F8B"/>
+        <!-- Fondo interior azul marino profundo -->
+        <path d="M110 31 C129 48 161 65 181 71 C178 126 166 176 110 214 C54 176 42 126 39 71 C59 65 91 48 110 31 Z" fill="#001F54"/>
+        <!-- Estrella quásar 4 puntas (halo azul, contorno dorado, núcleo blanco) -->
+        <g transform="translate(110, 72)">
+          <path d="M0 -34 Q4 -5 30 0 Q4 5 0 34 Q-4 5 -30 0 Q-4 -5 0 -34 Z" fill="#0A4F8B"/>
+          <path d="M0 -24 Q3.5 -4.5 22 0 Q3.5 4.5 0 24 Q-3.5 4.5 -22 0 Q-3.5 -4.5 0 -24 Z" fill="#FFC700"/>
+          <path d="M0 -13 Q2.5 -3 12 0 Q2.5 3 0 13 Q-2.5 3 -12 0 Q-2.5 -3 0 -13 Z" fill="#FFFFFF"/>
+        </g>
+        <!-- Monograma LA geométrico con bisel sutil -->
+        <g fill="#FFFFFF" stroke="#D8DCE2" stroke-width="1">
+          <!-- L -->
+          <path d="M62 104 H76 V148 H102 V160 H62 Z"/>
+          <!-- A truncada arriba -->
+          <path d="M123 104 H137 L159 160 H145 L139 144 H121 L115 160 H101 Z M130 118 L124 134 H136 Z"/>
+        </g>
+        <!-- Cinta curva dorada inferior con dobleces biselados -->
+        <path d="M16 179 L34 173 L28 210 L10 198 Z" fill="#D99500"/>
+        <path d="M204 179 L186 173 L192 210 L210 198 Z" fill="#D99500"/>
+        <path d="M22 178 Q110 156 198 178 L186 212 Q110 190 34 212 Z" fill="#FFD200" stroke="#E5A100" stroke-width="1.5"/>
+        <text x="110" y="198" text-anchor="middle" font-family="'Montserrat', sans-serif" font-weight="900" font-size="22" fill="#001F54" letter-spacing="4">GALAXY</text>
+      </svg>
+    `;
+
+    // ---------- 2. INDEXEDDB PARA LOGO + 9 FLYERS ----------
+    const DB_NAME = "LAGalaxyAssets2026";
+    const DB_STORE = "images";
+    let assetCache = {}; // { logo: dataURL, flyer_key: dataURL }
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = e => e.target.result.createObjectStore(DB_STORE);
+          req.onsuccess = e => resolve(e.target.result);
+          req.onerror = () => reject();
+        } catch (err) { reject(err); }
+      });
+    }
+
+    async function loadAllAssets() {
+      // Cargar también si ya viene incrustado en el HTML exportado
+      if (window.__EMBEDDED_ASSETS__) {
+        Object.assign(assetCache, window.__EMBEDDED_ASSETS__);
+      }
+      try {
+        const db = await openDB();
+        const tx = db.transaction(DB_STORE, "readonly");
+        const store = tx.objectStore(DB_STORE);
+        const keys = ["logo", ...FLYERS.map(f => f.key)];
+        await Promise.all(keys.map(k => new Promise(res => {
+          const r = store.get(k);
+          r.onsuccess = () => { if (r.result) assetCache[k] = r.result; res(); };
+          r.onerror = () => res();
+        })));
+      } catch (e) {}
+      applyBrandLogo();
+      renderFlyers();
+      renderKit();
+    }
+
+    async function saveAsset(key, dataUrl) {
+      assetCache[key] = dataUrl;
+      try {
+        const db = await openDB();
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).put(dataUrl, key);
+      } catch (e) {}
+    }
+
+    async function clearAllAssets() {
+      assetCache = {};
+      try {
+        const db = await openDB();
+        const tx = db.transaction(DB_STORE, "readwrite");
+        tx.objectStore(DB_STORE).clear();
+      } catch (e) {}
+      applyBrandLogo();
+      renderFlyers();
+      renderKit();
+      renderAssetSlots();
+      showToast("SVG por defecto restaurados");
+    }
+
+    function applyBrandLogo() {
+      const logoData = assetCache.logo;
+      document.querySelectorAll('[data-brand-logo]').forEach(el => {
+        el.innerHTML = logoData
+          ? `<img src="${logoData}" alt="LA Galaxy Logo Oficial" class="w-full h-full object-contain" />`
+          : LA_CREST_SVG;
+      });
+      if (logoData) {
+        const fav = document.getElementById('dynamic-favicon');
+        if (fav) fav.href = logoData;
+      }
+    }
+
+    function fileToDataUrl(file) {
+      return new Promise(resolve => {
+        const r = new FileReader();
+        r.onload = () => resolve(r.result);
+        r.readAsDataURL(file);
+      });
+    }
+
+    async function handleLogoUpload(e) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const url = await fileToDataUrl(f);
+      await saveAsset("logo", url);
+      applyBrandLogo();
+      renderKit();
+      renderFlyers();
+      showToast("Logo oficial actualizado en toda la web");
+    }
+
+    async function handleSingleFlyerUpload(e, key) {
+      const f = e.target.files[0];
+      if (!f) return;
+      const url = await fileToDataUrl(f);
+      await saveAsset(key, url);
+      renderFlyers();
+      renderAssetSlots();
+      showToast(`Flyer ${key} actualizado`);
+    }
+
+    async function handleMultiFlyerUpload(files) {
+      const list = Array.from(files || []);
+      let count = 0;
+      for (const f of list) {
+        const url = await fileToDataUrl(f);
+        const match = FLYERS.find(fl => f.name.includes(fl.key));
+        if (match) {
+          await saveAsset(match.key, url);
+          count++;
+        } else if (FLYERS[count]) {
+          await saveAsset(FLYERS[count].key, url);
+          count++;
+        }
+      }
+      renderFlyers();
+      renderAssetSlots();
+      showToast(`${count} flyer(s) guardados en IndexedDB`);
+    }
+
+    function exportStandaloneHTML() {
+      const clone = document.documentElement.cloneNode(true);
+      const inject = clone.querySelector('head');
+      const s = document.createElement('script');
+      s.textContent = `window.__EMBEDDED_ASSETS__ = ${JSON.stringify(assetCache)};`;
+      inject.appendChild(s);
+      const blob = new Blob([`<!DOCTYPE html>\n${clone.outerHTML}`], { type: 'text/html;charset=utf-8' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'la-galaxy-oficial-2026.html';
+      a.click();
+      URL.revokeObjectURL(a.href);
+      showToast('HTML exportado con imágenes incrustadas');
+    }
+
+    // ---------- 3. DATOS: 14 NOTICIAS ----------
+    const NEWS = [
+      { id: 1, cat: "Oficial", date: "24 Dic 2026", badge: "🎄 Oficial", title: "Comunicado Oficial — Días libres por Navidad hasta el sábado 26 de diciembre", summary: "El plantel descansa y recarga energías tras una exigente Fecha 1; vuelve para la Fecha 2.", body: "Informamos oficialmente a todo el plantel de LA Galaxy [LA] que quedan con días libres por Navidad hasta el sábado 26 de diciembre inclusive. Descansen junto a sus familias y vuelvan con todo para afrontar la Fecha 2 de ACH #REBIRTH y 2K America Cup." },
+      { id: 2, cat: "Partidos", date: "23 Dic 2026", badge: "ACH #REBIRTH", title: "¡Triunfo en el debut de ACH #REBIRTH! 5-2 ante Los Peligrosos FC", summary: "MVP 17.5 con hat-trick, gol y 2 asistencias de gotvyy, asistencia de Fepi y bnjijrr.", body: "Informe oficial de Benja Villa: LA Galaxy 5-2 Los Peligrosos FC. Goles LA: x3 17.5, x1 gotvyy. Asistencias: x2 gotvyy, x1 Fepi, x1 bnjijrr. Valla: Fepi (06:31). Rival: x2 criemejota, x2 lleray, Prada (06:59). Replay: HBReplay-2026-12-23-23h26m.hbr2 (88.91 KB)." },
+      { id: 3, cat: "Partidos", date: "23 Dic 2026", badge: "2K America Cup", title: "Fallo en 2K America Cup (AHPL T8): 4-1 oficial ante Instituto tras empate 4-4 en cancha", summary: "Incidente reglamentario con jotaerre' (Dark Empires) sin cancelar/firmar: descuento de 3 participaciones.", body: "En cancha fue 4-4 ante Instituto de Córdoba, pero el informe de Benja confirmó que jotaerre' pertenecía a Dark Empires sin cancelar/firmar, descontándose sus 3 participaciones en gol (4-1 oficial). Goles LA: x3 xzen, x1 Juanfer (AG). Asistencias: x2 AryR, x1 nakamura. Valla: Benja Villa (3:22). Replay: HBReplay-2026-12-23-22h58m.hbr2 (113.09 KB)." },
+      { id: 4, cat: "Partidos", date: "Dic 2026", badge: "🏆 Campeón", title: "¡CAMPEONES de la Copa de Verano 2K26!", summary: "Épica final 5-4 frente a Colo-Colo en el Estadio Monumental.", body: "LA Galaxy [LA] se consagró campeón de la Copa de Verano 2K26 tras vencer 5-4 a Colo-Colo en una final de infarto disputada en el Estadio Monumental con la alineación encabezada por 17.5, Ary R, gotay, nakamura, fepi y bnjijrr." },
+      { id: 5, cat: "Partidos", date: "Dic 2026", badge: "Semifinales", title: "Semifinales de infarto vs U. de Chile en el Estadio Nacional", summary: "1-0 con gol de Fepi asistido por Bnjijrr (58%-42% posesión); luego 2-4 con goles de alexitiko, AryR y nakamura.", body: "En las semifinales de la Copa de Verano 2K26 disputadas en el Estadio Nacional, LA Galaxy superó una serie intensísima: 1-0 con gol de Fepi asistido por Bnjijrr (58%-42% posesión) y 2-4 con anotaciones de alexitiko, AryR y nakamura." },
+      { id: 6, cat: "Momento de Forma", date: "24 Dic 2026", badge: "🔥 Capitán", title: "Momento de forma — 17.5 (Capitán)", summary: "Intratable de cara al arco, MVP en ACH #REBIRTH con triplete ante Los Peligrosos FC.", body: "17.5 atraviesa un nivel espectacular. Con su liderazgo (#2 / #17) y su hat-trick frente a Los Peligrosos FC, se consolida como el referente ofensivo de LA Galaxy [LA]." },
+      { id: 7, cat: "Momento de Forma", date: "24 Dic 2026", badge: "⚡ Figura", title: "Momento de forma — xzen (#10)", summary: "Figura excluyente en 2K America Cup tras su hat-trick contra Instituto de Córdoba.", body: "xzen demostró toda su jerarquía frente a Instituto de Córdoba firmando un triplete decisivo y siendo elegido Figura del partido en la AHPL T8." },
+      { id: 8, cat: "Momento de Forma", date: "24 Dic 2026", badge: "🧤 Polifuncional", title: "Momento de forma — Fepi (#11 / GK)", summary: "Arquerazo sólido (06:31 vs Los Peligrosos FC, asistencia incluida), lateral confiable y gol en semis.", body: "Fepi es el todoterreno de oro del equipo: responde con seguridad en el arco, suma asistencias y marcó el gol clave en semifinales frente a U. de Chile." },
+      { id: 9, cat: "Momento de Forma", date: "24 Dic 2026", badge: "🛡️ Defensa", title: "Momento de forma — AryR (#32 / #4)", summary: "Nominado entre los mejores defensores (ILF/ANFP), doblete de asistencias ante Instituto.", body: "AryR sigue demostrando por qué es uno de los mejores defensores del circuito, combinando firmeza atrás con un doblete de asistencias en la 2K America Cup." },
+      { id: 10, cat: "Momento de Forma", date: "24 Dic 2026", badge: "🎯 Sociedad", title: "Momento de forma — gotayy / gotvyy (G)", summary: "Partidazo en ACH #REBIRTH con gol y doble asistencia.", body: "gotayy (gotvyy) fue determinante en el debut de ACH #REBIRTH con 1 gol y 2 asistencias, rindiendo tanto de lateral como de extremo." },
+      { id: 11, cat: "Momento de Forma", date: "24 Dic 2026", badge: "🧤 Subcapitán", title: "Momento de forma — Benja Villa (#1 / SC)", summary: "Garante bajo los tres palos (3:22 ante Instituto) y voz de mando como subcapitán.", body: "Además de su seguridad en el arco, Benja Villa lidera los informes oficiales y mantiene al equipo ordenado en cada competencia." },
+      { id: 12, cat: "Momento de Forma", date: "24 Dic 2026", badge: "🧠 DT / SC", title: "Momento de forma — bnjijrr / bnji (SC & DT)", summary: "Dirección táctica, organización de plantillas/Discord y asistencias clave.", body: "bnjijrr combina la dirección táctica desde la banca con aporte directo en el campo: asistió ante Los Peligrosos FC y también en la semifinal vs U. de Chile." },
+      { id: 13, cat: "Momento de Forma", date: "24 Dic 2026", badge: "⚡ Banda", title: "Momento de forma — nakamura (#67)", summary: "Profundidad y desborde por banda, asistiendo a xzen en America Cup.", body: "nakamura mantiene su regularidad como extremo fijo, generando peligro constante y anotando en Copa de Verano." },
+      { id: 14, cat: "Plantel", date: "24 Dic 2026", badge: "👥 Nómina", title: "Momento de forma — toni (SC) y profundidad del plantel", summary: "Pilar defensivo junto a pope, mvxi, Prada, Gordo Carlos, bebe xock, kevincito, lleray, alexitiko, m7k, tauter y MssCris.", body: "El bloque defensivo liderado por toni (SC) y el compromiso de todo el plantel permiten rotaciones de altísimo nivel en ambos torneos simultáneos." }
+    ];
+
+    let newsCat = "Todas";
+    function setNewsCat(c) {
+      newsCat = c;
+      document.querySelectorAll('.ncat-pill').forEach(b => {
+        b.className = b.dataset.ncat === c
+          ? "ncat-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-gold text-la-deep"
+          : "ncat-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10";
+      });
+      renderNews();
+    }
+    function renderNews() {
+      const q = (document.getElementById('news-search')?.value || "").toLowerCase().trim();
+      const list = NEWS.filter(n => (newsCat === "Todas" || n.cat === newsCat) && (!q || n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q)));
+      document.getElementById('news-counter').textContent = `${list.length} noticias`;
+      const card = n => `
+        <article onclick="openNewsModal(${n.id})" class="la-card rounded-2xl p-5 cursor-pointer flex flex-col gap-2">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-la-gold/20 border border-la-gold/40 text-la-gold font-bold uppercase">${n.badge}</span>
+            <span class="text-slate-400">${n.date}</span>
+          </div>
+          <h3 class="font-display font-bold text-lg text-white leading-snug">${n.title}</h3>
+          <p class="text-xs text-slate-300 flex-1">${n.summary}</p>
+          <div class="text-xs font-bold text-la-gold pt-2 border-t border-white/10">Leer más →</div>
+        </article>
+      `;
+      document.getElementById('news-grid').innerHTML = list.map(card).join('');
+      document.getElementById('home-news-preview').innerHTML = NEWS.slice(0, 4).map(card).join('');
+    }
+    function openNewsModal(id) {
+      const n = NEWS.find(x => x.id === id);
+      if (!n) return;
+      document.getElementById('news-modal-body').innerHTML = `
+        <span class="px-2.5 py-0.5 rounded bg-la-gold text-la-deep text-xs font-extrabold uppercase">${n.badge}</span>
+        <h3 class="font-serifEdit italic font-bold text-3xl text-white">${n.title}</h3>
+        <p class="text-sm text-slate-200 leading-relaxed">${n.body}</p>
+      `;
+      showModal('news-modal');
+    }
+
+    // ---------- 4. LOS 9 FLYERS OFICIALES (RÉPLICAS FIELES) ----------
+    const FLYERS = [
+      { key: "image_1e8992.jpg", cat: "ACH #REBIRTH", title: "5X Inicial: LA Galaxy vs Los Peligrosos FC", sub: "ACH #REBIRTH • Fecha 1 • 21:30 HRS • Dignity Health Sports Park" },
+      { key: "image_1e898b.jpg", cat: "ACH #REBIRTH", title: "5X Inicial (Alt.): LA Galaxy vs Los Peligrosos FC", sub: "ACH #REBIRTH • Fecha 1 • 21:30 HRS • Dignity Health Sports Park" },
+      { key: "image_1e8971.jpg", cat: "ACH #REBIRTH", title: "Hoy juega LA vs Peligrosos", sub: "ACH #REBIRTH • Fecha 1 • 21:30 HRS • Hoy 23/12" },
+      { key: "image_1e896d.jpg", cat: "2K America Cup", title: "Hoy juega LA vs Instituto", sub: "2K America Cup • 22:30 HRS • Jueves 24/12" },
+      { key: "image_1e894f.jpg", cat: "Copa de Verano 2K26", title: "5X Inicial: LA Galaxy vs Colo-Colo", sub: "Copa de Verano 2K26 • 21:00 HRS • Dignity Health Sports Park" },
+      { key: "image_1e8935.jpg", cat: "Copa de Verano 2K26", title: "Gran Final • Copa de Verano 2K26", sub: "Colo-Colo V. LA Galaxy [LA] • 22:00 HRS • Estadio Monumental" },
+      { key: "image_1e8930.jpg", cat: "Copa de Verano 2K26", title: "5X Inicial: LA Galaxy vs U. de Chile", sub: "Copa de Verano 2K26 • 22:00 HRS • Estadio Nacional" },
+      { key: "image_1e892c.jpg", cat: "Copa de Verano 2K26", title: "Citación Oficial Semifinales vs U. de Chile", sub: "Copa de Verano 2K26 • 22:00 HRS • Estadio Nacional" },
+      { key: "image_1e8912.jpg", cat: "Copa de Verano 2K26", title: "Semifinales • Copa de Verano 2K26", sub: "Universidad de Chile V. LA Galaxy [LA] • Estadio Nacional" }
+    ];
+
+    function cardToken(pos, num, avatar, name, extra="") {
+      return `
+        <div class="bg-[#081A38]/90 border border-la-gold/60 rounded-md px-1 py-1.5 flex flex-col items-center justify-between text-center shadow">
+          <div class="w-full flex items-center justify-between text-[7px] font-bold text-la-gold px-0.5"><span>${pos}</span><span class="text-white">${num}</span></div>
+          <div class="w-7 h-7 rounded-full border border-la-gold bg-[#001F54] flex items-center justify-center text-[10px] font-bold text-white my-0.5">${extra}${avatar}</div>
+          <div class="text-[7px] italic font-serifEdit text-white truncate w-full">${name}</div>
+        </div>
+      `;
+    }
+
+    function buildFlyerReplica(fl) {
+      if (assetCache[fl.key]) {
+        return `<img src="${assetCache[fl.key]}" alt="${fl.title}" class="w-full h-full object-cover" />`;
+      }
+      const logoTiny = `<div class="w-7 h-8" data-brand-logo>${assetCache.logo ? `<img src="${assetCache.logo}" class="w-full h-full object-contain"/>` : LA_CREST_SVG}</div>`;
+      switch (fl.key) {
+        case "image_1e8992.jpg":
+          return `<div class="w-full h-full p-3 flex flex-col justify-between bg-gradient-to-b from-[#04142E] via-[#00245D] to-[#020A18] text-center">
+            <div class="flex justify-between items-start"><span class="text-[7px] bg-la-gold text-la-deep font-bold px-1.5 py-0.5 rounded">ACH #REBIRTH</span><span class="text-[7px] text-la-gold">★★★★★</span></div>
+            <div><div class="font-serifEdit italic text-2xl text-white leading-none">5X Inicial</div><div class="text-[8px] text-slate-300 tracking-wider uppercase mt-0.5">LA Galaxy vs Los Peligrosos FC</div></div>
+            <div class="space-y-1.5 my-1">
+              <div class="grid grid-cols-2 gap-1.5 px-6">${cardToken("EXT","2","2","17.5","👑")}${cardToken("EXT","67","67","nakamura")}</div>
+              <div class="grid grid-cols-2 gap-1.5 px-6">${cardToken("LAT","C","bn","bnjijrr")}${cardToken("LAT","G","G","gotayy")}</div>
+              <div class="flex justify-center"><div class="w-1/2">${cardToken("GK","GK","💂","Fepi")}</div></div>
+            </div>
+            <div class="text-[6.5px] text-slate-200 border-t border-la-gold/30 pt-1"><strong>Suplentes:</strong> BENJA VILLA • ARY R • XZEN • POPE • TONI • MVXI • PRADA</div>
+          </div>`;
+        case "image_1e898b.jpg":
+          return `<div class="w-full h-full p-3 flex flex-col justify-between bg-gradient-to-b from-[#04142E] via-[#00245D] to-[#020A18] text-center">
+            <div class="flex justify-between items-start"><span class="text-[7px] bg-la-gold text-la-deep font-bold px-1.5 py-0.5 rounded">ACH #REBIRTH</span><span class="text-[7px] text-la-gold">ALT</span></div>
+            <div><div class="font-serifEdit italic text-2xl text-white leading-none">5X Inicial</div><div class="text-[8px] text-slate-300 tracking-wider uppercase mt-0.5">LA Galaxy vs Los Peligrosos FC</div></div>
+            <div class="space-y-1.5 my-1">
+              <div class="grid grid-cols-2 gap-1.5 px-6">${cardToken("EXT","67","67","nakamura")}${cardToken("EXT","10","10","xzen")}</div>
+              <div class="grid grid-cols-2 gap-1.5 px-6">${cardToken("LAT","11","💂","Fepi")}${cardToken("LAT","32","32","Ary R")}</div>
+              <div class="grid grid-cols-2 gap-1.5 px-6">${cardToken("GK","GK","🎅","Benja Villa")}${cardToken("DT","DT","bn","bnjijrr")}</div>
+            </div>
+            <div class="text-[6.5px] text-slate-200 border-t border-la-gold/30 pt-1"><strong>Suplentes:</strong> 17.5 • POPE • TONI • MVXI • PRADA • LOS QUE SE UNAN.</div>
+          </div>`;
+        case "image_1e8971.jpg":
+          return `<div class="w-full h-full relative flex flex-col justify-between p-3 text-center" style="background:linear-gradient(90deg,#F4F6FA 0%,#001F54 49.5%,#111 50%,#991B1B 100%)">
+            <div class="relative z-10 text-left"><span class="text-[7px] bg-la-deep text-la-gold font-bold px-1.5 py-0.5 rounded">ACH #REBIRTH • F1</span></div>
+            <div class="relative z-10 bg-black/45 rounded-xl p-2 border border-la-gold/40">
+              <div class="font-serifEdit italic text-2xl text-white">Hoy juega</div>
+              <div class="font-display font-black text-sm text-la-gold">LA VS PELIGROSOS</div>
+              <div class="font-serifEdit italic text-4xl text-la-gold my-1">VS.</div>
+              <div class="flex justify-center gap-4 items-center">${logoTiny}<div class="w-7 h-7 rounded-full bg-red-900 border border-la-gold flex items-center justify-center text-[8px] font-bold">LPFC</div></div>
+            </div>
+            <div class="relative z-10 text-[7px] font-bold text-white bg-black/60 rounded py-1">21:30 HRS • HOY 23/12 • DIGNITY HEALTH SPORTS PARK</div>
+          </div>`;
+        case "image_1e896d.jpg":
+          return `<div class="w-full h-full relative flex flex-col justify-between p-3 text-center" style="background:linear-gradient(90deg,#F4F6FA 0%,#001F54 49.5%,#B91C1C 50%,#FFFFFF 100%)">
+            <div class="relative z-10 text-left"><span class="text-[7px] bg-la-gold text-la-deep font-bold px-1.5 py-0.5 rounded">2K AMERICA CUP</span></div>
+            <div class="relative z-10 bg-black/50 rounded-xl p-2 border border-la-gold/40">
+              <div class="font-serifEdit italic text-2xl text-white">Hoy juega</div>
+              <div class="font-display font-black text-sm text-la-gold">LA VS INSTITUTO</div>
+              <div class="font-serifEdit italic text-4xl text-la-gold my-1">VS.</div>
+              <div class="flex justify-center gap-4 items-center">${logoTiny}<div class="w-7 h-7 rounded bg-red-700 border border-white flex items-center justify-center text-[7px] font-bold text-white">IACC</div></div>
+            </div>
+            <div class="relative z-10 text-[7px] font-bold text-white bg-black/60 rounded py-1">22:30 HRS • JUEVES 24/12 • DIGNITY HEALTH SPORTS PARK</div>
+          </div>`;
+        case "image_1e894f.jpg":
+          return `<div class="w-full h-full p-3 flex flex-col justify-between bg-gradient-to-b from-[#04142E] via-[#00245D] to-[#020A18] text-center">
+            <div class="text-left"><span class="text-[7px] bg-la-gold text-la-deep font-bold px-1.5 py-0.5 rounded">COPA DE VERANO 2K26</span></div>
+            <div><div class="font-serifEdit italic text-2xl text-white leading-none">5X Inicial</div><div class="text-[8px] text-slate-300 uppercase mt-0.5">LA Galaxy vs Colo-Colo</div></div>
+            <div class="space-y-1.5 my-1">
+              <div class="grid grid-cols-4 gap-1">${cardToken("EXT","2","2","17.5","👑")}${cardToken("DEF","32","32","Ary R")}${cardToken("LAT","G","G","gotay")}${cardToken("EXT","67","67","naka")}</div>
+              <div class="grid grid-cols-2 gap-2 px-10">${cardToken("GK","GK","💂","fepi")}${cardToken("DT","DT","bn","bnjijrr")}</div>
+            </div>
+            <div class="text-[6.5px] text-slate-200 border-t border-la-gold/30 pt-1"><strong>Suplentes:</strong> GORDO • POPE • ALEXITIKO • LOS QUE SE UNAN.</div>
+          </div>`;
+        case "image_1e8935.jpg":
+          return `<div class="w-full h-full p-3 flex flex-col justify-between text-center bg-gradient-to-b from-[#1A1405] via-[#090B10] to-[#1A1405]">
+            <div class="text-la-gold text-sm">🏆</div>
+            <div class="font-serifEdit italic text-lg text-la-gold leading-tight">GRAN FINAL<br/>COPA DE VERANO 2K26</div>
+            <div class="flex items-center justify-center gap-2 my-1">
+              <div class="w-16 h-24 bg-[#001F54] border-2 border-la-gold rounded-lg -rotate-6 flex flex-col items-center justify-center p-1"><span class="text-[9px] font-black text-white">CC</span><span class="text-[7px] text-la-gold">Colo-Colo</span></div>
+              <span class="font-serifEdit italic text-2xl text-la-gold">V.</span>
+              <div class="w-16 h-24 bg-[#001F54] border-2 border-la-gold rounded-lg rotate-6 flex flex-col items-center justify-center p-1">${logoTiny}<span class="text-[6px] text-la-gold font-bold">LA [LA]</span></div>
+            </div>
+            <div class="text-[7px] text-la-gold font-bold border-t border-la-gold/30 pt-1">22:00 HRS • ESTADIO MONUMENTAL</div>
+          </div>`;
+        case "image_1e8930.jpg":
+          return `<div class="w-full h-full p-3 flex flex-col justify-between bg-gradient-to-b from-[#04142E] via-[#00245D] to-[#020A18] text-center">
+            <div class="text-left"><span class="text-[7px] bg-la-gold text-la-deep font-bold px-1.5 py-0.5 rounded">COPA DE VERANO 2K26</span></div>
+            <div><div class="font-serifEdit italic text-2xl text-white leading-none">5X Inicial</div><div class="text-[8px] text-slate-300 uppercase mt-0.5">LA Galaxy vs U. de Chile</div></div>
+            <div class="space-y-1.5 my-1">
+              <div class="grid grid-cols-4 gap-1">${cardToken("GK","1","C","Benja")}${cardToken("DEF","4","4","Ary R")}${cardToken("LAT","22","22","Bnji")}${cardToken("EXT","17","C","17.5")}</div>
+              <div class="grid grid-cols-2 gap-2 px-10">${cardToken("EXT","10","💂","Fepi")}${cardToken("DT","DT","LA","GALAXY")}</div>
+            </div>
+            <div class="text-[6.5px] text-slate-200 border-t border-la-gold/30 pt-1"><strong>Suplentes:</strong> GORDO • POPE • ALEXITIKO • LOS QUE SE UNAN.</div>
+          </div>`;
+        case "image_1e892c.jpg":
+          return `<div class="w-full h-full p-3 flex flex-col justify-between text-center bg-gradient-to-b from-[#1A1405] via-[#050C1B] to-[#1A1405] border border-la-gold/40">
+            <div class="text-[7px] text-la-gold font-bold uppercase">SEMIFINALES • COPA DE VERANO 2K26</div>
+            <div class="font-serifEdit italic text-lg text-white leading-tight">CITACIÓN OFICIAL<br/><span class="text-la-gold text-xs">vs U. de Chile</span></div>
+            <div class="text-[6.5px] text-slate-200 space-y-1 bg-black/45 p-2 rounded-lg border border-la-gold/30 text-left">
+              <div><strong class="text-la-gold">C:</strong> 17.5 • <strong class="text-la-gold">SC:</strong> BNJI, BENJA, TONI</div>
+              <div>FEPI (GK) • BEBE XOCK • GORDO CARLOS • KEVINCITO • GOTAYY • ALEXITIKO • PRADA • ARYR • BENJAA VILLA • TAUTER</div>
+            </div>
+            <div class="text-[7px] text-la-gold font-bold">22:00 HRS • ESTADIO NACIONAL</div>
+          </div>`;
+        default:
+          return `<div class="w-full h-full p-3 flex flex-col justify-between text-center bg-gradient-to-b from-[#1A1405] via-[#090B10] to-[#1A1405]">
+            <div class="text-[7px] text-la-gold font-bold uppercase">COPA DE VERANO 2K26</div>
+            <div class="font-serifEdit italic text-lg text-la-gold leading-tight">SEMIFINALES</div>
+            <div class="flex items-center justify-center gap-2 my-1">
+              <div class="w-16 h-24 bg-[#001F54] border-2 border-la-gold rounded-lg -rotate-6 flex flex-col items-center justify-center p-1"><span class="text-sm font-black text-red-500">U</span><span class="text-[6px] text-white">U. de Chile</span></div>
+              <span class="font-serifEdit italic text-2xl text-la-gold">V.</span>
+              <div class="w-16 h-24 bg-[#001F54] border-2 border-la-gold rounded-lg rotate-6 flex flex-col items-center justify-center p-1">${logoTiny}<span class="text-[6px] text-la-gold font-bold">LA [LA]</span></div>
+            </div>
+            <div class="text-[7px] text-la-gold font-bold border-t border-la-gold/30 pt-1">22:00 HRS • ESTADIO NACIONAL</div>
+          </div>`;
+      }
+    }
+
+    let flyerFilter = "Todos";
+    function setFlyerFilter(f) {
+      flyerFilter = f;
+      document.querySelectorAll('.ff-pill').forEach(b => {
+        b.className = b.dataset.ff === f
+          ? "ff-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-gold text-la-deep"
+          : "ff-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10";
+      });
+      renderFlyers();
+    }
+
+    function renderFlyers() {
+      const list = FLYERS.filter(f => flyerFilter === "Todos" || f.cat === flyerFilter);
+      document.getElementById('flyers-grid').innerHTML = list.map(f => `
+        <div class="space-y-2">
+          <div onclick="openFlyerLightbox('${f.key}')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform">
+            ${buildFlyerReplica(f)}
+          </div>
+          <div class="flex items-start justify-between gap-2 px-1">
+            <div class="min-w-0">
+              <div class="text-xs font-bold text-white truncate">${f.title}</div>
+              <div class="text-[10px] text-slate-400 truncate">${f.sub}</div>
+            </div>
+            <label class="cursor-pointer flex-shrink-0 px-2 py-1 rounded bg-white/5 hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-slate-300 border border-white/15">
+              Reemplazar
+              <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'${f.key}')" />
+            </label>
+          </div>
+        </div>
+      `).join('');
+
+      document.getElementById('home-flyers-preview').innerHTML = [FLYERS[0], FLYERS[2], FLYERS[3], FLYERS[5]].map(f => `
+        <div onclick="openFlyerLightbox('${f.key}')" class="flyer-frame cursor-pointer hover:scale-[1.02] transition-transform">${buildFlyerReplica(f)}</div>
+      `).join('');
+    }
+
+    function openFlyerLightbox(key) {
+      const f = FLYERS.find(x => x.key === key);
+      if (!f) return;
+      document.getElementById('flyer-modal-body').innerHTML = `
+        <div class="flyer-frame w-full">${buildFlyerReplica(f)}</div>
+        <div class="pt-1">
+          <div class="font-display font-bold text-lg text-white">${f.title}</div>
+          <div class="text-xs text-slate-300">${f.sub}</div>
+          <div class="text-[10px] font-mono text-la-gold mt-1">Ranura: ${f.key}</div>
+        </div>
+      `;
+      showModal('flyer-modal');
+    }
+
+    function renderAssetSlots() {
+      document.getElementById('asset-slots').innerHTML = FLYERS.map(f => `
+        <div class="p-2.5 rounded-xl bg-la-deep/80 border border-white/10 flex items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="font-bold text-white truncate">${f.title}</div>
+            <div class="text-[10px] font-mono ${assetCache[f.key] ? 'text-emerald-400' : 'text-slate-400'}">${assetCache[f.key] ? '✅ Real cargado' : f.key}</div>
+          </div>
+          <label class="cursor-pointer px-2 py-1 rounded bg-la-navy hover:bg-la-gold hover:text-la-deep text-[10px] font-bold text-white flex-shrink-0">
+            Subir
+            <input type="file" accept="image/*" class="hidden" onchange="handleSingleFlyerUpload(event,'${f.key}')" />
+          </label>
+        </div>
+      `).join('');
+    }
+
+    function openAssetManager() { renderAssetSlots(); showModal('asset-modal'); }
+    function closeAssetManager() { closeModal('asset-modal'); }
+
+    // Drag & Drop Zone
+    const dz = document.getElementById('drop-zone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('border-la-gold', 'bg-la-gold/10'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('border-la-gold', 'bg-la-gold/10'));
+    dz.addEventListener('drop', e => {
+      e.preventDefault();
+      dz.classList.remove('border-la-gold', 'bg-la-gold/10');
+      handleMultiFlyerUpload(e.dataTransfer.files);
+    });
+
+    // ---------- 5. PLANTEL (20 JUGADORES) + CANCHA 5X (4 PRESETS) ----------
+    const PLAYERS = [
+      { id: "17.5", name: "17.5", num: "2", av: "2", role: "Capitán • EXT", cats: ["Capitanía", "Ataque / EXT"], form: 97, note: "MVP ACH #REBIRTH (x3 goles)" },
+      { id: "xzen", name: "xzen", num: "10", av: "10", role: "EXT / LAT", cats: ["Ataque / EXT", "Defensa / LAT"], form: 95, note: "Figura 2K America Cup (x3 goles)" },
+      { id: "gotayy", name: "gotayy", num: "G", av: "G", role: "LAT / EXT", cats: ["Defensa / LAT", "Ataque / EXT"], form: 92, note: "x1 Gol y x2 Asist. ACH #REBIRTH" },
+      { id: "Fepi", name: "Fepi", num: "11", av: "💂", role: "GK / LAT / EXT", cats: ["Arqueros", "Defensa / LAT", "Ataque / EXT"], form: 90, note: "Valla 06:31, x1 Asist. y gol en semis" },
+      { id: "AryR", name: "AryR", num: "32", av: "32", role: "DEF / LAT", cats: ["Defensa / LAT"], form: 89, note: "x2 Asist. vs Instituto, nominado ILF/ANFP" },
+      { id: "bnjijrr", name: "bnjijrr", num: "C", av: "bn", role: "Subcapitán • DT / LAT", cats: ["Capitanía", "Defensa / LAT"], form: 88, note: "Asistencias en ACH y semis vs U. de Chile" },
+      { id: "Benja", name: "Benja Villa", num: "1", av: "🎅", role: "Subcapitán • GK", cats: ["Capitanía", "Arqueros"], form: 86, note: "Valla 3:22 vs Instituto + Informes" },
+      { id: "nakamura", name: "nakamura", num: "67", av: "67", role: "EXT", cats: ["Ataque / EXT"], form: 85, note: "x1 Asist. America Cup y gol en Copa de Verano" },
+      { id: "toni", name: "toni", num: "TP", av: "TP", role: "Subcapitán • DEF", cats: ["Capitanía", "Defensa / LAT"], form: 82, note: "Pilar defensivo y voz de mando" },
+      { id: "pope", name: "pope", num: "LA", av: "LA", role: "Rotación", cats: ["Polivalentes / Rotación"], form: 78, note: "Convocado permanente" },
+      { id: "mvxi", name: "mvxi", num: "?+", av: "?+", role: "Rotación", cats: ["Polivalentes / Rotación"], form: 77, note: "Convocado permanente" },
+      { id: "Prada", name: "Prada", num: "P", av: "😊", role: "Rotación / GK", cats: ["Polivalentes / Rotación", "Arqueros"], form: 76, note: "Disponible en sala" },
+      { id: "Gordo", name: "Gordo Carlos", num: "GC", av: "GC", role: "Rotación", cats: ["Polivalentes / Rotación"], form: 75, note: "Citado semis Copa de Verano" },
+      { id: "alexitiko", name: "alexitiko", num: "A", av: "A", role: "Rotación / EXT", cats: ["Polivalentes / Rotación", "Ataque / EXT"], form: 76, note: "Gol en semifinal vs U. de Chile" },
+      { id: "lleray", name: "lleray", num: "LL", av: "LL", role: "Rotación", cats: ["Polivalentes / Rotación"], form: 74, note: "Plantel activo 2026" },
+      { id: "bebe", name: "bebe xock", num: "BX", av: "BX", role: "Rotación", cats: ["Polivalentes / Rotación"], form: 73, note: "Citado semis Copa de Verano" },
+      { id: "kevincito", name: "kevincito", num: "K", av: "K", role: "Rotación", cats: ["Polivalentes / Rotación"], form: 73, note: "Citado semis Copa de Verano" },
+      { id: "m7k", name: "m7k", num: "M7", av: "M7", role: "Rotación", cats: ["Polivalentes / Rotación"], form: 71, note: "Plantel activo 2026" },
+      { id: "tauter", name: "tauter", num: "T", av: "T", role: "Rotación", cats: ["Polivalentes / Rotación"], form: 72, note: "Citado semis Copa de Verano" },
+      { id: "MssCris", name: "MssCris", num: "MC", av: "MC", role: "Rotación", cats: ["Polivalentes / Rotación"], form: 71, note: "Plantel activo 2026" }
+    ];
+
+    let squadFilter = "Todos";
+    function setSquadFilter(f) {
+      squadFilter = f;
+      document.querySelectorAll('.sf-pill').forEach(b => {
+        b.className = b.dataset.sf === f
+          ? "sf-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-gold text-la-deep"
+          : "sf-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10";
+      });
+      renderSquad();
+    }
+
+    function renderSquad() {
+      const list = PLAYERS.filter(p => squadFilter === "Todos" || p.cats.includes(squadFilter));
+      document.getElementById('squad-grid').innerHTML = list.map(p => `
+        <div class="la-card rounded-2xl p-4 space-y-2.5">
+          <div class="flex items-center gap-3">
+            <div class="w-12 h-12 rounded-full hax-disc flex items-center justify-center font-display font-bold text-lg text-white flex-shrink-0">${p.av}</div>
+            <div class="min-w-0">
+              <div class="font-display font-bold text-lg text-white truncate">${p.name} <span class="text-xs text-la-gold">#${p.num}</span></div>
+              <div class="text-[11px] text-slate-300">${p.role}</div>
+            </div>
+          </div>
+          <div class="space-y-1">
+            <div class="flex justify-between text-[11px]"><span class="text-slate-400">Forma</span><span class="font-bold text-la-gold">${p.form}/100</span></div>
+            <div class="w-full h-1.5 rounded-full bg-la-dark overflow-hidden"><div class="h-full ${p.form >= 90 ? 'bg-emerald-400' : 'bg-la-gold'}" style="width:${p.form}%"></div></div>
+          </div>
+          <div class="text-[11px] text-slate-300 pt-1 border-t border-white/10">${p.note}</div>
+        </div>
+      `).join('');
+    }
+
+    const PITCH_PRESETS = {
+      ach1: { label: "ACH #REBIRTH Op. 1 (vs Peligrosos)", top: ["17.5", "nakamura"], mid: ["bnjijrr", "gotayy"], gk: ["Fepi"] },
+      ach2: { label: "ACH #REBIRTH Op. 2 (vs Peligrosos) • bnjijrr DT", top: ["nakamura", "xzen"], mid: ["Fepi", "AryR"], gk: ["Benja"] },
+      veranoFinal: { label: "Copa de Verano Final (vs Colo-Colo) • bnjijrr DT", top: ["17.5", "nakamura"], mid: ["AryR", "gotayy"], gk: ["Fepi"] },
+      veranoSemi: { label: "Copa de Verano Semi (vs U. de Chile)", top: ["17.5", "Fepi"], mid: ["AryR", "bnjijrr"], gk: ["Benja"] }
+    };
+
+    function setPitchPreset(k) {
+      Object.keys(PITCH_PRESETS).forEach(id => {
+        document.getElementById(`pp-${id}`).className = id === k
+          ? "px-3 py-2 rounded-lg text-xs font-bold bg-la-gold text-la-deep"
+          : "px-3 py-2 rounded-lg text-xs font-bold bg-la-deep text-slate-200 border border-white/15";
+      });
+      const pr = PITCH_PRESETS[k];
+      const node = (id, pos) => {
+        const p = PLAYERS.find(x => x.id === id) || PLAYERS[0];
+        return `<button onclick="showPitchDetail('${p.id}')" class="flex flex-col items-center gap-1 group">
+          <span class="text-[10px] font-bold bg-la-dark text-la-gold px-2 py-0.5 rounded border border-la-gold/40">${pos}</span>
+          <div class="w-14 h-14 rounded-full hax-disc flex items-center justify-center text-xl font-display font-bold text-white group-hover:scale-110 transition-transform">${p.av}</div>
+          <span class="text-xs font-bold text-white">${p.name}</span>
+        </button>`;
+      };
+      document.getElementById('pitch-box').innerHTML = `
+        <div class="text-center"><span class="px-3 py-1 rounded-full bg-la-dark border border-la-gold/50 text-la-gold text-xs font-bold uppercase">${pr.label}</span></div>
+        <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto w-full">${pr.top.map(i => node(i, 'EXT')).join('')}</div>
+        <div class="border-t border-white/20 my-2"></div>
+        <div class="grid grid-cols-2 gap-4 max-w-sm mx-auto w-full">${pr.mid.map(i => node(i, 'LAT')).join('')}</div>
+        <div class="flex justify-center mt-2">${pr.gk.map(i => node(i, 'GK')).join('')}</div>
+      `;
+      showPitchDetail(pr.top[0]);
+    }
+
+    function showPitchDetail(id) {
+      const p = PLAYERS.find(x => x.id === id) || PLAYERS[0];
+      document.getElementById('pitch-detail').innerHTML = `
+        <div class="flex items-center gap-4">
+          <div class="w-16 h-16 rounded-full hax-disc flex items-center justify-center text-2xl font-display font-bold">${p.av}</div>
+          <div><div class="font-display font-bold text-2xl text-white">${p.name}</div><div class="text-xs font-bold text-la-gold">${p.role} • #${p.num}</div></div>
+        </div>
+        <p class="text-sm text-slate-200">${p.note}</p>
+        <div class="text-xs text-la-gold font-bold">Momento de Forma: ${p.form}/100</div>
+      `;
+    }
+
+    // ---------- 6. KIT ROOM (LOCAL BLANCA SASH & VISITA NAVY) ----------
+    let kitType = "home", kitSide = "front";
+    function updateKitButtons() {
+      document.getElementById('kb-home').className = kitType === 'home' ? "px-4 py-2 rounded-lg text-xs font-bold uppercase bg-la-gold text-la-deep" : "px-4 py-2 rounded-lg text-xs font-bold uppercase bg-la-dark text-slate-200 border border-white/15";
+      document.getElementById('kb-away').className = kitType === 'away' ? "px-4 py-2 rounded-lg text-xs font-bold uppercase bg-la-gold text-la-deep" : "px-4 py-2 rounded-lg text-xs font-bold uppercase bg-la-dark text-slate-200 border border-white/15";
+      document.getElementById('kb-front').className = kitSide === 'front' ? "px-4 py-2 rounded-lg text-xs font-bold uppercase bg-la-steel text-white border border-la-gold/50" : "px-4 py-2 rounded-lg text-xs font-bold uppercase bg-la-dark text-slate-200 border border-white/15";
+      document.getElementById('kb-back').className = kitSide === 'back' ? "px-4 py-2 rounded-lg text-xs font-bold uppercase bg-la-steel text-white border border-la-gold/50" : "px-4 py-2 rounded-lg text-xs font-bold uppercase bg-la-dark text-slate-200 border border-white/15";
+    }
+    function setKitType(t) { kitType = t; updateKitButtons(); renderKit(); }
+    function setKitSide(s) { kitSide = s; updateKitButtons(); renderKit(); }
+    function quickKit(name, num) {
+      document.getElementById('kit-name').value = name;
+      document.getElementById('kit-num').value = num;
+      kitSide = "back"; updateKitButtons(); renderKit();
+    }
+    function renderKit() {
+      const name = (document.getElementById('kit-name')?.value || "17.5").toUpperCase();
+      const num = (document.getElementById('kit-num')?.value || "2").toUpperCase();
+      const isHome = kitType === "home";
+      const base = isHome ? "#FFFFFF" : "#001F54";
+      const trim = isHome ? "#001F54" : "#FFD200";
+      const backColor = isHome ? "#001F54" : "#FFD200";
+      const crestInside = assetCache.logo
+        ? `<image href="${assetCache.logo}" x="166" y="102" width="44" height="48" preserveAspectRatio="xMidYMid meet"/>`
+        : `<g transform="translate(166,102) scale(0.2)">${LA_CREST_SVG.replace(/<svg[^>]*>|<\/svg>/g, '')}</g>`;
+
+      document.getElementById('kit-stage').innerHTML = `
+        <svg viewBox="0 0 300 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
+          <path d="M85 45 L115 28 C135 45 165 45 185 28 L215 45 L285 95 L258 145 L220 120 L225 295 L75 295 L80 120 L42 145 L15 95 Z" fill="${base}" stroke="#64748B" stroke-width="2"/>
+          <path d="M115 28 C135 55 165 55 185 28" fill="none" stroke="${trim}" stroke-width="7"/>
+          ${kitSide === 'front' ? (isHome ? `
+            <path d="M60 258 L195 72 L232 72 L98 278 Z" fill="#001F54"/>
+            <path d="M52 248 L187 72 L194 72 L59 258 Z" fill="#FFD200"/>
+            <path d="M98 278 L232 72 L239 72 L105 288 Z" fill="#FFD200"/>
+            <text x="150" y="196" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="800" font-size="19" fill="#001F54" opacity="0.9">HERBALIFE</text>
+            <text x="188" y="96" text-anchor="middle" font-size="8" fill="#FFD200">★★★★★</text>
+            ${crestInside}
+          ` : `
+            <text x="150" y="106" text-anchor="middle" font-size="11" fill="#FFD200">★ ★ ★ ★ ★</text>
+            <g transform="translate(115,112) scale(0.32)">${LA_CREST_SVG.replace(/<svg[^>]*>|<\/svg>/g, '')}</g>
+          `) : `
+            <text x="150" y="122" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="800" font-size="20" fill="${backColor}">${name}</text>
+            <text x="150" y="218" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="900" font-size="82" fill="${backColor}">${num}</text>
+          `}
+        </svg>
+      `;
+    }
+
+    // ---------- 7. INFORMES .HBR2 ----------
+    function openReportModal(type) {
+      const html = type === 'ach'
+        ? `<span class="px-2 py-0.5 bg-la-gold text-la-deep rounded text-xs font-bold">ACH #REBIRTH</span>
+           <h3 class="font-display font-bold text-2xl text-white">LA Galaxy 5 - 2 Los Peligrosos FC</h3>
+           <p class="text-sm text-slate-200"><strong>Goles LA:</strong> x3 17.5, x1 gotvyy • <strong>Asistencias:</strong> x2 gotvyy, x1 Fepi, x1 bnjijrr • <strong>Valla:</strong> Fepi (06:31)</p>
+           <p class="text-sm text-slate-300"><strong>Rival:</strong> x2 criemejota, x2 lleray, Prada (06:59)</p>
+           <div class="p-3 bg-la-deep rounded-xl font-mono text-xs text-la-gold">HBReplay-2026-12-23-23h26m.hbr2 (88.91 KB)</div>`
+        : `<span class="px-2 py-0.5 bg-amber-400 text-la-deep rounded text-xs font-bold">2K America Cup • AHPL T8</span>
+           <h3 class="font-display font-bold text-2xl text-white">LA Galaxy 4 - 1 Instituto (4-4 cancha)</h3>
+           <p class="text-sm text-slate-200"><strong>Goles LA:</strong> x3 xzen, x1 Juanfer (AG) • <strong>Asistencias:</strong> x2 AryR, x1 nakamura • <strong>Valla:</strong> Benja Villa (3:22)</p>
+           <p class="text-xs bg-amber-500/15 border border-amber-400/40 p-3 rounded-xl text-amber-100"><strong>Incidente jotaerre':</strong> Jugador de Dark Empires sin cancelar/firmar → descuento de sus 3 participaciones en gol.</p>
+           <div class="p-3 bg-la-deep rounded-xl font-mono text-xs text-la-gold">HBReplay-2026-12-23-22h58m.hbr2 (113.09 KB)</div>`;
+      document.getElementById('report-modal-body').innerHTML = html;
+      showModal('report-modal');
+    }
+
+    // ---------- 8. DISCORD & UTILIDADES ----------
+    function updateHoyJuega() {
+      const r = document.getElementById('hj-rival').value || "Rival";
+      const t = document.getElementById('hj-torneo').value || "Torneo";
+      const h = document.getElementById('hj-hora').value || "21:30";
+      document.getElementById('d-tpl-3').textContent = `**🔥 HOY JUEGA LA GALAXY [LA]**\n🏆 **Torneo:** ${t}\n🆚 **Rival:** ${r}\n🕘 **Hora:** ${h} hrs (Chile)\n🏟️ **Estadio:** Dignity Health Sports Park\n¡Vamos equipo! 💙💛 @everyone`;
+    }
+
+    function navigateTo(v) {
+      document.querySelectorAll('.spa-view').forEach(s => s.classList.remove('active'));
+      const el = document.getElementById(`view-${v}`);
+      if (el) el.classList.add('active');
+      document.querySelectorAll('.nav-btn').forEach(b => {
+        b.className = b.dataset.nav === v
+          ? "nav-btn px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-la-gold bg-la-navy border border-la-gold/50"
+          : "nav-btn px-3 py-2 rounded-lg text-xs font-bold uppercase tracking-wider text-slate-200 hover:text-white hover:bg-white/5 border border-transparent";
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function toggleMobileMenu() {
+      document.getElementById('mobile-menu').classList.toggle('hidden');
+      document.getElementById('m-open').classList.toggle('hidden');
+      document.getElementById('m-close').classList.toggle('hidden');
+    }
+    function closeMobileMenu() {
+      document.getElementById('mobile-menu').classList.add('hidden');
+      document.getElementById('m-open').classList.remove('hidden');
+      document.getElementById('m-close').classList.add('hidden');
+    }
+    function showModal(id) { const m = document.getElementById(id); m.classList.remove('hidden'); m.classList.add('flex'); }
+    function closeModal(id) { const m = document.getElementById(id); m.classList.add('hidden'); m.classList.remove('flex'); }
+    ['asset-modal','news-modal','report-modal','flyer-modal'].forEach(id => {
+      document.getElementById(id).addEventListener('click', e => { if (e.target.id === id) closeModal(id); });
+    });
+
+    function copyText(text, msg = 'Copiado') {
+      const ta = document.createElement('textarea');
+      ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
+      showToast(msg);
+    }
+    function copyFrom(id, msg) { copyText(document.getElementById(id).value, msg); }
+    let tmr = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      document.getElementById('toast-msg').textContent = msg;
+      t.classList.remove('translate-y-20', 'opacity-0');
+      t.classList.add('translate-y-0', 'opacity-100');
+      clearTimeout(tmr);
+      tmr = setTimeout(() => { t.classList.add('translate-y-20', 'opacity-0'); t.classList.remove('translate-y-0', 'opacity-100'); }, 2400);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      applyBrandLogo();
+      renderNews();
+      renderSquad();
+      setPitchPreset('ach1');
+      renderKit();
+      renderFlyers();
+      updateHoyJuega();
+      loadAllAssets();
+    });
+  </script>
+
+</body></html>
