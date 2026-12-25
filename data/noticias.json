@@ -1,6 +1,13 @@
 [
   {
     "tipo": "aviso",
+    "canal": "📅｜fixtures",
+    "fecha": "2026-12-25T21:16:59.488111+00:00",
+    "texto": "EL LUNES ES LA @everyone",
+    "imagen": "img/flyer_20261225_181659_a5a31ad2-fa0d-415d-8bea-831aca277439.png"
+  },
+  {
+    "tipo": "aviso",
     "canal": "⏰｜horarios",
     "fecha": "2026-12-25T21:10:36.286988+00:00",
     "texto": "**🔥 OFI — JUEGA LA GALAXY [LA]**\n:x5ic: :logopl: **LA Galaxy [LA]** vs. **The Escuadra** :CATE:\n📅 **Fecha:** Lunes 28/12\n🕘 **Hora:** 21:30 hrs (Chile)\n🏟️ **Estadio:** Dignity Health Sports Park\nConfirmen asistencia reaccionando con ✅ @everyone",
