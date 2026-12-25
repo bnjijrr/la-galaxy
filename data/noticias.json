@@ -1,5 +1,15 @@
 [
   {
+    "id": "ofi-la-vs-escuadra-2026-12-28",
+    "tipo": "ofi",
+    "canal": "noticias",
+    "titulo": "Lunes juega LA Galaxy [LA] vs. The Escuadra",
+    "marcador": "21:30 HRS · LUNES 28/12",
+    "texto": "Modalidad X5 · Dignity Health Sports Park. Confirmen asistencia en Discord antes de la citación.",
+    "imagen": "img/flyer-la-vs-escuadra-28-12.jpg",
+    "fecha": "2026-12-28T21:30:00-03:00"
+  },
+   {
     "tipo": "aviso",
     "canal": "📅｜fixtures",
     "fecha": "2026-12-25T21:16:59.488111+00:00",
