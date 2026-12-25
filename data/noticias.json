@@ -1,5 +1,19 @@
 [
   {
+    "tipo": "aviso",
+    "canal": "🌐│general-con-pope",
+    "fecha": "2026-12-25T18:35:09.084138+00:00",
+    "texto": "",
+    "imagen": "img/flyer_20261225_153508_rn_image_picker_lib_temp_d3cebc43-9361-4c15-865d-2062ccb1f40b.jpg"
+  },
+  {
+    "tipo": "aviso",
+    "canal": "🌐│general-con-pope",
+    "fecha": "2026-12-25T18:35:09.078423+00:00",
+    "texto": "",
+    "imagen": "img/flyer_20261225_153508_rn_image_picker_lib_temp_d3cebc43-9361-4c15-865d-2062ccb1f40b.jpg"
+  },
+  {
     "tipo": "ofi",
     "canal": "🗂│registro-de-oficiales",
     "fecha": "2026-12-25T04:27:30.354425+00:00",
