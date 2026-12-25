@@ -2138,4 +2138,49 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
     });
   </script>
 
+<section id="lg-auto-panel" class="max-w-6xl mx-auto px-4 py-10 space-y-8">
+  <div class="rounded-2xl border border-[#FFD200]/30 bg-[#00245D]/80 p-6">
+    <h2 class="text-2xl font-bold text-[#FFD200] mb-4">Últimas noticias y flyers</h2>
+    <div id="lg-noticias" class="grid gap-4 md:grid-cols-2"></div>
+  </div>
+
+  <div class="rounded-2xl border border-[#FFD200]/30 bg-[#001F54]/80 p-6">
+    <h2 class="text-2xl font-bold text-[#FFD200] mb-3">Titular sugerido</h2>
+    <div id="lg-titular" class="space-y-1 text-white/90"></div>
+  </div>
+</section>
+
+<script>
+(async () => {
+  const bust = `?v=${Date.now()}`;
+  const [noticiasRes, titularRes] = await Promise.all([
+    fetch(`data/noticias.json${bust}`).catch(() => null),
+    fetch(`data/titular.json${bust}`).catch(() => null)
+  ]);
+
+  const noticiasEl = document.getElementById("lg-noticias");
+  if (noticiasRes && noticiasRes.ok && noticiasEl) {
+    const noticias = await noticiasRes.json();
+    noticiasEl.innerHTML = noticias.length
+      ? noticias.slice(0, 12).map(n => `
+          <article class="rounded-xl border border-white/10 bg-[#040E21]/90 p-4 space-y-2">
+            <div class="text-xs uppercase tracking-wider text-[#FFC700]">${n.tipo || "aviso"} · #${n.canal || ""}</div>
+            ${n.marcador ? `<div class="text-lg font-bold text-white">${n.marcador}</div>` : ""}
+            <p class="text-sm text-white/85 whitespace-pre-line">${(n.texto || "").replace(/</g, "&lt;")}</p>
+            ${n.imagen ? `<img src="${n.imagen}" alt="flyer" loading="lazy" class="rounded-lg max-h-72 w-full object-cover">` : ""}
+          </article>
+        `).join("")
+      : `<p class="text-white/70">Sin noticias aún.</p>`;
+  }
+
+  const titularEl = document.getElementById("lg-titular");
+  if (titularRes && titularRes.ok && titularEl) {
+    const t = await titularRes.json();
+    titularEl.innerHTML = `
+      <p><span class="text-[#FFD200] font-semibold">x5:</span> ${(t.x5 || []).join(", ") || "Pendiente"}</p>
+      <p><span class="text-[#FFD200] font-semibold">x7:</span> ${(t.x7 || []).join(", ") || "Pendiente"}</p>
+    `;
+  }
+})();
+</script>
 </body></html>
