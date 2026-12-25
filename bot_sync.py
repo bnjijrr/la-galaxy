@@ -132,6 +132,7 @@ def actualizar_stats_y_noticia(msg):
             p = ensure_player(nombre)
             p["asist"] += cant
             participantes.add(nombre)
+            participantes.add(nombre)
 
     if fig_m:
         mvp_raw = re.sub(r"^[^\w]+", "", fig_m.group(1).splitlines()[0]).strip()
@@ -221,3 +222,4 @@ async def procesar_mensaje_la_galaxy(message):
         })
         save_json(news_path, noticias)
         git_push(f"Noticia/flyer desde #{message.channel.name}")
+
