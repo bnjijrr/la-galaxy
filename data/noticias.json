@@ -1,5 +1,14 @@
 [
   {
+    "tipo": "ofi",
+    "canal": "🗂│registro-de-oficiales",
+    "fecha": "2026-12-25T00:52:54.163992+00:00",
+    "marcador": "4 - 2",
+    "incidente": "",
+    "texto": "LA Galaxy 4 - 2 Colo-Colo\nGoles: x4 bnji\nAsistencias: x1 fepi",
+    "imagen": null
+  },
+  {
     "tipo": "aviso",
     "canal": "📅｜fixtures",
     "fecha": "2026-12-25T00:49:30.310887+00:00",
