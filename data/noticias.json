@@ -1,6 +1,13 @@
 [
   {
     "tipo": "aviso",
+    "canal": "📅｜fixtures",
+    "fecha": "2026-12-25T00:49:20.621913+00:00",
+    "texto": "!titular x5",
+    "imagen": null
+  },
+  {
+    "tipo": "aviso",
     "canal": "⏰｜horarios",
     "fecha": "2026-12-25T00:49:05.366360+00:00",
     "texto": "!titular x5",
