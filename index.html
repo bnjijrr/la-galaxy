@@ -1496,7 +1496,7 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
                 <div class="text-xs uppercase tracking-wider text-[#FFC700]">${escapeHtml(n.tipo || "aviso")} · #${escapeHtml(n.canal || "")}</div>
                 ${n.marcador ? `<div class="text-lg font-bold text-white">${escapeHtml(n.marcador)}</div>` : ""}
                 <p class="text-sm text-white/85 whitespace-pre-line">${escapeHtml(n.texto || "")}</p>
-                ${n.imagen ? `<img src="${escapeHtml(n.imagen)}" alt="flyer" loading="lazy" class="rounded-lg max-h-96 w-full object-contain bg-black/30">` : ""}
+                ${n.imagen ? `<img src="${escapeHtml(n.imagen)}" alt="flyer" class="rounded-lg max-h-96 w-full object-contain bg-black/30">` : ""}
               </article>
             `).join("")
           : `<p class="text-white/70">Sin noticias aún.</p>`;
