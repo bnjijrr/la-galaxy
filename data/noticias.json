@@ -1,5 +1,14 @@
 [
   {
+    "tipo": "ofi",
+    "canal": "🗂│registro-de-oficiales",
+    "fecha": "2026-12-25T04:27:30.354425+00:00",
+    "marcador": "3 - 2",
+    "incidente": "",
+    "texto": "Partido: LA Galaxy [LA] 3 - 2 Colo-Colo\nG: x2 bnji, x1 fepi\nA: x1 fepi, x1 bnji\nFIGURA: bnji\nINCIDENTE:",
+    "imagen": null
+  },
+  {
     "tipo": "aviso",
     "canal": "🌐│general-con-pope",
     "fecha": "2026-12-25T01:48:09.470143+00:00",
