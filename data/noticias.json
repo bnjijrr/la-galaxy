@@ -1,6 +1,20 @@
 [
   {
     "tipo": "aviso",
+    "canal": "🌐│general-con-pope",
+    "fecha": "2026-12-25T21:01:21.146968+00:00",
+    "texto": "bien cabros",
+    "imagen": "img/flyer_20261225_180120_image.png"
+  },
+  {
+    "tipo": "aviso",
+    "canal": "🌐│general-con-pope",
+    "fecha": "2026-12-25T21:01:21.118260+00:00",
+    "texto": "bien cabros",
+    "imagen": "img/flyer_20261225_180120_image.png"
+  },
+  {
+    "tipo": "aviso",
     "canal": "⏰｜horarios",
     "fecha": "2026-12-25T21:00:40.884471+00:00",
     "texto": "🟠 #2K 🔼 AMERICA CUP | AHPL | [T8] ⚪ #🚨┆fixture-1ra",
