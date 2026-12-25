@@ -1,1 +1,18 @@
-{}
+{
+  "bnji": {
+    "pj": 1,
+    "pg": 0,
+    "goles": 4,
+    "asist": 0,
+    "ag": 0,
+    "mvp": 1
+  },
+  "fepi": {
+    "pj": 0,
+    "pg": 0,
+    "goles": 0,
+    "asist": 1,
+    "ag": 0,
+    "mvp": 0
+  }
+}
