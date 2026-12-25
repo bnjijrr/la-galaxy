@@ -38,6 +38,39 @@
     };
   </script>
 
+#stats-leaders.card-section {
+    margin: 24px auto;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(0, 31, 84, 0.72);
+    border: 1px solid rgba(255, 210, 0, 0.25);
+  }
+  .leaders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .leader-box {
+    background: rgba(4, 14, 33, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .leader-box h3 {
+    margin: 0 0 10px;
+    color: #FFD200;
+  }
+  .leader-box table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .leader-box th,
+  .leader-box td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+  }
   <style>
     body {
       background-color: #040E21;
@@ -1270,6 +1303,40 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
       </div>
     </section>
 
+<section id="stats-leaders" class="card-section">
+  <h2>Máximos goleadores y asistidores</h2>
+  <div class="leaders-grid">
+    <div class="leader-box">
+      <h3>⚽ Goleadores</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Jugador</th>
+            <th>G</th>
+            <th>PJ</th>
+          </tr>
+        </thead>
+        <tbody id="top-goleadores"></tbody>
+      </table>
+    </div>
+
+    <div class="leader-box">
+      <h3>🎯 Asistidores</h3>
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Jugador</th>
+            <th>A</th>
+            <th>PJ</th>
+          </tr>
+        </thead>
+        <tbody id="top-asistidores"></tbody>
+      </table>
+    </div>
+  </div>
+</section>
   </main>
 
   <!-- ==================== 10. FOOTER ==================== -->
@@ -2183,4 +2250,38 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
   }
 })();
 </script>
+#stats-leaders.card-section {
+    margin: 24px auto;
+    padding: 20px;
+    border-radius: 16px;
+    background: rgba(0, 31, 84, 0.72);
+    border: 1px solid rgba(255, 210, 0, 0.25);
+  }
+  .leaders-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 16px;
+    margin-top: 12px;
+  }
+  .leader-box {
+    background: rgba(4, 14, 33, 0.85);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    padding: 14px;
+  }
+  .leader-box h3 {
+    margin: 0 0 10px;
+    color: #FFD200;
+  }
+  .leader-box table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+  .leader-box th,
+  .leader-box td {
+    padding: 8px 10px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    text-align: left;
+  }
+</style>
 </body></html>
