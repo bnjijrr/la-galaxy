@@ -545,15 +545,34 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
     </section>
 
     <!-- ==================== PANEL AUTOMÁTICO DISCORD ==================== -->
-    <section id="lg-auto-panel" class="mt-10 space-y-6">
+  <section id="lg-auto-panel" class="mt-10 space-y-6">
       <div class="rounded-3xl border border-[#FFD200]/30 bg-[#00245D]/80 p-6">
         <h2 class="text-2xl font-bold text-[#FFD200] mb-4">Últimas noticias y flyers</h2>
         <div id="lg-noticias" class="grid gap-4 md:grid-cols-2"></div>
       </div>
 
-      <div class="rounded-3xl border border-[#FFD200]/30 bg-[#001F54]/80 p-6">
-        <h2 class="text-2xl font-bold text-[#FFD200] mb-3">Titular sugerido</h2>
-        <div id="lg-titular" class="space-y-1 text-white/90"></div>
+      <div class="rounded-3xl border border-[#FFD200]/30 bg-[#001F54]/80 p-6 space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-[0.2em] text-[#FFD200]">Cancha Táctica</span>
+            <h2 class="text-2xl font-bold text-[#FFD200]">Titular sugerido</h2>
+          </div>
+          <div class="flex gap-2">
+            <button id="lg-tab-x5" onclick="setTitularModo('x5')" class="px-4 py-2 rounded-lg text-xs font-extrabold uppercase bg-[#FFD200] text-[#001F54]">x5</button>
+            <button id="lg-tab-x7" onclick="setTitularModo('x7')" class="px-4 py-2 rounded-lg text-xs font-extrabold uppercase bg-[#040E21] text-slate-200 border border-white/15">x7</button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <div id="lg-cancha-titular" class="lg:col-span-7 tactical-pitch rounded-3xl p-6 min-h-[340px] flex flex-col justify-between"></div>
+
+          <aside class="lg:col-span-5 la-card rounded-3xl p-6 space-y-4">
+            <div class="text-xs font-bold uppercase tracking-widest text-[#FFD200]">Ficha del Jugador</div>
+            <div id="lg-ficha-titular" class="space-y-3">
+              <div id="lg-titular" class="space-y-1 text-white/90 text-sm"></div>
+            </div>
+          </aside>
+        </div>
       </div>
     </section>
 
@@ -1338,6 +1357,128 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
       tmr = setTimeout(() => { t.classList.add('translate-y-20', 'opacity-0'); t.classList.remove('translate-y-0', 'opacity-100'); }, 2400);
     }
 
+    let lgTitularData = { x5: [], x7: [], motivos: {} };
+    let lgStatsData = {};
+    let lgModoTitular = "x5";
+    let lgJugadorSeleccionado = null;
+
+    function setTitularModo(modo) {
+      lgModoTitular = modo === "x7" ? "x7" : "x5";
+      const t5 = document.getElementById("lg-tab-x5");
+      const t7 = document.getElementById("lg-tab-x7");
+      if (t5 && t7) {
+        t5.className = lgModoTitular === "x5"
+          ? "px-4 py-2 rounded-lg text-xs font-extrabold uppercase bg-[#FFD200] text-[#001F54]"
+          : "px-4 py-2 rounded-lg text-xs font-extrabold uppercase bg-[#040E21] text-slate-200 border border-white/15";
+        t7.className = lgModoTitular === "x7"
+          ? "px-4 py-2 rounded-lg text-xs font-extrabold uppercase bg-[#FFD200] text-[#001F54]"
+          : "px-4 py-2 rounded-lg text-xs font-extrabold uppercase bg-[#040E21] text-slate-200 border border-white/15";
+      }
+      const lista = lgTitularData[lgModoTitular] || [];
+      lgJugadorSeleccionado = lista[0] || null;
+      renderTitularCancha();
+    }
+
+    function seleccionarJugadorTitular(nombre) {
+      lgJugadorSeleccionado = nombre;
+      renderTitularCancha();
+    }
+
+    function renderTitularCancha() {
+      const cancha = document.getElementById("lg-cancha-titular");
+      const ficha = document.getElementById("lg-ficha-titular");
+      const resumen = document.getElementById("lg-titular");
+      if (!cancha || !ficha) return;
+
+      const x5 = lgTitularData.x5 || [];
+      const x7 = lgTitularData.x7 || [];
+      const lista = lgTitularData[lgModoTitular] || [];
+
+      if (resumen) {
+        resumen.innerHTML = `
+          <p><span class="text-[#FFD200] font-semibold">x5:</span> ${escapeHtml(x5.join(", ") || "Pendiente")}</p>
+          <p><span class="text-[#FFD200] font-semibold">x7:</span> ${escapeHtml(x7.join(", ") || "Pendiente")}</p>
+        `;
+      }
+
+      if (!lista.length) {
+        cancha.innerHTML = `<div class="m-auto text-sm text-slate-300">Sin titular calculado aún.</div>`;
+        return;
+      }
+
+      if (!lista.includes(lgJugadorSeleccionado)) {
+        lgJugadorSeleccionado = lista[0];
+      }
+
+      const filas = lgModoTitular === "x7"
+        ? [lista.slice(0, 3), lista.slice(3, 6), lista.slice(6, 7)].filter(r => r.length)
+        : [lista.slice(0, 2), lista.slice(2, 4), lista.slice(4, 5)].filter(r => r.length);
+
+      const etiquetas = lgModoTitular === "x7" ? ["EXT / DEL", "LAT / MED", "GK"] : ["EXT", "LAT", "GK"];
+
+      cancha.innerHTML = filas.map((fila, idx) => `
+        <div class="flex items-center justify-center gap-6 sm:gap-10 flex-wrap">
+          ${fila.map((nombre, j) => {
+            const st = lgStatsData[nombre] || {};
+            const mot = (lgTitularData.motivos && lgTitularData.motivos[nombre]) || {};
+            const activa = nombre === lgJugadorSeleccionado;
+            const inicial = escapeHtml(mot.dorsal || String(idx * 3 + j + 1));
+            return `
+              <button type="button" onclick="seleccionarJugadorTitular('${escapeHtml(nombre)}')" class="flex flex-col items-center gap-1.5 group focus:outline-none">
+                <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded bg-[#040E21]/90 text-[#FFD200] border border-[#FFD200]/40">${etiquetas[idx] || "XI"}</span>
+                <div class="w-14 h-14 rounded-full hax-disc flex items-center justify-center font-display font-black text-base text-white transition-transform ${activa ? "scale-110 ring-4 ring-[#FFD200]/45" : "group-hover:scale-105"}">
+                  ${inicial}
+                </div>
+                <span class="text-xs font-bold ${activa ? "text-[#FFD200]" : "text-white"}">${escapeHtml(nombre)}</span>
+                <span class="text-[10px] text-slate-300">${Number(st.goles ?? 0)}G · ${Number(st.asist ?? 0)}A</span>
+              </button>
+            `;
+          }).join("")}
+        </div>
+      `).join("");
+
+      const actual = lgJugadorSeleccionado;
+      const stActual = lgStatsData[actual] || {};
+      const motActual = (lgTitularData.motivos && lgTitularData.motivos[actual]) || {};
+      const pj = Number(stActual.pj ?? 0);
+      const goles = Number(stActual.goles ?? 0);
+      const asist = Number(stActual.asist ?? 0);
+      const mvp = Number(stActual.mvp ?? 0);
+
+      const razonAuto = motActual.razon
+        || (pj === 0
+          ? "Convocado para sumar minutos y rotar en el plantel."
+          : `Aporte en ${pj} PJ (${goles} G, ${asist} A, ${mvp} MVP).`);
+
+      ficha.innerHTML = `
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-full hax-disc flex items-center justify-center font-display font-black text-xl text-white flex-shrink-0">
+            ${escapeHtml(motActual.dorsal || "•")}
+          </div>
+          <div>
+            <div class="font-display font-extrabold text-2xl text-white">${escapeHtml(actual)}</div>
+            <div class="text-xs font-bold text-[#FFD200]">${escapeHtml(motActual.rol || `Titular ${lgModoTitular.toUpperCase()}`)}</div>
+          </div>
+        </div>
+        <p class="text-sm text-slate-100 leading-relaxed bg-[#040E21]/80 border border-white/10 rounded-2xl p-4">
+          ${escapeHtml(razonAuto)}
+        </p>
+        <div class="grid grid-cols-4 gap-2 text-center text-xs">
+          <div class="rounded-xl bg-[#040E21]/80 p-2 border border-white/10"><div class="text-slate-400">PJ</div><div class="font-bold text-white">${pj}</div></div>
+          <div class="rounded-xl bg-[#040E21]/80 p-2 border border-white/10"><div class="text-slate-400">G</div><div class="font-bold text-[#FFD200]">${goles}</div></div>
+          <div class="rounded-xl bg-[#040E21]/80 p-2 border border-white/10"><div class="text-slate-400">A</div><div class="font-bold text-[#FFD200]">${asist}</div></div>
+          <div class="rounded-xl bg-[#040E21]/80 p-2 border border-white/10"><div class="text-slate-400">MVP</div><div class="font-bold text-white">${mvp}</div></div>
+        </div>
+        <div class="text-xs text-[#FFD200] font-bold">
+          Momento de Forma: ${escapeHtml(String(motActual.forma ?? Math.min(99, 72 + pj * 4 + goles * 3 + asist * 2 + mvp * 5)))}/100
+        </div>
+        <div id="lg-titular" class="space-y-1 text-white/80 text-xs pt-2 border-t border-white/10">
+          <p><span class="text-[#FFD200] font-semibold">x5:</span> ${escapeHtml(x5.join(", ") || "Pendiente")}</p>
+          <p><span class="text-[#FFD200] font-semibold">x7:</span> ${escapeHtml(x7.join(", ") || "Pendiente")}</p>
+        </div>
+      `;
+    }
+
     async function cargarAutoData() {
       const bust = `?v=${Date.now()}`;
       const [noticiasRes, titularRes, statsRes] = await Promise.all([
@@ -1361,18 +1502,9 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
           : `<p class="text-white/70">Sin noticias aún.</p>`;
       }
 
-      const titularEl = document.getElementById("lg-titular");
-      if (titularRes && titularRes.ok && titularEl) {
-        const t = await titularRes.json();
-        titularEl.innerHTML = `
-          <p><span class="text-[#FFD200] font-semibold">x5:</span> ${escapeHtml((t.x5 || []).join(", ") || "Pendiente")}</p>
-          <p><span class="text-[#FFD200] font-semibold">x7:</span> ${escapeHtml((t.x7 || []).join(", ") || "Pendiente")}</p>
-        `;
-      }
-
       if (statsRes && statsRes.ok) {
-        const stats = await statsRes.json();
-        const jugadores = Object.entries(stats || {}).map(([nombre, d]) => ({
+        lgStatsData = await statsRes.json();
+        const jugadores = Object.entries(lgStatsData || {}).map(([nombre, d]) => ({
           nombre,
           pj: Number(d?.pj ?? 0),
           goles: Number(d?.goles ?? 0),
@@ -1406,6 +1538,11 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
         pintarTabla("top-goleadores", "goles");
         pintarTabla("top-asistidores", "asist");
       }
+
+      if (titularRes && titularRes.ok) {
+        lgTitularData = await titularRes.json();
+      }
+      setTitularModo(lgModoTitular);
     }
 
     window.addEventListener('DOMContentLoaded', () => {

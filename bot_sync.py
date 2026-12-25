@@ -1,10 +1,10 @@
-﻿import json
+﻿import asyncio
+import json
 import os
 import re
 import subprocess
+import unicodedata
 from datetime import datetime, timezone
-import discord
-from discord.ext import commands
 
 GIT_EXE = r"C:\Users\chete\AppData\Local\GitHubDesktop\app-4.0.1\resources\app\git\cmd\git.exe"
 REPO_DIR = r"C:\Users\chete\OneDrive\Documentos\GitHub\la-galaxy"
@@ -26,11 +26,37 @@ REPORT_CANALES = {
     1584430052089794601,
 }
 
+SMALL_CAPS_MAP = str.maketrans({
+    "\ua730": "f",
+    "\u1d07": "e",
+    "\u1d18": "p",
+    "\u026a": "i",
+})
+
 ALIASES = {
     "bnjijrr": "bnji",
+    "bnjirr": "bnji",
     "bnji": "bnji",
     "fepi": "fepi",
+    "gotayy": "gotvyy",
+    "gotay": "gotvyy",
+    "gotvyy": "gotvyy",
 }
+
+ROLES_BASE = {
+    "bnji": "Capitán / DT · MCO / LAT",
+    "fepi": "GK / Polivalente",
+    "17.5": "Capitán · EXT",
+    "gotvyy": "LAT / EXT",
+    "xzen": "EXT / LAT",
+    "aryr": "DEF / LAT",
+    "benja": "Subcapitán · GK",
+    "nakamura": "EXT",
+    "toni": "Subcapitán · DEF",
+}
+
+CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
+GIT_LOCK = asyncio.Lock()
 
 os.makedirs(DATA_DIR, exist_ok=True)
 os.makedirs(IMG_DIR, exist_ok=True)
@@ -39,8 +65,8 @@ os.makedirs(RECS_DIR, exist_ok=True)
 
 def normalizar_jugador(nombre: str) -> str:
     limpio = re.sub(r"\s+", " ", (nombre or "").strip())
-    clave = limpio.lower()
-    return ALIASES.get(clave, limpio)
+    nf = unicodedata.normalize("NFKC", limpio).translate(SMALL_CAPS_MAP).lower()
+    return ALIASES.get(nf, nf)
 
 
 def load_json(path, default):
@@ -55,26 +81,36 @@ def save_json(path, data):
         json.dump(data, f, ensure_ascii=False, indent=2)
 
 
-def git_push(mensaje):
-    subprocess.run([GIT_EXE, "add", "data", "img"], cwd=REPO_DIR, check=True)
-    status = subprocess.run(
-        [GIT_EXE, "status", "--porcelain", "data", "img"],
-        cwd=REPO_DIR,
-        capture_output=True,
-        text=True,
-        check=True,
-    )
+def run_git(*args, check=True, capture_output=False):
+    kwargs = {"cwd": REPO_DIR, "check": check, "text": True}
+    if capture_output:
+        kwargs["capture_output"] = True
+    if CREATE_NO_WINDOW:
+        kwargs["creationflags"] = CREATE_NO_WINDOW
+    return subprocess.run([GIT_EXE, *args], **kwargs)
+
+
+def git_push_sync(mensaje):
+    lock_file = os.path.join(REPO_DIR, ".git", "index.lock")
+    if os.path.exists(lock_file):
+        try:
+            os.remove(lock_file)
+        except OSError:
+            pass
+
+    run_git("add", "data", "img")
+    status = run_git("status", "--porcelain", "data", "img", capture_output=True)
     if not status.stdout.strip():
         return False
 
-    subprocess.run([GIT_EXE, "commit", "-m", mensaje], cwd=REPO_DIR, check=True)
+    run_git("commit", "-m", mensaje)
 
     if GITHUB_TOKEN:
         remote_url = f"https://x-access-token:{GITHUB_TOKEN}@github.com/{GITHUB_REPO}.git"
-        subprocess.run([GIT_EXE, "push", remote_url, "HEAD:main"], cwd=REPO_DIR, check=True)
+        run_git("push", remote_url, "HEAD:main")
     else:
-        subprocess.run([GIT_EXE, "pull", "--rebase", "origin", "main"], cwd=REPO_DIR, check=False)
-        subprocess.run([GIT_EXE, "push", "origin", "main"], cwd=REPO_DIR, check=True)
+        run_git("pull", "--rebase", "origin", "main", check=False)
+        run_git("push", "origin", "main")
     return True
 
 
@@ -132,7 +168,6 @@ def actualizar_stats_y_noticia(msg):
             p = ensure_player(nombre)
             p["asist"] += cant
             participantes.add(nombre)
-            participantes.add(nombre)
 
     if fig_m:
         mvp_raw = re.sub(r"^[^\w]+", "", fig_m.group(1).splitlines()[0]).strip()
@@ -165,6 +200,38 @@ def actualizar_stats_y_noticia(msg):
     save_json(news_path, noticias)
 
 
+def _construir_motivo(jugador, d, rango):
+    pj = int(d.get("pj", 0))
+    pg = int(d.get("pg", 0))
+    goles = int(d.get("goles", 0))
+    asist = int(d.get("asist", 0))
+    mvp = int(d.get("mvp", 0))
+    ag = int(d.get("ag", 0))
+
+    if pj == 0:
+        razon = "Convocado para sumar minutos y rotar en el plantel."
+    elif mvp >= 2 or (goles + asist) >= 5:
+        razon = f"Referente del XI ({goles} G, {asist} A, {mvp} MVP en {pj} PJ)."
+    elif asist >= goles and asist > 0:
+        razon = f"Motor creativo y salida limpia ({asist} A, {goles} G en {pj} PJ)."
+    elif goles > 0:
+        razon = f"Peso en el marcador ({goles} G, {asist} A en {pj} PJ)."
+    else:
+        razon = f"Cumplimiento táctico ({pg} PG en {pj} PJ)."
+
+    if ag > 0:
+        razon += f" A corregir: {ag} AG."
+
+    forma = max(65, min(99, 72 + pj * 4 + goles * 3 + asist * 2 + mvp * 5 - ag * 4))
+    key_norm = normalizar_jugador(jugador)
+    return {
+        "rol": ROLES_BASE.get(key_norm, "Plantel · Rotación"),
+        "razon": razon,
+        "forma": forma,
+        "dorsal": str(rango),
+    }
+
+
 def calcular_titular(n):
     stats = load_json(os.path.join(DATA_DIR, "stats.json"), {})
     ranking = []
@@ -173,14 +240,22 @@ def calcular_titular(n):
             d.get("goles", 0) * 4
             + d.get("asist", 0) * 3
             + d.get("mvp", 0) * 5
+            + d.get("pj", 0) * 1
             - d.get("ag", 0) * 3
         )
         ranking.append((pts, jugador, d))
     ranking.sort(reverse=True)
     titulares = [j for _, j, _ in ranking[:n]]
+
     tit_path = os.path.join(DATA_DIR, "titular.json")
     data = load_json(tit_path, {})
     data[f"x{n}"] = titulares
+
+    motivos = data.get("motivos", {})
+    for idx, (_, jugador, d) in enumerate(ranking, start=1):
+        motivos[jugador] = _construir_motivo(jugador, d, idx)
+    data["motivos"] = motivos
+
     save_json(tit_path, data)
     return titulares
 
@@ -200,26 +275,26 @@ async def procesar_mensaje_la_galaxy(message):
         elif fname.endswith(".hbr2"):
             await adj.save(os.path.join(RECS_DIR, adj.filename))
 
-    if message.channel.id in REPORT_CANALES:
-        actualizar_stats_y_noticia(message)
-        if imagen_rel:
-            noticias = load_json(os.path.join(DATA_DIR, "noticias.json"), [])
-            if noticias:
-                noticias[0]["imagen"] = imagen_rel
-                save_json(os.path.join(DATA_DIR, "noticias.json"), noticias)
-        calcular_titular(5)
-        calcular_titular(7)
-        git_push(f"Informe partido en #{message.channel.name}")
-    elif message.channel.id in NEWS_CANALES or imagen_rel:
-        news_path = os.path.join(DATA_DIR, "noticias.json")
-        noticias = load_json(news_path, [])
-        noticias.insert(0, {
-            "tipo": "aviso",
-            "canal": message.channel.name,
-            "fecha": datetime.now(timezone.utc).isoformat(),
-            "texto": message.content,
-            "imagen": imagen_rel,
-        })
-        save_json(news_path, noticias)
-        git_push(f"Noticia/flyer desde #{message.channel.name}")
-
+    async with GIT_LOCK:
+        if message.channel.id in REPORT_CANALES:
+            actualizar_stats_y_noticia(message)
+            if imagen_rel:
+                noticias = load_json(os.path.join(DATA_DIR, "noticias.json"), [])
+                if noticias:
+                    noticias[0]["imagen"] = imagen_rel
+                    save_json(os.path.join(DATA_DIR, "noticias.json"), noticias)
+            calcular_titular(5)
+            calcular_titular(7)
+            await asyncio.to_thread(git_push_sync, f"Informe partido en #{message.channel.name}")
+        elif message.channel.id in NEWS_CANALES or imagen_rel:
+            news_path = os.path.join(DATA_DIR, "noticias.json")
+            noticias = load_json(news_path, [])
+            noticias.insert(0, {
+                "tipo": "aviso",
+                "canal": message.channel.name,
+                "fecha": datetime.now(timezone.utc).isoformat(),
+                "texto": message.content,
+                "imagen": imagen_rel,
+            })
+            save_json(news_path, noticias)
+            await asyncio.to_thread(git_push_sync, f"Noticia/flyer desde #{message.channel.name}")

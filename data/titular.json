@@ -2,17 +2,79 @@
   "x5": [
     "bnji",
     "fepi",
-    "gotvyy",
     "17.5",
+    "gotvyy",
     "toni"
   ],
   "x7": [
     "bnji",
     "fepi",
-    "gotvyy",
     "17.5",
+    "gotvyy",
     "toni",
-    "benja",
-    "ary r"
-  ]
+    "pope",
+    "gordo"
+  ],
+  "motivos": {
+    "bnji": {
+      "rol": "Capitán / DT · MCO / LAT",
+      "razon": "Referente del XI (6 G, 2 A, 2 MVP en 2 PJ).",
+      "forma": 99,
+      "dorsal": "1"
+    },
+    "fepi": {
+      "rol": "GK / Polivalente",
+      "razon": "Motor creativo y salida limpia (3 A, 1 G en 1 PJ).",
+      "forma": 85,
+      "dorsal": "2"
+    },
+    "17.5": {
+      "rol": "Capitán · EXT",
+      "razon": "Peso en el marcador (3 G, 0 A en 1 PJ).",
+      "forma": 85,
+      "dorsal": "3"
+    },
+    "gotvyy": {
+      "rol": "LAT / EXT",
+      "razon": "Motor creativo y salida limpia (2 A, 1 G en 1 PJ).",
+      "forma": 83,
+      "dorsal": "4"
+    },
+    "toni": {
+      "rol": "Subcapitán · DEF",
+      "razon": "Convocado para sumar minutos y rotar en el plantel.",
+      "forma": 72,
+      "dorsal": "5"
+    },
+    "pope": {
+      "rol": "Plantel · Rotación",
+      "razon": "Convocado para sumar minutos y rotar en el plantel.",
+      "forma": 72,
+      "dorsal": "6"
+    },
+    "gordo": {
+      "rol": "Plantel · Rotación",
+      "razon": "Convocado para sumar minutos y rotar en el plantel.",
+      "forma": 72,
+      "dorsal": "7"
+    },
+    "benja": {
+      "rol": "Subcapitán · GK",
+      "razon": "Convocado para sumar minutos y rotar en el plantel.",
+      "forma": 72,
+      "dorsal": "8"
+    },
+    "ary r": {
+      "rol": "Plantel · Rotación",
+      "razon": "Convocado para sumar minutos y rotar en el plantel.",
+      "forma": 72,
+      "dorsal": "9"
+    },
+    "alexitiko": {
+      "rol": "Plantel · Rotación",
+      "razon": "Convocado para sumar minutos y rotar en el plantel.",
+      "forma": 72,
+      "dorsal": "10"
+    }
+  }
 }
