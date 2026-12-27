@@ -1,5 +1,12 @@
 [
   {
+    "tipo": "aviso",
+    "canal": "🌐│general-con-pope",
+    "fecha": "2026-12-27T20:49:53.161681+00:00",
+    "texto": "",
+    "imagen": "img/flyer_20261227_174952_image0.jpg"
+  },
+  {
     "id": "ofi-la-vs-escuadra-2026-12-28",
     "tipo": "ofi",
     "canal": "noticias",
@@ -9,7 +16,7 @@
     "imagen": "img/flyer_20261224_224809_image.png",
     "fecha": "2026-12-28T21:30:00-03:00"
   },
-   {
+  {
     "tipo": "aviso",
     "canal": "📅｜fixtures",
     "fecha": "2026-12-25T21:16:59.488111+00:00",
