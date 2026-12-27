@@ -1,6 +1,13 @@
 [
   {
     "tipo": "aviso",
+    "canal": "🌐│general-con-pope",
+    "fecha": "2026-12-27T23:55:39.123268+00:00",
+    "texto": "",
+    "imagen": "img/flyer_20261227_205538_rn_image_picker_lib_temp_60263af2-f91d-46e8-a67b-42e76aca1877.png"
+  },
+  {
+    "tipo": "aviso",
     "canal": "📢│anuncios",
     "fecha": "2026-12-27T23:53:24.683659+00:00",
     "texto": "@everyone nueva liga",
