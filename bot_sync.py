@@ -260,14 +260,37 @@ def calcular_titular(n):
     return titulares
 
 
+# Solo se publica lo que venga de canales con estas palabras en el nombre
+CANALES_WEB = ("anuncios", "horarios", "flyer")
+
+
+def texto_web(texto):
+    # Quita menciones, emojis propios de Discord y enlaces
+    texto = re.sub(r"<a?:\w+:\d+>|<[@#][!&]?\d+>|@everyone|@here|https?://\S+", "", texto or "")
+    return re.sub(r"[ \t]+", " ", texto).strip()
+
+
+def es_noticia(canal, texto, tiene_imagen):
+    if not any(p in canal.lower() for p in CANALES_WEB):
+        return False
+    if (texto or "").lstrip().startswith("!"):  # comandos del bot
+        return False
+    return tiene_imagen or len(texto_web(texto)) >= 15
+
+
 async def procesar_mensaje_la_galaxy(message):
-    if message.author.bot:
+    if message.author.bot or message.content.lstrip().startswith("!"):
         return
+
+    hay_imagen = any(a.filename.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))
+                     for a in message.attachments)
+    es_informe = message.channel.id in REPORT_CANALES
+    publicar = es_noticia(message.channel.name, message.content, hay_imagen)
 
     imagen_rel = None
     for adj in message.attachments:
         fname = adj.filename.lower()
-        if fname.endswith((".png", ".jpg", ".jpeg", ".webp")):
+        if fname.endswith((".png", ".jpg", ".jpeg", ".webp")) and (publicar or es_informe):
             ts = datetime.now().strftime("%Y%m%d_%H%M%S")
             out_name = f"flyer_{ts}_{adj.filename}"
             await adj.save(os.path.join(IMG_DIR, out_name))
@@ -286,14 +309,14 @@ async def procesar_mensaje_la_galaxy(message):
             calcular_titular(5)
             calcular_titular(7)
             await asyncio.to_thread(git_push_sync, f"Informe partido en #{message.channel.name}")
-        elif message.channel.id in NEWS_CANALES or imagen_rel:
+        elif publicar:
             news_path = os.path.join(DATA_DIR, "noticias.json")
             noticias = load_json(news_path, [])
             noticias.insert(0, {
                 "tipo": "aviso",
                 "canal": message.channel.name,
                 "fecha": datetime.now(timezone.utc).isoformat(),
-                "texto": message.content,
+                "texto": texto_web(message.content),
                 "imagen": imagen_rel,
             })
             save_json(news_path, noticias)

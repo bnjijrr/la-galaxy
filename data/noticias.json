@@ -1,89 +1,5 @@
 [
   {
-    "tipo": "aviso",
-    "canal": "⏰｜horarios",
-    "fecha": "2026-12-28T02:47:13.821980+00:00",
-    "texto": "!ayuda",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "⏰｜horarios",
-    "fecha": "2026-12-28T02:46:54.139846+00:00",
-    "texto": "!revisar",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "⏰｜horarios",
-    "fecha": "2026-12-28T02:24:09.431192+00:00",
-    "texto": "!ofi",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "🌐│general-con-pope",
-    "fecha": "2026-12-27T23:55:39.123268+00:00",
-    "texto": "",
-    "imagen": "img/flyer_20261227_205538_rn_image_picker_lib_temp_60263af2-f91d-46e8-a67b-42e76aca1877.png"
-  },
-  {
-    "tipo": "aviso",
-    "canal": "📢│anuncios",
-    "fecha": "2026-12-27T23:53:24.683659+00:00",
-    "texto": "@everyone nueva liga",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "📢│anuncios",
-    "fecha": "2026-12-27T23:53:20.959135+00:00",
-    "texto": "https://discord.com/channels/1316178154364207249/1586886968740937840",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "📢│anuncios",
-    "fecha": "2026-12-27T23:53:18.202671+00:00",
-    "texto": "https://discord.gg/hax365-league-3-5k-t4-futsal-x5-haxballuruguay-1316178154364207249",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "🌐│general-con-pope",
-    "fecha": "2026-12-27T23:45:36.552838+00:00",
-    "texto": "@everyone",
-    "imagen": "img/flyer_20261227_204536_image.png"
-  },
-  {
-    "tipo": "aviso",
-    "canal": "🌐│general-con-pope",
-    "fecha": "2026-12-27T23:44:49.322018+00:00",
-    "texto": "",
-    "imagen": "img/flyer_20261227_204449_image.png"
-  },
-  {
-    "tipo": "aviso",
-    "canal": "📢│avisos",
-    "fecha": "2026-12-27T23:42:41.460669+00:00",
-    "texto": ".",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "🌐│general-con-pope",
-    "fecha": "2026-12-27T21:21:30.847327+00:00",
-    "texto": "",
-    "imagen": "img/flyer_20261227_182130_image.png"
-  },
-  {
-    "tipo": "aviso",
-    "canal": "🌐│general-con-pope",
-    "fecha": "2026-12-27T20:49:53.161681+00:00",
-    "texto": "",
-    "imagen": "img/flyer_20261227_174952_image0.jpg"
-  },
-  {
     "id": "ofi-la-vs-escuadra-2026-12-28",
     "tipo": "ofi",
     "canal": "noticias",
@@ -95,52 +11,17 @@
   },
   {
     "tipo": "aviso",
-    "canal": "📅｜fixtures",
-    "fecha": "2026-12-25T21:16:59.488111+00:00",
-    "texto": "EL LUNES ES LA @everyone",
-    "imagen": "img/flyer_20261225_181659_a5a31ad2-fa0d-415d-8bea-831aca277439.png"
-  },
-  {
-    "tipo": "aviso",
     "canal": "⏰｜horarios",
     "fecha": "2026-12-25T21:10:36.286988+00:00",
-    "texto": "**🔥 OFI — JUEGA LA GALAXY [LA]**\n:x5ic: :logopl: **LA Galaxy [LA]** vs. **The Escuadra** :CATE:\n📅 **Fecha:** Lunes 28/12\n🕘 **Hora:** 21:30 hrs (Chile)\n🏟️ **Estadio:** Dignity Health Sports Park\nConfirmen asistencia reaccionando con ✅ @everyone",
+    "texto": "**🔥 OFI — JUEGA LA GALAXY [LA]**\n:x5ic: :logopl: **LA Galaxy [LA]** vs. **The Escuadra** :CATE:\n📅 **Fecha:** Lunes 28/12\n🕘 **Hora:** 21:30 hrs (Chile)\n🏟️ **Estadio:** Dignity Health Sports Park\nConfirmen asistencia reaccionando con ✅",
     "imagen": null
   },
   {
     "tipo": "aviso",
     "canal": "⏰｜horarios",
     "fecha": "2026-12-25T21:10:36.270587+00:00",
-    "texto": "**🔥 OFI — JUEGA LA GALAXY [LA]**\n:x5ic: :logopl: **LA Galaxy [LA]** vs. **The Escuadra** :CATE:\n📅 **Fecha:** Lunes 28/12\n🕘 **Hora:** 21:30 hrs (Chile)\n🏟️ **Estadio:** Dignity Health Sports Park\nConfirmen asistencia reaccionando con ✅ @everyone",
+    "texto": "**🔥 OFI — JUEGA LA GALAXY [LA]**\n:x5ic: :logopl: **LA Galaxy [LA]** vs. **The Escuadra** :CATE:\n📅 **Fecha:** Lunes 28/12\n🕘 **Hora:** 21:30 hrs (Chile)\n🏟️ **Estadio:** Dignity Health Sports Park\nConfirmen asistencia reaccionando con ✅",
     "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "🤝｜amistosos",
-    "fecha": "2026-12-25T21:04:10.798050+00:00",
-    "texto": "AMISTOSO — LA GALAXY [LA] vs. [Rival]\n📅 Día: Hoy (Viernes 25/12)\n⏰ Hora: 20:00 hrs (Chile)\n\n@everyone Confirmen asistencia abajo para el amistoso de hoy 👇\n✅ Voy | ❌ No puedo |",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "🤝｜amistosos",
-    "fecha": "2026-12-25T21:04:10.783300+00:00",
-    "texto": "AMISTOSO — LA GALAXY [LA] vs. [Rival]\n📅 Día: Hoy (Viernes 25/12)\n⏰ Hora: 20:00 hrs (Chile)\n\n@everyone Confirmen asistencia abajo para el amistoso de hoy 👇\n✅ Voy | ❌ No puedo |",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "🌐│general-con-pope",
-    "fecha": "2026-12-25T21:01:21.146968+00:00",
-    "texto": "bien cabros",
-    "imagen": "img/flyer_20261225_180120_image.png"
-  },
-  {
-    "tipo": "aviso",
-    "canal": "🌐│general-con-pope",
-    "fecha": "2026-12-25T21:01:21.118260+00:00",
-    "texto": "bien cabros",
-    "imagen": "img/flyer_20261225_180120_image.png"
   },
   {
     "tipo": "aviso",
@@ -157,20 +38,6 @@
     "imagen": null
   },
   {
-    "tipo": "aviso",
-    "canal": "🌐│general-con-pope",
-    "fecha": "2026-12-25T18:35:09.084138+00:00",
-    "texto": "",
-    "imagen": "img/flyer_20261225_153508_rn_image_picker_lib_temp_d3cebc43-9361-4c15-865d-2062ccb1f40b.jpg"
-  },
-  {
-    "tipo": "aviso",
-    "canal": "🌐│general-con-pope",
-    "fecha": "2026-12-25T18:35:09.078423+00:00",
-    "texto": "",
-    "imagen": "img/flyer_20261225_153508_rn_image_picker_lib_temp_d3cebc43-9361-4c15-865d-2062ccb1f40b.jpg"
-  },
-  {
     "tipo": "ofi",
     "canal": "🗂│registro-de-oficiales",
     "fecha": "2026-12-25T04:27:30.354425+00:00",
@@ -178,13 +45,6 @@
     "incidente": "",
     "texto": "Partido: LA Galaxy [LA] 3 - 2 Colo-Colo\nG: x2 bnji, x1 fepi\nA: x1 fepi, x1 bnji\nFIGURA: bnji\nINCIDENTE:",
     "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "🌐│general-con-pope",
-    "fecha": "2026-12-25T01:48:09.470143+00:00",
-    "texto": "",
-    "imagen": "img/flyer_20261224_224809_image.png"
   },
   {
     "tipo": "ofi",
@@ -229,34 +89,6 @@
     "marcador": "4 - 2",
     "incidente": "",
     "texto": "LA Galaxy 4 - 2 Colo-Colo\nGoles: x4 bnji\nAsistencias: x1 fepi",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "📅｜fixtures",
-    "fecha": "2026-12-25T00:49:30.310887+00:00",
-    "texto": "!ofi",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "📅｜fixtures",
-    "fecha": "2026-12-25T00:49:20.621913+00:00",
-    "texto": "!titular x5",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "⏰｜horarios",
-    "fecha": "2026-12-25T00:49:05.366360+00:00",
-    "texto": "!titular x5",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "📢│avisos",
-    "fecha": "2026-12-25T00:46:27.148432+00:00",
-    "texto": "🎄✨ ¡FELICES FIESTAS, EQUIPO!🎄✨ \nInformamos oficialmente a todo el plantel de LA Galaxy [LA] que quedan con días libres por Navidad hasta el sábado 26 de diciembre inclusive.\n\nDescansen, disfruten junto a sus familias y recarguen energías. ¡Tremendo esfuerzo en esta primera fecha! Nos volvemos a ver en las canchas para seguir dejándolo todo.\n\n¡Feliz Navidad para todos! 💙💛\n@everyone",
     "imagen": null
   }
 ]
