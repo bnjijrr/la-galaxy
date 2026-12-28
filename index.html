@@ -335,8 +335,8 @@
       <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-white/10 pb-4">
         <div>
           <span class="text-xs font-bold uppercase tracking-[0.2em] text-la-gold">Archivo Oficial 4:5</span>
-          <h2 class="font-serifEdit italic font-bold text-4xl sm:text-5xl text-white">Galería de 9 Flyers</h2>
-          <p class="text-xs sm:text-sm text-slate-300 mt-1">Réplicas fieles HTML/CSS. Sube tus imágenes reales para reemplazarlas en IndexedDB y exportar tu HTML final.</p>
+          <h2 class="font-serifEdit italic font-bold text-4xl sm:text-5xl text-white">Galería de Flyers</h2>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1">Todos los flyers de LA Galaxy. Los más nuevos aparecen primero.</p>
         </div>
         <button onclick="openAssetManager()" class="px-4 py-2.5 rounded-xl bg-la-gold hover:bg-la-goldMid text-la-deep font-display font-extrabold text-xs uppercase tracking-wider self-start md:self-auto">
           Subir Logo y Flyers Reales
@@ -344,7 +344,7 @@
       </div>
 
       <div class="flex flex-wrap gap-2">
-        <button onclick="setFlyerFilter('Todos')" data-ff="Todos" class="ff-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-gold text-la-deep">Todos (9)</button>
+        <button onclick="setFlyerFilter('Todos')" data-ff="Todos" class="ff-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-gold text-la-deep">Todos</button>
         <button onclick="setFlyerFilter('ACH #REBIRTH')" data-ff="ACH #REBIRTH" class="ff-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">ACH #REBIRTH (3)</button>
         <button onclick="setFlyerFilter('2K America Cup')" data-ff="2K America Cup" class="ff-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">2K America Cup (1)</button>
         <button onclick="setFlyerFilter('Copa de Verano 2K26')" data-ff="Copa de Verano 2K26" class="ff-pill px-3.5 py-1.5 rounded-lg text-xs font-bold bg-la-dark text-slate-300 border border-white/10">Copa de Verano 2K26 (5)</button>
@@ -1557,4 +1557,43 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
       cargarAutoData();
     });
   </script>
+<script>
+  // Flyers automáticos: cualquier imagen puesta en la carpeta "flyers" aparece en la galería
+  (function () {
+    let extras = [];
+    const limpio = t => t.replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+    function categoria(n) {
+      n = n.toLowerCase();
+      if (n.includes("ach")) return "ACH #REBIRTH";
+      if (n.includes("america")) return "2K America Cup";
+      if (n.includes("verano")) return "Copa de Verano 2K26";
+      return "";
+    }
+    const original = renderFlyers;
+    renderFlyers = function () {
+      original();
+      const html = extras.filter(f => flyerFilter === "Todos" || f.cat === flyerFilter).map(f => `
+        <div class="space-y-2">
+          <a href="${f.url}" target="_blank" rel="noopener">
+            <img src="${f.url}" alt="${f.titulo}" loading="lazy" class="w-full rounded-2xl border border-white/10 hover:scale-[1.02] transition-transform">
+          </a>
+          <div class="text-xs font-bold text-white px-1 truncate">${f.titulo}</div>
+        </div>`).join("");
+      document.getElementById("flyers-grid").insertAdjacentHTML("afterbegin", html);
+    };
+    fetch("https://api.github.com/repos/bnjijrr/la-galaxy/contents/flyers")
+      .then(r => r.ok ? r.json() : [])
+      .then(lista => {
+        extras = lista.filter(a => /\.(png|jpe?g|webp|gif)$/i.test(a.name))
+          .sort((a, b) => b.name.localeCompare(a.name, "es", { numeric: true }))
+          .map(a => ({
+            url: "flyers/" + encodeURIComponent(a.name),
+            titulo: limpio(a.name.replace(/\.[^.]+$/, "").replace(/\b\d{15,}\b|\beveryone\b/g, "").replace(/^(\d{4}-\d\d-\d\d) \d{4}/, "$1").replace(/_+/g, " ")),
+            cat: categoria(a.name)
+          }));
+        renderFlyers();
+      })
+      .catch(() => {});
+  })();
+</script>
 </body></html>
