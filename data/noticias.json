@@ -2,6 +2,13 @@
   {
     "tipo": "aviso",
     "canal": "⏰｜horarios",
+    "fecha": "2026-12-28T02:47:13.821980+00:00",
+    "texto": "!ayuda",
+    "imagen": null
+  },
+  {
+    "tipo": "aviso",
+    "canal": "⏰｜horarios",
     "fecha": "2026-12-28T02:46:54.139846+00:00",
     "texto": "!revisar",
     "imagen": null
