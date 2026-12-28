@@ -1489,14 +1489,25 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
 
       const noticiasEl = document.getElementById("lg-noticias");
       if (noticiasRes && noticiasRes.ok && noticiasEl) {
-        const noticias = await noticiasRes.json();
+        const vistas = new Set();
+        const noticias = (await noticiasRes.json()).map(n => ({ ...n,
+          texto: (n.texto || "").replace(/\*\*|__/g, "").replace(/<a?:\w+:\d+>|:\w+:/g, "")
+                   .replace(/[ \t]+/g, " ").trim()
+        })).filter(n => {
+          if (!n.texto && !n.marcador && !n.imagen) return false;   // vacías
+          if (/^[^\n]*┆fixture[^\n]*$/.test(n.texto)) return false; // aviso de "canal seguido"
+          const clave = n.texto + "|" + (n.marcador || "") + "|" + (n.imagen || "");
+          if (vistas.has(clave)) return false;                      // repetidas
+          vistas.add(clave);
+          return true;
+        });
         noticiasEl.innerHTML = Array.isArray(noticias) && noticias.length
           ? noticias.slice(0, 12).map(n => `
               <article class="rounded-xl border border-white/10 bg-[#040E21]/90 p-4 space-y-2">
                 <div class="text-xs uppercase tracking-wider text-[#FFC700]">${escapeHtml(n.tipo || "aviso")} · #${escapeHtml(n.canal || "")}</div>
                 ${n.marcador ? `<div class="text-lg font-bold text-white">${escapeHtml(n.marcador)}</div>` : ""}
                 <p class="text-sm text-white/85 whitespace-pre-line">${escapeHtml(n.texto || "")}</p>
-                  ${n.imagen ? `<img src="${escapeHtml(n.imagen)}" alt="flyer" class="mt-2 rounded-lg max-h-96 w-full object-contain bg-black/40 block">` : ""}
+                  ${n.imagen ? `<img src="${escapeHtml(n.imagen)}" alt="flyer" onerror="this.remove()" class="mt-2 rounded-lg max-h-96 w-full object-contain bg-black/40 block">` : ""}
               </article>
             `).join("")
           : `<p class="text-white/70">Sin noticias aún.</p>`;
