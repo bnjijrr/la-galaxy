@@ -1,6 +1,13 @@
 [
   {
     "tipo": "aviso",
+    "canal": "⏰｜horarios",
+    "fecha": "2026-12-28T02:24:09.431192+00:00",
+    "texto": "!ofi",
+    "imagen": null
+  },
+  {
+    "tipo": "aviso",
     "canal": "🌐│general-con-pope",
     "fecha": "2026-12-27T23:55:39.123268+00:00",
     "texto": "",
