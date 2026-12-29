@@ -1,4 +1,4 @@
-﻿import asyncio
+import asyncio
 import json
 import os
 import re
@@ -6,13 +6,16 @@ import subprocess
 import unicodedata
 from datetime import datetime, timezone
 
-GIT_EXE = r"C:\Users\chete\AppData\Local\GitHubDesktop\app-4.0.1\resources\app\git\cmd\git.exe"
-REPO_DIR = r"C:\Users\chete\OneDrive\Documentos\GitHub\la-galaxy"
+# Configuración portable: define LA_GALAXY_REPO con la carpeta raíz del sitio.
+# Si no existe la variable, se conserva la ruta habitual de OneDrive como respaldo.
+REPO_DIR = os.path.abspath(os.environ.get(
+    "LA_GALAXY_REPO",
+    os.path.join(os.path.expanduser("~"), "OneDrive", "Documentos", "GitHub", "la-galaxy")
+))
 DATA_DIR = os.path.join(REPO_DIR, "data")
 IMG_DIR = os.path.join(REPO_DIR, "img")
 RECS_DIR = os.path.join(REPO_DIR, "recs")
-
-GITHUB_REPO = "bnjijrr/la-galaxy"
+GITHUB_REPO = os.environ.get("LA_GALAXY_GITHUB_REPO", "bnjijrr/la-galaxy").strip()
 GITHUB_TOKEN = os.environ.get("GITHUB_TOKEN", "").strip()
 
 NEWS_CANALES = {
@@ -58,9 +61,27 @@ ROLES_BASE = {
 CREATE_NO_WINDOW = 0x08000000 if os.name == "nt" else 0
 GIT_LOCK = asyncio.Lock()
 
-os.makedirs(DATA_DIR, exist_ok=True)
-os.makedirs(IMG_DIR, exist_ok=True)
-os.makedirs(RECS_DIR, exist_ok=True)
+def validar_repositorio():
+    if not os.path.isdir(os.path.join(REPO_DIR, ".git")):
+        raise RuntimeError(
+            "No encuentro el repositorio de LA Galaxy. Configura LA_GALAXY_REPO "
+            f"con la carpeta que contiene .git: {REPO_DIR}"
+        )
+    for carpeta in (DATA_DIR, IMG_DIR, RECS_DIR):
+        os.makedirs(carpeta, exist_ok=True)
+
+
+def buscar_git():
+    import glob
+    import shutil
+    candidatos = glob.glob(os.path.join(
+        os.environ.get("LOCALAPPDATA", ""), "GitHubDesktop", "app-*",
+        "resources", "app", "git", "cmd", "git.exe"
+    ))
+    return sorted(candidatos)[-1] if candidatos else (shutil.which("git") or "git")
+
+
+GIT_EXE = buscar_git()
 
 
 def normalizar_jugador(nombre: str) -> str:
@@ -77,8 +98,25 @@ def load_json(path, default):
 
 
 def save_json(path, data):
-    with open(path, "w", encoding="utf-8") as f:
+    tmp = path + ".tmp"
+    with open(tmp, "w", encoding="utf-8") as f:
         json.dump(data, f, ensure_ascii=False, indent=2)
+        f.flush()
+        os.fsync(f.fileno())
+    os.replace(tmp, path)
+
+
+def recuperar_transaccion():
+    """Completa una actualización interrumpida antes de aceptar otro mensaje."""
+    pendiente = os.path.join(DATA_DIR, "sync_pending.json")
+    if not os.path.isfile(pendiente):
+        return
+    datos = load_json(pendiente, {})
+    if not isinstance(datos, dict) or "stats" not in datos or "noticias" not in datos:
+        raise RuntimeError("El archivo sync_pending.json está dañado; no se sobrescribieron datos.")
+    save_json(os.path.join(DATA_DIR, "stats.json"), datos["stats"])
+    save_json(os.path.join(DATA_DIR, "noticias.json"), datos["noticias"])
+    os.remove(pendiente)
 
 
 def run_git(*args, check=True, capture_output=False):
@@ -91,25 +129,18 @@ def run_git(*args, check=True, capture_output=False):
 
 
 def git_push_sync(mensaje):
-    lock_file = os.path.join(REPO_DIR, ".git", "index.lock")
-    if os.path.exists(lock_file):
-        try:
-            os.remove(lock_file)
-        except OSError:
-            pass
-
+    validar_repositorio()
     run_git("add", "data", "img")
     status = run_git("status", "--porcelain", "data", "img", capture_output=True)
     if not status.stdout.strip():
         return False
 
     run_git("commit", "-m", mensaje)
-
     if GITHUB_TOKEN:
         remote_url = f"https://x-access-token:{GITHUB_TOKEN}@github.com/{GITHUB_REPO}.git"
         run_git("push", remote_url, "HEAD:main")
     else:
-        run_git("pull", "--rebase", "origin", "main", check=False)
+        run_git("pull", "--rebase", "--autostash", "origin", "main")
         run_git("push", "origin", "main")
     return True
 
@@ -133,8 +164,12 @@ def parse_jugadores(linea):
 def actualizar_stats_y_noticia(msg):
     stats_path = os.path.join(DATA_DIR, "stats.json")
     news_path = os.path.join(DATA_DIR, "noticias.json")
+    recuperar_transaccion()
     stats = load_json(stats_path, {})
     noticias = load_json(news_path, [])
+    message_id = str(msg.id)
+    if any(str(item.get("id", "")) == message_id for item in noticias):
+        return False
 
     txt = msg.content
     marcador = re.search(r"(\d+)\s*-\s*(\d+)", txt)
@@ -187,6 +222,7 @@ def actualizar_stats_y_noticia(msg):
         else "amis"
     )
     noticias.insert(0, {
+        "id": message_id,
         "tipo": tipo,
         "canal": msg.channel.name,
         "fecha": datetime.now(timezone.utc).isoformat(),
@@ -196,8 +232,14 @@ def actualizar_stats_y_noticia(msg):
         "imagen": None,
     })
 
+    # Diario de transacción: si el proceso se cierra entre ambos JSON, se recuperan juntos.
+    save_json(os.path.join(DATA_DIR, "sync_pending.json"), {
+        "message_id": message_id, "stats": stats, "noticias": noticias
+    })
     save_json(stats_path, stats)
     save_json(news_path, noticias)
+    os.remove(os.path.join(DATA_DIR, "sync_pending.json"))
+    return True
 
 
 def _construir_motivo(jugador, d, rango):
@@ -282,37 +324,57 @@ async def procesar_mensaje_la_galaxy(message):
     if message.author.bot or message.content.lstrip().startswith("!"):
         return
 
-    hay_imagen = any(a.filename.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))
-                     for a in message.attachments)
     es_informe = message.channel.id in REPORT_CANALES
+    hay_imagen = any(
+        a.filename.lower().endswith((".png", ".jpg", ".jpeg", ".webp"))
+        for a in message.attachments
+    )
     publicar = es_noticia(message.channel.name, message.content, hay_imagen)
+    if not es_informe and not publicar:
+        return
+
+    validar_repositorio()
+    recuperar_transaccion()
+    news_path = os.path.join(DATA_DIR, "noticias.json")
+    noticias = load_json(news_path, [])
+    message_id = str(message.id)
+    if any(str(item.get("id", "")) == message_id for item in noticias):
+        return
 
     imagen_rel = None
     for adj in message.attachments:
-        fname = adj.filename.lower()
-        if fname.endswith((".png", ".jpg", ".jpeg", ".webp")) and (publicar or es_informe):
-            ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-            out_name = f"flyer_{ts}_{adj.filename}"
+        fname = os.path.basename(adj.filename)
+        ext = os.path.splitext(fname)[1].lower()
+        if ext in (".png", ".jpg", ".jpeg", ".webp") and (publicar or es_informe):
+            safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", fname)[:100]
+            out_name = f"discord_{message_id}_{safe_name}"
             await adj.save(os.path.join(IMG_DIR, out_name))
             imagen_rel = f"img/{out_name}"
-        elif fname.endswith(".hbr2"):
-            await adj.save(os.path.join(RECS_DIR, adj.filename))
+        elif ext == ".hbr2":
+            safe_name = re.sub(r"[^A-Za-z0-9._-]", "_", fname)[:100]
+            await adj.save(os.path.join(RECS_DIR, f"{message_id}_{safe_name}"))
 
     async with GIT_LOCK:
-        if message.channel.id in REPORT_CANALES:
-            actualizar_stats_y_noticia(message)
+        # Revalidar dentro del candado para evitar dos eventos simultáneos.
+        noticias = load_json(news_path, [])
+        if any(str(item.get("id", "")) == message_id for item in noticias):
+            return
+
+        if es_informe:
+            actualizado = actualizar_stats_y_noticia(message)
+            if not actualizado:
+                return
             if imagen_rel:
-                noticias = load_json(os.path.join(DATA_DIR, "noticias.json"), [])
-                if noticias:
+                noticias = load_json(news_path, [])
+                if noticias and str(noticias[0].get("id", "")) == message_id:
                     noticias[0]["imagen"] = imagen_rel
-                    save_json(os.path.join(DATA_DIR, "noticias.json"), noticias)
+                    save_json(news_path, noticias)
             calcular_titular(5)
             calcular_titular(7)
             await asyncio.to_thread(git_push_sync, f"Informe partido en #{message.channel.name}")
         elif publicar:
-            news_path = os.path.join(DATA_DIR, "noticias.json")
-            noticias = load_json(news_path, [])
             noticias.insert(0, {
+                "id": message_id,
                 "tipo": "aviso",
                 "canal": message.channel.name,
                 "fecha": datetime.now(timezone.utc).isoformat(),

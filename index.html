@@ -1489,28 +1489,7 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
 
       const noticiasEl = document.getElementById("lg-noticias");
       if (noticiasRes && noticiasRes.ok && noticiasEl) {
-        const vistas = new Set();
-        const noticias = (await noticiasRes.json()).map(n => ({ ...n,
-          texto: (n.texto || "").replace(/\*\*|__/g, "").replace(/<a?:\w+:\d+>|:\w+:/g, "")
-                   .replace(/[ \t]+/g, " ").trim()
-        })).filter(n => {
-          if (!n.texto && !n.marcador && !n.imagen) return false;   // vacías
-          if (/^[^\n]*┆fixture[^\n]*$/.test(n.texto)) return false; // aviso de "canal seguido"
-          const clave = n.texto + "|" + (n.marcador || "") + "|" + (n.imagen || "");
-          if (vistas.has(clave)) return false;                      // repetidas
-          vistas.add(clave);
-          return true;
-        });
-        noticiasEl.innerHTML = Array.isArray(noticias) && noticias.length
-          ? noticias.slice(0, 12).map(n => `
-              <article class="rounded-xl border border-white/10 bg-[#040E21]/90 p-4 space-y-2">
-                <div class="text-xs uppercase tracking-wider text-[#FFC700]">${escapeHtml(n.tipo || "aviso")} · #${escapeHtml(n.canal || "")}</div>
-                ${n.marcador ? `<div class="text-lg font-bold text-white">${escapeHtml(n.marcador)}</div>` : ""}
-                <p class="text-sm text-white/85 whitespace-pre-line">${escapeHtml(n.texto || "")}</p>
-                  ${n.imagen ? `<img src="${escapeHtml(n.imagen)}" alt="flyer" onerror="this.remove()" class="mt-2 rounded-lg max-h-96 w-full object-contain bg-black/40 block">` : ""}
-              </article>
-            `).join("")
-          : `<p class="text-white/70">Sin noticias aún.</p>`;
+        noticiasEl.innerHTML = lgTarjetas(await noticiasRes.json());
       }
 
       if (statsRes && statsRes.ok) {
@@ -1606,5 +1585,118 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
       })
       .catch(() => {});
   })();
+</script>
+<style>
+  .lgn{position:relative;border:1px solid rgba(255,255,255,.1);border-top:3px solid #FFC700;border-radius:16px;background:linear-gradient(160deg,#081A38,#040E21);padding:18px;color:#fff;display:flex;flex-direction:column;gap:10px}
+  .lgn-top{display:flex;justify-content:space-between;gap:8px;font-size:11px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#FFC700}
+  .lgn-top span:last-child{color:#94a3b8}
+  .lgn-duelo{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:10px;text-align:center;font-weight:800;font-size:15px}
+  .lgn-centro{font-size:30px;font-weight:900;color:#FFD200;white-space:nowrap}
+  .lgn-fila{font-size:13px;color:#cbd5e1;line-height:1.5}
+  .lgn-fila b{color:#fff}
+  .lgn-texto{font-size:14px;color:#e2e8f0;white-space:pre-line;line-height:1.5}
+  .lgn img{width:100%;max-height:380px;object-fit:contain;border-radius:10px;background:#0006}
+  .lgn a{color:#FFD200;font-weight:700;font-size:13px}
+</style>
+<script>
+  // Convierte cada mensaje de Discord en una tarjeta ordenada
+  function lgTarjetas(lista) {
+    const chicas = { "ꜰ": "f", "ᴇ": "e", "ᴘ": "p", "ɪ": "i" };
+    const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+    const nuestro = t => /^(la|losangelesgalaxy)$|galaxy/i.test(t.replace(/\s/g, ""));
+    const clave = t => t.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const bonito = t => t.replace(/([a-záéíóú])([A-Z])/g, "$1 $2").replace(/^Theescuadra$/i, "The Escuadra").trim();
+    const limpio = t => t.replace(/\*\*|__/g, "").replace(/<a?:\w+:\d+>|<[@#][!&]?\d+>|:[A-Za-z_]\w*:|@everyone|@here/g, "")
+                         .replace(/[ \t]+/g, " ").replace(/ *\n */g, "\n").trim();
+    const soloNombre = t => limpio(t).replace(/\[LA\]/gi, "").replace(/[^\p{L}\p{N}\s.\-]/gu, "").replace(/\s+/g, " ").trim();
+    // Usa el nombre escrito; si solo hay un emoji como :IACC:, usa su código
+    const equipo = t => bonito(soloNombre(t || "") || soloNombre((t || "").replace(/:(\w+):/g, " $1 ")));
+    const unico = partes => [...new Set(partes.map(p => p.trim()).filter(Boolean))];
+
+    function jugadores(texto, letra) {
+      for (const linea of texto.split("\n")) {
+        const m = linea.match(new RegExp("^\\s*(?::(\\w+):)?\\s*(?:" + letra + ")\\s*:\\s*(.*)$", "i"));
+        if (!m || (m[1] && !nuestro(m[1]))) continue;
+        return limpio(m[2]).split(/,|\s-\s/).map(p => {
+          const n = p.match(/\bx(\d+)\b/i);
+          const nombre = p.replace(/\bx\d+\b/i, "").trim();
+          if (!nombre || /\(AG\)/i.test(nombre)) return "";
+          return nombre + (n && n[1] > 1 ? " ×" + n[1] : "");
+        }).filter(Boolean).join(", ");
+      }
+      return "";
+    }
+
+    function leer(n) {
+      const crudo = (n.texto || "").replace(/[ꜰᴇᴘɪ]/g, c => chicas[c]);
+      const texto = limpio(crudo);
+      const base = { fecha: n.fecha, imagen: n.imagen, texto };
+      const link = (n.texto || "").match(/https?:\/\/\S*replay\S*/i);
+      if (link) base.replay = link[0];
+
+      const linea = crudo.split("\n").find(l => /\d+\s*-\s*\d+/.test(l) && !/^\s*(:\w+:)?\s*[GAV]:/.test(l));
+      let r = linea && linea.replace(/^\s*Partido:\s*/i, "").match(/^(.*?)\s*(\d+)\s*-\s*(\d+)\s*(.*)$/);
+      let t = (n.titulo || "").match(/(\d+)\s*-\s*(\d+)\s+vs\.?\s+(.*)$/i);
+      if (t) r = [null, "LA", t[1], t[2], t[3]];
+      if (r) {
+        let [, a, ga, gb, b] = r;
+        if (nuestro(equipo(b)) && !nuestro(equipo(a))) { [a, b] = [b, a]; [ga, gb] = [gb, ga]; }
+        const rival = equipo(b);
+        const mvp = crudo.match(/(?:MVP|FIGURA)\s*:\s*(?::\w+:\s*)?([^\n|]+)/i);
+        const otros = campo => ((n.texto || "").match(new RegExp(campo + "\\s*:\\s*([^|\\n]+)")) || [])[1] || "";
+        return { ...base, tipo: "resultado", rival, ga: +ga, gb: +gb,
+          goles: jugadores(crudo, "G|Goles") || otros("Goles LA"),
+          asist: jugadores(crudo, "A|Asistencias") || otros("Asist"),
+          mvp: mvp ? limpio(mvp[1]) : "",
+          id: "r" + ga + gb + clave(rival) };
+      }
+
+      const vs = (crudo + "\n" + (n.titulo || "")).split("\n").find(l => /\svs\.?\s/i.test(l.replace(/\*/g, " ")));
+      if (vs) {
+        const lados = vs.replace(/\*/g, " ").split(/\svs\.?\s/i).map(equipo);
+        const rivalN = lados.findIndex(x => nuestro(x));
+        if (rivalN >= 0 && lados.length === 2) {
+          const rival = lados[1 - rivalN].replace(/\s*(CATE)$/, "");
+          const todo = limpio(crudo + " " + (n.marcador || ""));
+          const dia = todo.match(/\b\d{1,2}\/\d{1,2}\b/), hora = todo.match(/\b\d{1,2}:\d{2}\b/);
+          const estadio = texto.match(/Estadio\s*:\s*([^\n]+)/i);
+          return { ...base, tipo: "partido", rival, dia: dia ? dia[0] : "", hora: hora ? hora[0] : "",
+            estadio: estadio ? estadio[1] : "", id: "p" + clave(rival) + (dia ? dia[0] : "") };
+        }
+      }
+      return { ...base, tipo: "aviso", titulo: n.titulo, marcador: n.marcador,
+               id: "a" + clave(texto) + (n.imagen || "") };
+    }
+
+    const vistas = new Map();
+    for (const n of lista) {
+      if (!n.texto && !n.marcador && !n.imagen) continue;
+      if (/^[^\n]*┆fixture[^\n]*$/.test(n.texto || "")) continue;
+      const c = leer(n);
+      const ya = vistas.get(c.id);
+      if (!ya) { vistas.set(c.id, c); continue; }
+      for (const k in c) if (!ya[k]) ya[k] = c[k];  // junta la información repetida
+    }
+
+    const fila = (icono, nombre, valor) => valor ? `<div class="lgn-fila">${icono} <b>${nombre}:</b> ${esc(valor)}</div>` : "";
+    return [...vistas.values()].slice(0, 12).map(c => {
+      const cuando = c.fecha ? new Date(c.fecha).toLocaleDateString("es-CL", { day: "numeric", month: "short", timeZone: "America/Santiago" }) : "";
+      const etiqueta = c.tipo === "resultado" ? (c.ga > c.gb ? "✅ Victoria" : c.ga < c.gb ? "Derrota" : "Empate")
+                     : c.tipo === "partido" ? "🔥 Partido oficial" : "📣 Aviso";
+      let cuerpo;
+      if (c.tipo === "aviso") {
+        cuerpo = `${c.titulo ? `<b>${esc(c.titulo)}</b>` : ""}${c.marcador ? `<div class="lgn-centro">${esc(c.marcador)}</div>` : ""}<div class="lgn-texto">${esc(c.texto)}</div>`;
+      } else {
+        const centro = c.tipo === "resultado" ? `${c.ga} - ${c.gb}` : "VS";
+        cuerpo = `<div class="lgn-duelo"><div>LA Galaxy</div><div class="lgn-centro">${centro}</div><div>${esc(c.rival)}</div></div>`;
+        cuerpo += c.tipo === "resultado"
+          ? fila("⚽", "Goles", c.goles) + fila("🎯", "Asistencias", c.asist) + fila("⭐", "MVP", c.mvp)
+          : fila("📅", "Fecha", c.dia) + fila("🕘", "Hora", c.hora && c.hora + " (Chile)") + fila("🏟️", "Estadio", c.estadio);
+      }
+      return `<article class="lgn"><div class="lgn-top"><span>${etiqueta}</span><span>${esc(cuando)}</span></div>${cuerpo}
+        ${c.replay ? `<a href="${esc(c.replay)}" target="_blank" rel="noopener">▶ Ver replay</a>` : ""}
+        ${c.imagen ? `<img src="${esc(c.imagen)}" alt="flyer" onerror="this.remove()">` : ""}</article>`;
+    }).join("") || `<p>Sin noticias aún.</p>`;
+  }
 </script>
 </body></html>
