@@ -1,4 +1,4 @@
-import asyncio
+﻿import asyncio
 import json
 import os
 import re
@@ -145,161 +145,145 @@ def git_push_sync(mensaje):
     return True
 
 
-def parse_jugadores(linea):
-    items = []
-    for parte in linea.split(","):
-        parte = parte.strip()
-        if not parte:
+# ===== Estadísticas: se recalculan desde TODOS los informes guardados =====
+CHICAS = str.maketrans({"ꜰ": "f", "ᴇ": "e", "ᴘ": "p", "ɪ": "i"})
+OTROS_ALIAS = {"gvtayy": "gotvyy", "ary r": "aryr", "benja villa": "benja"}
+
+
+def _es_nuestro(codigo):
+    codigo = (codigo or "").strip().lower()
+    return codigo in ("", "la") or "galaxy" in codigo
+
+
+def _nombres(cadena):
+    # "x3 xzen - gvtayy x1, mss" -> [("xzen", 3), ("gotvyy", 1), ("mss", 1)]
+    cadena = re.split(r":(?!LA\b|LosAngelesGalaxy\b)[A-Za-z_]\w*:", cadena)[0]  # corta en el rival
+    cadena = re.sub(r":[A-Za-z_]\w*:", " ", cadena)
+    cadena = re.sub(r"\[?\s*\b\d{1,2}:\d{2}\b\s*\]?:?", ",", cadena)  # los minutos separan arqueros
+    salida = []
+    for parte in re.split(r",|\s-\s", cadena):
+        if "(AG)" in parte.upper():
+            continue  # autogol del rival
+        veces = re.search(r"\bx\s?(\d+)\b", parte, re.IGNORECASE)
+        nombre = re.sub(r"\bx\s?\d+\b", " ", parte, flags=re.IGNORECASE).strip(" :·.")
+        if not nombre or len(nombre) > 20:
             continue
-        m = re.match(r"^(?:x(\d+)\s+)?(.+)$", parte, re.IGNORECASE)
-        cant = int(m.group(1)) if m and m.group(1) else 1
-        nombre = (m.group(2) if m else parte).strip()
-        es_ag = "(AG)" in nombre.upper()
-        nombre = normalizar_jugador(re.sub(r"\(AG\)", "", nombre, flags=re.IGNORECASE))
-        if nombre:
-            items.append((nombre, cant, es_ag))
-    return items
+        nombre = normalizar_jugador(nombre.translate(CHICAS))
+        nombre = OTROS_ALIAS.get(nombre, nombre)
+        salida.append((nombre, int(veces.group(1)) if veces else 1))
+    return salida
+
+
+def leer_informe(texto):
+    texto = texto.replace("**", "").translate(CHICAS)
+    informe = {"gf": None, "gc": 0, "rival": "", "goles": [], "asist": [], "vallas": [],
+               "mvp": [], "destacados": []}
+    claves = {"g": "goles", "goles": "goles", "a": "asist", "asistencias": "asist", "v": "vallas"}
+    for linea in texto.split("\n"):
+        campo = re.match(r"^\s*(?::(\w+):)?\s*(G|Goles|A|Asistencias|V)\s*:\s*(.*)$", linea, re.I)
+        if campo:
+            if _es_nuestro(campo.group(1)):
+                informe[claves[campo.group(2).lower()]] += _nombres(campo.group(3))
+            continue
+        extra = re.search(r"(MVP|FIGURA|DESTACADOS)\s*:\s*(.*)$", linea, re.I)
+        if extra:
+            clave = "destacados" if extra.group(1).upper() == "DESTACADOS" else "mvp"
+            informe[clave] += _nombres(extra.group(2))
+            continue
+        marcador = re.match(r"^(.*?)(\d+)\s*-\s*(\d+)(.*)$", linea)
+        if marcador and informe["gf"] is None:
+            a, ga, gb, b = marcador.groups()
+            if "galaxy" in b.lower() or re.search(r":la:|\[la\]", b, re.I):
+                a, b, ga, gb = b, a, gb, ga
+            informe["gf"], informe["gc"] = int(ga), int(gb)
+            informe["rival"] = re.sub(r"[^a-z0-9]", "", b.lower())
+    return informe
+
+
+def recalcular_stats():
+    noticias = load_json(os.path.join(DATA_DIR, "noticias.json"), [])
+    stats, goles_equipo, vistos = {}, {}, set()
+    for noticia in noticias:  # las más nuevas vienen primero
+        if noticia.get("tipo") not in ("ofi", "amis"):
+            continue
+        inf = leer_informe(noticia.get("texto", ""))
+        if inf["gf"] is None or not (inf["goles"] or inf["asist"] or inf["mvp"]):
+            continue
+        partido = (inf["gf"], inf["gc"], inf["rival"])
+        if partido in vistos:  # el mismo informe subido dos veces
+            continue
+        vistos.add(partido)
+
+        jugaron = set()
+        for campo in ("goles", "asist", "vallas", "mvp", "destacados"):
+            for nombre, veces in inf[campo]:
+                jugaron.add(nombre)
+                s = stats.setdefault(nombre, {"pj": 0, "pg": 0, "goles": 0, "asist": 0,
+                                              "vallas": 0, "mvp": 0, "destacados": 0, "ag": 0})
+                s[campo] += veces if campo in ("goles", "asist") else 1
+        for nombre in jugaron:
+            stats[nombre]["pj"] += 1
+            stats[nombre]["pg"] += int(inf["gf"] > inf["gc"])
+            goles_equipo[nombre] = goles_equipo.get(nombre, 0) + inf["gf"]
+
+    for nombre, s in stats.items():
+        total = goles_equipo.get(nombre, 0)
+        s["participacion"] = min(100, round(100 * (s["goles"] + s["asist"]) / total)) if total else 0
+        puntos = (s["goles"] * 3 + s["asist"] * 2 + s["mvp"] * 3
+                  + s["destacados"] + s["vallas"])
+        s["nota"] = min(10.0, round(5 + 0.5 * puntos / s["pj"], 1))
+    save_json(os.path.join(DATA_DIR, "stats.json"), stats)
+    calcular_titular(stats)
+    return stats
+
+
+def calcular_titular(stats):
+    def peso(j):
+        s = stats[j]
+        return (s["nota"] * min(s["pj"], 5), s["goles"] + s["asist"])
+
+    orden = sorted(stats, key=peso, reverse=True)
+    arqueros = sorted((j for j in orden if stats[j]["vallas"]),
+                      key=lambda j: (stats[j]["vallas"], peso(j)), reverse=True)
+    arquero = arqueros[0] if arqueros else None
+    campo = [j for j in orden if j != arquero]
+    data = {f"x{n}": campo[:n - 1] + [arquero] if arquero else campo[:n] for n in (5, 7)}
+    data["motivos"] = {
+        j: {
+            "rol": ROLES_BASE.get(j, "Plantel · Rotación"),
+            "razon": (f"Nota {stats[j]['nota']} · participa en el {stats[j]['participacion']}% "
+                      f"de los goles ({stats[j]['goles']} G, {stats[j]['asist']} A, "
+                      f"{stats[j]['mvp']} MVP en {stats[j]['pj']} PJ)."),
+            "forma": min(99, round(stats[j]["nota"] * 10)),
+            "dorsal": str(i),
+        }
+        for i, j in enumerate(orden, start=1)
+    }
+    save_json(os.path.join(DATA_DIR, "titular.json"), data)
 
 
 def actualizar_stats_y_noticia(msg):
-    stats_path = os.path.join(DATA_DIR, "stats.json")
-    news_path = os.path.join(DATA_DIR, "noticias.json")
     recuperar_transaccion()
-    stats = load_json(stats_path, {})
+    news_path = os.path.join(DATA_DIR, "noticias.json")
     noticias = load_json(news_path, [])
     message_id = str(msg.id)
     if any(str(item.get("id", "")) == message_id for item in noticias):
         return False
-
     txt = msg.content
-    marcador = re.search(r"(\d+)\s*-\s*(\d+)", txt)
-    goles_m = re.search(r"G:\s*(.+)", txt)
-    asis_m = re.search(r"A:\s*(.+)", txt)
-    fig_m = re.search(r"FIGURA:\s*(.+)", txt)
-    inc_m = re.search(r"INCIDENTE:\s*(.+)", txt, re.DOTALL)
-
-    gf = int(marcador.group(1)) if marcador else 0
-    gc = int(marcador.group(2)) if marcador else 0
-    gano = gf > gc
-
-    participantes = set()
-
-    def ensure_player(p):
-        p = normalizar_jugador(p)
-        stats.setdefault(p, {"pj": 0, "pg": 0, "goles": 0, "asist": 0, "ag": 0, "mvp": 0})
-        return stats[p]
-
-    if goles_m:
-        for nombre, cant, es_ag in parse_jugadores(goles_m.group(1).splitlines()[0]):
-            p = ensure_player(nombre)
-            if es_ag:
-                p["ag"] += cant
-            else:
-                p["goles"] += cant
-                participantes.add(nombre)
-
-    if asis_m:
-        for nombre, cant, _ in parse_jugadores(asis_m.group(1).splitlines()[0]):
-            p = ensure_player(nombre)
-            p["asist"] += cant
-            participantes.add(nombre)
-
-    if fig_m:
-        mvp_raw = re.sub(r"^[^\w]+", "", fig_m.group(1).splitlines()[0]).strip()
-        mvp_name = normalizar_jugador(mvp_raw)
-        if mvp_name:
-            ensure_player(mvp_name)["mvp"] += 1
-            participantes.add(mvp_name)
-
-    for nombre in participantes:
-        stats[nombre]["pj"] = stats[nombre].get("pj", 0) + 1
-        if gano:
-            stats[nombre]["pg"] = stats[nombre].get("pg", 0) + 1
-
-    tipo = (
-        "ofi"
-        if "ofi" in msg.channel.name.lower() or "oficial" in msg.channel.name.lower()
-        else "amis"
-    )
+    informe = leer_informe(txt)
+    canal = msg.channel.name.lower()
     noticias.insert(0, {
         "id": message_id,
-        "tipo": tipo,
+        "tipo": "ofi" if "ofi" in canal or "oficial" in canal else "amis",
         "canal": msg.channel.name,
         "fecha": datetime.now(timezone.utc).isoformat(),
-        "marcador": f"{gf} - {gc}" if marcador else "",
-        "incidente": inc_m.group(1).strip() if inc_m else "",
-        "texto": txt[:600],
+        "marcador": f"{informe['gf']} - {informe['gc']}" if informe["gf"] is not None else "",
+        "texto": txt[:2000],
         "imagen": None,
     })
-
-    # Diario de transacción: si el proceso se cierra entre ambos JSON, se recuperan juntos.
-    save_json(os.path.join(DATA_DIR, "sync_pending.json"), {
-        "message_id": message_id, "stats": stats, "noticias": noticias
-    })
-    save_json(stats_path, stats)
     save_json(news_path, noticias)
-    os.remove(os.path.join(DATA_DIR, "sync_pending.json"))
+    recalcular_stats()
     return True
-
-
-def _construir_motivo(jugador, d, rango):
-    pj = int(d.get("pj", 0))
-    pg = int(d.get("pg", 0))
-    goles = int(d.get("goles", 0))
-    asist = int(d.get("asist", 0))
-    mvp = int(d.get("mvp", 0))
-    ag = int(d.get("ag", 0))
-
-    if pj == 0:
-        razon = "Convocado para sumar minutos y rotar en el plantel."
-    elif mvp >= 2 or (goles + asist) >= 5:
-        razon = f"Referente del XI ({goles} G, {asist} A, {mvp} MVP en {pj} PJ)."
-    elif asist >= goles and asist > 0:
-        razon = f"Motor creativo y salida limpia ({asist} A, {goles} G en {pj} PJ)."
-    elif goles > 0:
-        razon = f"Peso en el marcador ({goles} G, {asist} A en {pj} PJ)."
-    else:
-        razon = f"Cumplimiento táctico ({pg} PG en {pj} PJ)."
-
-    if ag > 0:
-        razon += f" A corregir: {ag} AG."
-
-    forma = max(65, min(99, 72 + pj * 4 + goles * 3 + asist * 2 + mvp * 5 - ag * 4))
-    key_norm = normalizar_jugador(jugador)
-    return {
-        "rol": ROLES_BASE.get(key_norm, "Plantel · Rotación"),
-        "razon": razon,
-        "forma": forma,
-        "dorsal": str(rango),
-    }
-
-
-def calcular_titular(n):
-    stats = load_json(os.path.join(DATA_DIR, "stats.json"), {})
-    ranking = []
-    for jugador, d in stats.items():
-        pts = (
-            d.get("goles", 0) * 4
-            + d.get("asist", 0) * 3
-            + d.get("mvp", 0) * 5
-            + d.get("pj", 0) * 1
-            - d.get("ag", 0) * 3
-        )
-        ranking.append((pts, jugador, d))
-    ranking.sort(reverse=True)
-    titulares = [j for _, j, _ in ranking[:n]]
-
-    tit_path = os.path.join(DATA_DIR, "titular.json")
-    data = load_json(tit_path, {})
-    data[f"x{n}"] = titulares
-
-    motivos = data.get("motivos", {})
-    for idx, (_, jugador, d) in enumerate(ranking, start=1):
-        motivos[jugador] = _construir_motivo(jugador, d, idx)
-    data["motivos"] = motivos
-
-    save_json(tit_path, data)
-    return titulares
 
 
 # Solo se publica lo que venga de canales con estas palabras en el nombre
@@ -369,8 +353,6 @@ async def procesar_mensaje_la_galaxy(message):
                 if noticias and str(noticias[0].get("id", "")) == message_id:
                     noticias[0]["imagen"] = imagen_rel
                     save_json(news_path, noticias)
-            calcular_titular(5)
-            calcular_titular(7)
             await asyncio.to_thread(git_push_sync, f"Informe partido en #{message.channel.name}")
         elif publicar:
             noticias.insert(0, {
@@ -383,3 +365,9 @@ async def procesar_mensaje_la_galaxy(message):
             })
             save_json(news_path, noticias)
             await asyncio.to_thread(git_push_sync, f"Noticia/flyer desde #{message.channel.name}")
+
+
+if __name__ == "__main__":  # doble clic: recalcula y sube
+    recalcular_stats()
+    git_push_sync("Recalcular estadisticas")
+    print("Listo")
