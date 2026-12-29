@@ -1,104 +1,114 @@
 [
-    {
-        "id":  "ofi-la-vs-escuadra-2026-12-28-resultado",
-        "tipo":  "ofi",
-        "canal":  "resultados",
-        "titulo":  "Victoria de LA Galaxy [LA] 4-1 vs. The Escuadra",
-        "marcador":  "LA 4 - 1 ESC · MVP: gvtayy",
-        "texto":  "Goles LA: 17.5, gvtayy, mss, xzen | Asist: 17.5, gvtayy, mss, xzen | Destacados: gvtayy, mss, xzen | Replay: https://replay.mrhosthaxball.com/replay/1dd7483d584d",
-        "imagen":  "img/flyer_20261224_224809_image.png",
-        "fecha":  "2026-12-28T23:30:00-03:00"
-    },
-    {
-        "id":  "ofi-la-vs-escuadra-2026-12-28",
-        "tipo":  "ofi",
-        "canal":  "noticias",
-        "titulo":  "Lunes juega LA Galaxy [LA] vs. The Escuadra",
-        "marcador":  "21:30 HRS · LUNES 28/12",
-        "texto":  "Modalidad X5 · Dignity Health Sports Park. Confirmen asistencia en Discord antes de la citación.",
-        "imagen":  "img/flyer_20261224_224809_image.png",
-        "fecha":  "2026-12-28T21:30:00-03:00"
-    },
-    {
-        "tipo":  "aviso",
-        "canal":  "⏰｜horarios",
-        "fecha":  "2026-12-25T21:10:36.286988+00:00",
-        "texto":  "**🔥 OFI — JUEGA LA GALAXY [LA]**\n:x5ic: :logopl: **LA Galaxy [LA]** vs. **The Escuadra** :CATE:\n📅 **Fecha:** Lunes 28/12\n🕘 **Hora:** 21:30 hrs (Chile)\n🏟️ **Estadio:** Dignity Health Sports Park\nConfirmen asistencia reaccionando con ✅",
-        "imagen":  null
-    },
-    {
-        "tipo":  "aviso",
-        "canal":  "⏰｜horarios",
-        "fecha":  "2026-12-25T21:10:36.270587+00:00",
-        "texto":  "**🔥 OFI — JUEGA LA GALAXY [LA]**\n:x5ic: :logopl: **LA Galaxy [LA]** vs. **The Escuadra** :CATE:\n📅 **Fecha:** Lunes 28/12\n🕘 **Hora:** 21:30 hrs (Chile)\n🏟️ **Estadio:** Dignity Health Sports Park\nConfirmen asistencia reaccionando con ✅",
-        "imagen":  null
-    },
-    {
-        "tipo":  "aviso",
-        "canal":  "⏰｜horarios",
-        "fecha":  "2026-12-25T21:00:40.884471+00:00",
-        "texto":  "🟠 #2K 🔼 AMERICA CUP | AHPL | [T8] ⚪ #🚨┆fixture-1ra",
-        "imagen":  null
-    },
-    {
-        "tipo":  "aviso",
-        "canal":  "⏰｜horarios",
-        "fecha":  "2026-12-25T21:00:40.867210+00:00",
-        "texto":  "🟠 #2K 🔼 AMERICA CUP | AHPL | [T8] ⚪ #🚨┆fixture-1ra",
-        "imagen":  null
-    },
-    {
-        "tipo":  "ofi",
-        "canal":  "🗂│registro-de-oficiales",
-        "fecha":  "2026-12-25T04:27:30.354425+00:00",
-        "marcador":  "3 - 2",
-        "incidente":  "",
-        "texto":  "Partido: LA Galaxy [LA] 3 - 2 Colo-Colo\nG: x2 bnji, x1 fepi\nA: x1 fepi, x1 bnji\nFIGURA: bnji\nINCIDENTE:",
-        "imagen":  null
-    },
-    {
-        "tipo":  "ofi",
-        "canal":  "🗂│registro-de-oficiales",
-        "fecha":  "2026-12-25T01:29:16.374585+00:00",
-        "marcador":  "",
-        "incidente":  "",
-        "texto":  "",
-        "imagen":  null
-    },
-    {
-        "tipo":  "ofi",
-        "canal":  "🗂│registro-de-oficiales",
-        "fecha":  "2026-12-25T01:29:08.637013+00:00",
-        "marcador":  "",
-        "incidente":  "",
-        "texto":  "",
-        "imagen":  null
-    },
-    {
-        "tipo":  "ofi",
-        "canal":  "🗂│registro-de-oficiales",
-        "fecha":  "2026-12-25T01:28:56.860286+00:00",
-        "marcador":  "5 - 2",
-        "incidente":  "",
-        "texto":  ":LosAngelesGalaxy: 5 - 2 :LosPeligrososFC: \n\n:LosAngelesGalaxy: G: x1 gotvyy, x3 17.5\n:LosAngelesGalaxy: A: x1 ꜰᴇᴘɪ, x2 gotvyy, x1 bnjirr\n:LosAngelesGalaxy: V: ꜰᴇᴘɪ: 06:31 \n\n:LosPeligrososFC: G: x2 criemejota\n:LosPeligrososFC: A: x2 lleray\n:LosPeligrososFC: V: Prada: 06:59\n\n\n🌟 MVP: :LosAngelesGalaxy: 17.5\n\n🏅Destacados: :LosAngelesGalaxy: gotvyy, :LosPeligrososFC: criemejota, :LosAngelesGalaxy: ꜰᴇᴘɪ\nTipo de archivo adjunto: unknown",
-        "imagen":  null
-    },
-    {
-        "tipo":  "ofi",
-        "canal":  "🗂│registro-de-oficiales",
-        "fecha":  "2026-12-25T00:56:11.861647+00:00",
-        "marcador":  "4 - 2",
-        "incidente":  "",
-        "texto":  "LA Galaxy 4 - 2 Colo-Colo\nG: x4 bnji\nA: x1 fepi\nFIGURA: bnji\nINCIDENTE:",
-        "imagen":  null
-    },
-    {
-        "tipo":  "ofi",
-        "canal":  "🗂│registro-de-oficiales",
-        "fecha":  "2026-12-25T00:52:54.163992+00:00",
-        "marcador":  "4 - 2",
-        "incidente":  "",
-        "texto":  "LA Galaxy 4 - 2 Colo-Colo\nGoles: x4 bnji\nAsistencias: x1 fepi",
-        "imagen":  null
-    }
+  {
+    "id": "1587345201935028236",
+    "tipo": "ofi",
+    "canal": "🗂│registro-de-oficiales",
+    "fecha": "2026-12-29T05:43:07.437492+00:00",
+    "marcador": "4 - 1",
+    "incidente": "",
+    "texto": ":LA: 4 - 1 :IACC: \n\n:LA: G: x3 xzen, x1 Juanfer (AG)\n:LA: A: x1 nakamura, x2 AryR\n:LA: V: Benja Villa 3:22\n\n:IACC: G: x3 Juanfer, x1 Gin 444\n:IACC: A: x3 jotaerre'\n:IACC: V: Porky 2:54\n\n🏅FIGURA: :LA: xzen\n👏DESTACADOS: :LA: AryR, :IACC: Juanfer",
+    "imagen": null
+  },
+  {
+    "id": "ofi-la-vs-escuadra-2026-12-28-resultado",
+    "tipo": "ofi",
+    "canal": "resultados",
+    "titulo": "Victoria de LA Galaxy [LA] 4-1 vs. The Escuadra",
+    "marcador": "LA 4 - 1 ESC · MVP: gvtayy",
+    "texto": "Goles LA: 17.5, gvtayy, mss, xzen | Asist: 17.5, gvtayy, mss, xzen | Destacados: gvtayy, mss, xzen | Replay: https://replay.mrhosthaxball.com/replay/1dd7483d584d",
+    "imagen": "img/flyer_20261224_224809_image.png",
+    "fecha": "2026-12-28T23:30:00-03:00"
+  },
+  {
+    "id": "ofi-la-vs-escuadra-2026-12-28",
+    "tipo": "ofi",
+    "canal": "noticias",
+    "titulo": "Lunes juega LA Galaxy [LA] vs. The Escuadra",
+    "marcador": "21:30 HRS · LUNES 28/12",
+    "texto": "Modalidad X5 · Dignity Health Sports Park. Confirmen asistencia en Discord antes de la citación.",
+    "imagen": "img/flyer_20261224_224809_image.png",
+    "fecha": "2026-12-28T21:30:00-03:00"
+  },
+  {
+    "tipo": "aviso",
+    "canal": "⏰｜horarios",
+    "fecha": "2026-12-25T21:10:36.286988+00:00",
+    "texto": "**🔥 OFI — JUEGA LA GALAXY [LA]**\n:x5ic: :logopl: **LA Galaxy [LA]** vs. **The Escuadra** :CATE:\n📅 **Fecha:** Lunes 28/12\n🕘 **Hora:** 21:30 hrs (Chile)\n🏟️ **Estadio:** Dignity Health Sports Park\nConfirmen asistencia reaccionando con ✅",
+    "imagen": null
+  },
+  {
+    "tipo": "aviso",
+    "canal": "⏰｜horarios",
+    "fecha": "2026-12-25T21:10:36.270587+00:00",
+    "texto": "**🔥 OFI — JUEGA LA GALAXY [LA]**\n:x5ic: :logopl: **LA Galaxy [LA]** vs. **The Escuadra** :CATE:\n📅 **Fecha:** Lunes 28/12\n🕘 **Hora:** 21:30 hrs (Chile)\n🏟️ **Estadio:** Dignity Health Sports Park\nConfirmen asistencia reaccionando con ✅",
+    "imagen": null
+  },
+  {
+    "tipo": "aviso",
+    "canal": "⏰｜horarios",
+    "fecha": "2026-12-25T21:00:40.884471+00:00",
+    "texto": "🟠 #2K 🔼 AMERICA CUP | AHPL | [T8] ⚪ #🚨┆fixture-1ra",
+    "imagen": null
+  },
+  {
+    "tipo": "aviso",
+    "canal": "⏰｜horarios",
+    "fecha": "2026-12-25T21:00:40.867210+00:00",
+    "texto": "🟠 #2K 🔼 AMERICA CUP | AHPL | [T8] ⚪ #🚨┆fixture-1ra",
+    "imagen": null
+  },
+  {
+    "tipo": "ofi",
+    "canal": "🗂│registro-de-oficiales",
+    "fecha": "2026-12-25T04:27:30.354425+00:00",
+    "marcador": "3 - 2",
+    "incidente": "",
+    "texto": "Partido: LA Galaxy [LA] 3 - 2 Colo-Colo\nG: x2 bnji, x1 fepi\nA: x1 fepi, x1 bnji\nFIGURA: bnji\nINCIDENTE:",
+    "imagen": null
+  },
+  {
+    "tipo": "ofi",
+    "canal": "🗂│registro-de-oficiales",
+    "fecha": "2026-12-25T01:29:16.374585+00:00",
+    "marcador": "",
+    "incidente": "",
+    "texto": "",
+    "imagen": null
+  },
+  {
+    "tipo": "ofi",
+    "canal": "🗂│registro-de-oficiales",
+    "fecha": "2026-12-25T01:29:08.637013+00:00",
+    "marcador": "",
+    "incidente": "",
+    "texto": "",
+    "imagen": null
+  },
+  {
+    "tipo": "ofi",
+    "canal": "🗂│registro-de-oficiales",
+    "fecha": "2026-12-25T01:28:56.860286+00:00",
+    "marcador": "5 - 2",
+    "incidente": "",
+    "texto": ":LosAngelesGalaxy: 5 - 2 :LosPeligrososFC: \n\n:LosAngelesGalaxy: G: x1 gotvyy, x3 17.5\n:LosAngelesGalaxy: A: x1 ꜰᴇᴘɪ, x2 gotvyy, x1 bnjirr\n:LosAngelesGalaxy: V: ꜰᴇᴘɪ: 06:31 \n\n:LosPeligrososFC: G: x2 criemejota\n:LosPeligrososFC: A: x2 lleray\n:LosPeligrososFC: V: Prada: 06:59\n\n\n🌟 MVP: :LosAngelesGalaxy: 17.5\n\n🏅Destacados: :LosAngelesGalaxy: gotvyy, :LosPeligrososFC: criemejota, :LosAngelesGalaxy: ꜰᴇᴘɪ\nTipo de archivo adjunto: unknown",
+    "imagen": null
+  },
+  {
+    "tipo": "ofi",
+    "canal": "🗂│registro-de-oficiales",
+    "fecha": "2026-12-25T00:56:11.861647+00:00",
+    "marcador": "4 - 2",
+    "incidente": "",
+    "texto": "LA Galaxy 4 - 2 Colo-Colo\nG: x4 bnji\nA: x1 fepi\nFIGURA: bnji\nINCIDENTE:",
+    "imagen": null
+  },
+  {
+    "tipo": "ofi",
+    "canal": "🗂│registro-de-oficiales",
+    "fecha": "2026-12-25T00:52:54.163992+00:00",
+    "marcador": "4 - 2",
+    "incidente": "",
+    "texto": "LA Galaxy 4 - 2 Colo-Colo\nGoles: x4 bnji\nAsistencias: x1 fepi",
+    "imagen": null
+  }
 ]

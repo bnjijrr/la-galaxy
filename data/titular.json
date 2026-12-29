@@ -1,80 +1,104 @@
 {
   "x5": [
+    "xzen",
     "bnji",
     "fepi",
     "17.5",
-    "gotvyy",
-    "toni"
+    "gotvyy"
   ],
   "x7": [
+    "xzen",
     "bnji",
     "fepi",
     "17.5",
     "gotvyy",
-    "toni",
-    "pope",
-    "gordo"
+    "la: xzen",
+    "4 - 1 :iacc:"
   ],
   "motivos": {
     "bnji": {
       "rol": "Capitán / DT · MCO / LAT",
       "razon": "Referente del XI (1 G, 3 A, 2 MVP en 2 PJ).",
       "forma": 99,
-      "dorsal": "1"
+      "dorsal": "2"
     },
     "fepi": {
       "rol": "GK / Polivalente",
       "razon": "Motor creativo y salida limpia (3 A, 1 G en 1 PJ).",
       "forma": 85,
-      "dorsal": "2"
+      "dorsal": "3"
     },
     "17.5": {
       "rol": "Capitán · EXT",
       "razon": "Peso en el marcador (3 G, 0 A en 1 PJ).",
       "forma": 85,
-      "dorsal": "3"
+      "dorsal": "4"
     },
     "gotvyy": {
       "rol": "LAT / EXT",
       "razon": "Motor creativo y salida limpia (2 A, 1 G en 1 PJ).",
       "forma": 83,
-      "dorsal": "4"
+      "dorsal": "5"
     },
     "toni": {
       "rol": "Subcapitán · DEF",
       "razon": "Convocado para sumar minutos y rotar en el plantel.",
       "forma": 72,
-      "dorsal": "5"
+      "dorsal": "8"
     },
     "pope": {
       "rol": "Plantel · Rotación",
       "razon": "Convocado para sumar minutos y rotar en el plantel.",
       "forma": 72,
-      "dorsal": "6"
+      "dorsal": "9"
     },
     "gordo": {
       "rol": "Plantel · Rotación",
       "razon": "Convocado para sumar minutos y rotar en el plantel.",
       "forma": 72,
-      "dorsal": "7"
+      "dorsal": "10"
     },
     "benja": {
       "rol": "Subcapitán · GK",
       "razon": "Convocado para sumar minutos y rotar en el plantel.",
       "forma": 72,
-      "dorsal": "8"
+      "dorsal": "11"
     },
     "ary r": {
       "rol": "Plantel · Rotación",
       "razon": "Convocado para sumar minutos y rotar en el plantel.",
       "forma": 72,
-      "dorsal": "9"
+      "dorsal": "12"
     },
     "alexitiko": {
       "rol": "Plantel · Rotación",
       "razon": "Convocado para sumar minutos y rotar en el plantel.",
       "forma": 72,
-      "dorsal": "10"
+      "dorsal": "13"
+    },
+    "xzen": {
+      "rol": "EXT / LAT",
+      "razon": "Referente del XI (7 G, 1 A, 0 MVP en 2 PJ).",
+      "forma": 99,
+      "dorsal": "1"
+    },
+    "la: xzen": {
+      "rol": "Plantel · Rotación",
+      "razon": "Cumplimiento táctico (1 PG en 1 PJ).",
+      "forma": 81,
+      "dorsal": "6"
+    },
+    "4 - 1 :iacc:": {
+      "rol": "Plantel · Rotación",
+      "razon": "Motor creativo y salida limpia (1 A, 0 G en 1 PJ).",
+      "forma": 78,
+      "dorsal": "7"
+    },
+    "juanfer": {
+      "rol": "Plantel · Rotación",
+      "razon": "Convocado para sumar minutos y rotar en el plantel. A corregir: 1 AG.",
+      "forma": 68,
+      "dorsal": "14"
     }
   }
 }
