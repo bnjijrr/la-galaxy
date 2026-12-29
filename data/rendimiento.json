@@ -1,0 +1,256 @@
+{
+ "partidos": {
+  "eee7f9ff6d519964bd5401cf9c9a858ea67a1ade": {
+   "archivo": "HBReplay-2026-12-28-23h26m.hbr2",
+   "marcador": [
+    2,
+    1
+   ],
+   "posesion": [
+    10801,
+    14677
+   ],
+   "jugadores": {
+    "aryr": {
+     "toques": 36,
+     "pases": 4,
+     "perdidas": 19,
+     "recuperadas": 19,
+     "goles": 0,
+     "asist": 0,
+     "cuadros": 26364,
+     "xsum": -6181872.415824927
+    },
+    "toni": {
+     "toques": 27,
+     "pases": 6,
+     "perdidas": 7,
+     "recuperadas": 8,
+     "goles": 0,
+     "asist": 0,
+     "cuadros": 26364,
+     "xsum": -12699377.305850755
+    },
+    "bnji": {
+     "toques": 36,
+     "pases": 12,
+     "perdidas": 14,
+     "recuperadas": 15,
+     "goles": 0,
+     "asist": 0,
+     "cuadros": 27529,
+     "xsum": -6826876.386149326
+    },
+    "17.5": {
+     "toques": 32,
+     "pases": 8,
+     "perdidas": 12,
+     "recuperadas": 18,
+     "goles": 1,
+     "asist": 1,
+     "cuadros": 26364,
+     "xsum": -341619.8377148742
+    },
+    "gotvyy": {
+     "toques": 50,
+     "pases": 7,
+     "perdidas": 28,
+     "recuperadas": 22,
+     "goles": 1,
+     "asist": 0,
+     "cuadros": 26364,
+     "xsum": -2752819.7451480874
+    }
+   }
+  },
+  "02e5dbd108878c96d63694d82e5951e2e30229ce": {
+   "archivo": "HBReplay-2026-12-22-22h51m.hbr2",
+   "marcador": [
+    5,
+    4
+   ],
+   "posesion": [
+    29735,
+    21810
+   ],
+   "jugadores": {
+    "fepi": {
+     "toques": 94,
+     "pases": 35,
+     "perdidas": 21,
+     "recuperadas": 30,
+     "goles": 0,
+     "asist": 0,
+     "cuadros": 55773,
+     "xsum": -14943188.49371635
+    },
+    "aryr": {
+     "toques": 73,
+     "pases": 26,
+     "perdidas": 29,
+     "recuperadas": 25,
+     "goles": 0,
+     "asist": 1,
+     "cuadros": 55773,
+     "xsum": -2763997.2776947306
+    },
+    "17.5": {
+     "toques": 75,
+     "pases": 27,
+     "perdidas": 37,
+     "recuperadas": 33,
+     "goles": 0,
+     "asist": 1,
+     "cuadros": 55773,
+     "xsum": 8017521.23747069
+    },
+    "nakamura": {
+     "toques": 89,
+     "pases": 21,
+     "perdidas": 36,
+     "recuperadas": 29,
+     "goles": 3,
+     "asist": 1,
+     "cuadros": 55773,
+     "xsum": 13658313.14402463
+    },
+    "gotvyy": {
+     "toques": 121,
+     "pases": 41,
+     "perdidas": 34,
+     "recuperadas": 39,
+     "goles": 2,
+     "asist": 1,
+     "cuadros": 55648,
+     "xsum": -2912605.9714863533
+    }
+   }
+  },
+  "1dbb33a4af1f756b16f853cfec659b4e6956d97f": {
+   "archivo": "HBReplay-2026-12-21-22h13m.hbr2",
+   "marcador": [
+    4,
+    2
+   ],
+   "posesion": [
+    13396,
+    12023
+   ],
+   "jugadores": {
+    "bnji": {
+     "toques": 65,
+     "pases": 15,
+     "perdidas": 25,
+     "recuperadas": 23,
+     "goles": 0,
+     "asist": 1,
+     "cuadros": 28528,
+     "xsum": -6189655.048443893
+    },
+    "alexitiko": {
+     "toques": 32,
+     "pases": 11,
+     "perdidas": 14,
+     "recuperadas": 12,
+     "goles": 1,
+     "asist": 1,
+     "cuadros": 28528,
+     "xsum": -1908517.9988352675
+    },
+    "nakamura 9": {
+     "toques": 42,
+     "pases": 11,
+     "perdidas": 18,
+     "recuperadas": 18,
+     "goles": 1,
+     "asist": 1,
+     "cuadros": 28528,
+     "xsum": 3224418.9888856476
+    },
+    "aryr": {
+     "toques": 33,
+     "pases": 10,
+     "perdidas": 12,
+     "recuperadas": 11,
+     "goles": 1,
+     "asist": 0,
+     "cuadros": 28528,
+     "xsum": -919004.3843441348
+    },
+    "fepi": {
+     "toques": 55,
+     "pases": 17,
+     "perdidas": 7,
+     "recuperadas": 14,
+     "goles": 0,
+     "asist": 0,
+     "cuadros": 28528,
+     "xsum": -10164976.114683745
+    }
+   }
+  },
+  "d69cb10bb461fde214f8bb6218a7f26895bf4b55": {
+   "archivo": "HBReplay-2026-12-21-22h21m.hbr2",
+   "marcador": [
+    1,
+    0
+   ],
+   "posesion": [
+    14785,
+    10433
+   ],
+   "jugadores": {
+    "bnji": {
+     "toques": 61,
+     "pases": 17,
+     "perdidas": 34,
+     "recuperadas": 40,
+     "goles": 0,
+     "asist": 1,
+     "cuadros": 25481,
+     "xsum": -605238.727089491
+    },
+    "alexitiko": {
+     "toques": 75,
+     "pases": 15,
+     "perdidas": 33,
+     "recuperadas": 32,
+     "goles": 0,
+     "asist": 0,
+     "cuadros": 25481,
+     "xsum": 3163317.3573867525
+    },
+    "nakamura 9": {
+     "toques": 45,
+     "pases": 9,
+     "perdidas": 27,
+     "recuperadas": 19,
+     "goles": 0,
+     "asist": 0,
+     "cuadros": 25481,
+     "xsum": 6777365.9225074155
+    },
+    "aryr": {
+     "toques": 22,
+     "pases": 10,
+     "perdidas": 6,
+     "recuperadas": 4,
+     "goles": 0,
+     "asist": 0,
+     "cuadros": 25481,
+     "xsum": 2376926.3599576973
+    },
+    "fepi": {
+     "toques": 43,
+     "pases": 14,
+     "perdidas": 5,
+     "recuperadas": 10,
+     "goles": 1,
+     "asist": 0,
+     "cuadros": 25481,
+     "xsum": -4712536.987202006
+    }
+   }
+  }
+ }
+}

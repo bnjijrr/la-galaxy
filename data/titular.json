@@ -1,116 +1,98 @@
 {
   "x5": [
-    "xzen",
     "bnji",
-    "fepi",
-    "17.5",
-    "gotvyy"
+    "aryr",
+    "gotvyy",
+    "xzen",
+    "fepi"
   ],
   "x7": [
-    "xzen",
     "bnji",
-    "fepi",
-    "17.5",
+    "aryr",
     "gotvyy",
-    "la: xzen",
-    "17.5 x1 - gvtayy x1 - mss x1 - xzen x1"
+    "xzen",
+    "17.5",
+    "alexitiko",
+    "fepi"
   ],
   "motivos": {
     "bnji": {
       "rol": "Capitán / DT · MCO / LAT",
-      "razon": "Referente del XI (1 G, 3 A, 2 MVP en 2 PJ).",
-      "forma": 99,
-      "dorsal": "2"
-    },
-    "fepi": {
-      "rol": "GK / Polivalente",
-      "razon": "Motor creativo y salida limpia (3 A, 1 G en 1 PJ).",
-      "forma": 85,
-      "dorsal": "3"
-    },
-    "17.5": {
-      "rol": "Capitán · EXT",
-      "razon": "Peso en el marcador (3 G, 0 A en 1 PJ).",
-      "forma": 85,
-      "dorsal": "4"
-    },
-    "gotvyy": {
-      "rol": "LAT / EXT",
-      "razon": "Motor creativo y salida limpia (2 A, 1 G en 1 PJ).",
-      "forma": 83,
-      "dorsal": "5"
-    },
-    "toni": {
-      "rol": "Subcapitán · DEF",
-      "razon": "Convocado para sumar minutos y rotar en el plantel.",
-      "forma": 72,
-      "dorsal": "10"
-    },
-    "pope": {
-      "rol": "Plantel · Rotación",
-      "razon": "Convocado para sumar minutos y rotar en el plantel.",
-      "forma": 72,
-      "dorsal": "11"
-    },
-    "gordo": {
-      "rol": "Plantel · Rotación",
-      "razon": "Convocado para sumar minutos y rotar en el plantel.",
-      "forma": 72,
-      "dorsal": "12"
-    },
-    "benja": {
-      "rol": "Subcapitán · GK",
-      "razon": "Convocado para sumar minutos y rotar en el plantel.",
-      "forma": 72,
-      "dorsal": "13"
-    },
-    "ary r": {
-      "rol": "Plantel · Rotación",
-      "razon": "Convocado para sumar minutos y rotar en el plantel.",
-      "forma": 72,
-      "dorsal": "14"
-    },
-    "alexitiko": {
-      "rol": "Plantel · Rotación",
-      "razon": "Convocado para sumar minutos y rotar en el plantel.",
-      "forma": 72,
-      "dorsal": "15"
-    },
-    "xzen": {
-      "rol": "EXT / LAT",
-      "razon": "Referente del XI (7 G, 1 A, 0 MVP en 2 PJ).",
+      "razon": "Nota 10.0 · participa en el 67% de los goles (6 G, 2 A, 2 MVP en 3 PJ). En las recs: influencia 121, 38% de pases buenos.",
       "forma": 99,
       "dorsal": "1"
     },
-    "la: xzen": {
-      "rol": "Plantel · Rotación",
-      "razon": "Cumplimiento táctico (1 PG en 1 PJ).",
-      "forma": 81,
+    "fepi": {
+      "rol": "GK / Polivalente",
+      "razon": "Nota 6.8 · participa en el 33% de los goles (1 G, 3 A, 0 MVP en 3 PJ). En las recs: influencia 105, 67% de pases buenos.",
+      "forma": 68,
+      "dorsal": "2"
+    },
+    "aryr": {
+      "rol": "DEF / LAT",
+      "razon": "Nota 5.1 · participa en el 50% de los goles (0 G, 2 A, 0 MVP en 4 PJ). En las recs: influencia 76, 43% de pases buenos.",
+      "forma": 51,
+      "dorsal": "3"
+    },
+    "gotvyy": {
+      "rol": "LAT / EXT",
+      "razon": "Nota 10.0 · participa en el 56% de los goles (2 G, 3 A, 1 MVP en 2 PJ). En las recs: influencia 136, 44% de pases buenos.",
+      "forma": 99,
+      "dorsal": "4"
+    },
+    "xzen": {
+      "rol": "EXT / LAT",
+      "razon": "Nota 9.5 · participa en el 62% de los goles (4 G, 1 A, 1 MVP en 2 PJ).",
+      "forma": 95,
+      "dorsal": "5"
+    },
+    "17.5": {
+      "rol": "Capitán · EXT",
+      "razon": "Nota 8.9 · participa en el 56% de los goles (4 G, 1 A, 1 MVP en 2 PJ). En las recs: influencia 85, 42% de pases buenos.",
+      "forma": 89,
       "dorsal": "6"
     },
-    "4 - 1 :iacc:": {
+    "alexitiko": {
       "rol": "Plantel · Rotación",
-      "razon": "Motor creativo y salida limpia (1 A, 0 G en 1 PJ).",
-      "forma": 78,
-      "dorsal": "9"
-    },
-    "juanfer": {
-      "rol": "Plantel · Rotación",
-      "razon": "Convocado para sumar minutos y rotar en el plantel. A corregir: 1 AG.",
-      "forma": 68,
-      "dorsal": "16"
-    },
-    "17.5 x1 - gvtayy x1 - mss x1 - xzen x1": {
-      "rol": "Plantel · Rotación",
-      "razon": "Peso en el marcador (1 G, 0 A en 1 PJ).",
-      "forma": 79,
+      "razon": "Nota 5.2 · participa en el 0% de los goles (0 G, 0 A, 0 MVP en 2 PJ). En las recs: influencia 109, 36% de pases buenos.",
+      "forma": 52,
       "dorsal": "7"
     },
-    "la galaxy 4 - 1 the escuadra :theescuadra:": {
+    "nakamura 9": {
       "rol": "Plantel · Rotación",
-      "razon": "Motor creativo y salida limpia (1 A, 0 G en 1 PJ).",
-      "forma": 78,
+      "razon": "Nota 4.8 · participa en el 0% de los goles (0 G, 0 A, 0 MVP en 2 PJ). En las recs: influencia 92, 31% de pases buenos.",
+      "forma": 48,
       "dorsal": "8"
+    },
+    "mss": {
+      "rol": "Plantel · Rotación",
+      "razon": "Nota 8.0 · participa en el 50% de los goles (1 G, 1 A, 0 MVP en 1 PJ).",
+      "forma": 80,
+      "dorsal": "9"
+    },
+    "nakamura": {
+      "rol": "EXT",
+      "razon": "Nota 6.0 · participa en el 25% de los goles (0 G, 1 A, 0 MVP en 1 PJ). En las recs: influencia 98, 37% de pases buenos.",
+      "forma": 60,
+      "dorsal": "10"
+    },
+    "mvxi": {
+      "rol": "Plantel · Rotación",
+      "razon": "Nota 5.5 · participa en el 0% de los goles (0 G, 0 A, 0 MVP en 1 PJ).",
+      "forma": 55,
+      "dorsal": "11"
+    },
+    "benja": {
+      "rol": "Subcapitán · GK",
+      "razon": "Nota 5.5 · participa en el 0% de los goles (0 G, 0 A, 0 MVP en 1 PJ).",
+      "forma": 55,
+      "dorsal": "12"
+    },
+    "toni": {
+      "rol": "Subcapitán · DEF",
+      "razon": "Nota 5.0 · participa en el 0% de los goles (0 G, 0 A, 0 MVP en 1 PJ). En las recs: influencia 75, 46% de pases buenos.",
+      "forma": 50,
+      "dorsal": "13"
     }
   }
 }
