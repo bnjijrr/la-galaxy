@@ -1,82 +1,22 @@
 {
-  "bnji": {
-    "pj": 2,
-    "pg": 1,
-    "goles": 1,
-    "asist": 3,
-    "mvp": 2,
-    "ag": 0
-  },
-  "fepi": {
-    "pj": 1,
-    "pg": 1,
-    "goles": 1,
-    "asist": 3,
-    "mvp": 0,
-    "ag": 0
-  },
-  "gotvyy": {
-    "pj": 1,
-    "pg": 0,
-    "goles": 1,
-    "asist": 2,
-    "mvp": 0,
-    "ag": 0
-  },
-  "17.5": {
-    "pj": 1,
-    "pg": 0,
-    "goles": 3,
-    "asist": 0,
-    "mvp": 0,
-    "ag": 0
-  },
-  "toni": {
-    "pj": 0,
-    "pg": 0,
-    "goles": 0,
-    "asist": 0,
-    "mvp": 0,
-    "ag": 0
-  },
-  "benja": {
-    "pj": 0,
-    "pg": 0,
-    "goles": 0,
-    "asist": 0,
-    "mvp": 0,
-    "ag": 0
-  },
-  "ary r": {
-    "pj": 0,
-    "pg": 0,
-    "goles": 0,
-    "asist": 0,
-    "mvp": 0,
-    "ag": 0
-  },
-  "alexitiko": {
-    "pj": 0,
-    "pg": 0,
-    "goles": 0,
-    "asist": 0,
-    "mvp": 0,
-    "ag": 0
-  },
-  "gordo": {
-    "pj": 0,
-    "pg": 0,
-    "goles": 0,
-    "asist": 0,
-    "mvp": 0,
-    "ag": 0
-  },
-  "pope": {
-    "pj": 0,
-    "pg": 0,
-    "goles": 0,
-    "asist": 0,
-    "mvp": 0,
-    "ag": 0
-  }
+    "17.5":  {
+                 "pj":  1,
+                 "goles":  1,
+                 "asist":  1
+             },
+    "gvtayy":  {
+                   "pj":  1,
+                   "goles":  1,
+                   "asist":  1
+               },
+    "mss":  {
+                "pj":  1,
+                "goles":  1,
+                "asist":  1
+            },
+    "xzen":  {
+                 "pj":  1,
+                 "goles":  1,
+                 "asist":  1
+             }
 }
