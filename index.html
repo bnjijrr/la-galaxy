@@ -286,9 +286,9 @@
         <div class="flex items-end justify-between border-b border-white/10 pb-3">
           <div>
             <h2 class="font-serifEdit italic font-bold text-3xl text-white">Flyers <span class="text-la-gold">Oficiales</span></h2>
-            <p class="text-xs text-slate-300">Réplicas de alta fidelidad listas para vincular con tus JPG reales.</p>
+            <p class="text-xs text-slate-300">Los flyers más recientes de LA Galaxy.</p>
           </div>
-          <button onclick="navigateTo('flyers')" class="text-xs sm:text-sm font-bold text-la-gold hover:underline">Ver los 9 flyers →</button>
+          <button onclick="navigateTo('flyers')" class="text-xs sm:text-sm font-bold text-la-gold hover:underline">Ver todos los flyers →</button>
         </div>
         <div id="home-flyers-preview" class="grid grid-cols-2 lg:grid-cols-4 gap-4"></div>
       </div>
@@ -1570,6 +1570,12 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
           <div class="text-xs font-bold text-white px-1 truncate">${f.titulo}</div>
         </div>`).join("");
       document.getElementById("flyers-grid").insertAdjacentHTML("afterbegin", html);
+      if (extras.length) {
+        document.getElementById("home-flyers-preview").innerHTML = extras.slice(0, 4).map(f => `
+          <a href="${f.url}" target="_blank" rel="noopener">
+            <img src="${f.url}" alt="${f.titulo}" class="w-full aspect-[4/5] object-cover rounded-2xl border border-white/10">
+          </a>`).join("");
+      }
     };
     fetch("https://api.github.com/repos/bnjijrr/la-galaxy/contents/flyers")
       .then(r => r.ok ? r.json() : [])
@@ -1600,6 +1606,41 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
 </style>
 <script>
   // Convierte cada mensaje de Discord en una tarjeta ordenada
+  function lgCronicas(items) {
+    const e = t => String(t || "").replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
+    const igual = t => String(t).toLowerCase().replace(/[^a-z0-9]/g, "");
+    const fechaLarga = f => f ? new Date(f).toLocaleDateString("es-CL", { day: "numeric", month: "short", year: "numeric", timeZone: "America/Santiago" }) : "";
+    for (let i = NEWS.length - 1; i >= 0; i--) if (NEWS[i].auto) NEWS.splice(i, 1);
+    const nuevas = [];
+    for (const c of [...items].sort((a, b) => String(b.fecha).localeCompare(String(a.fecha)))) {
+      if (c.tipo === "resultado") {
+        const marca = c.ga + "-" + c.gb, rival = e(c.rival);
+        // no repetir un partido que ya tiene crónica escrita a mano
+        if (NEWS.some(n => n.title.includes(marca) && igual(n.title).includes(igual(c.rival)))) continue;
+        const estado = c.ga > c.gb ? "¡Victoria" : c.ga < c.gb ? "Derrota" : "Empate";
+        const title = `${estado}${c.ga > c.gb ? "!" : ""} LA Galaxy ${marca} ante ${rival}`;
+        const frases = [`LA Galaxy ${c.ga > c.gb ? "venció" : c.ga < c.gb ? "cayó" : "empató"} ${marca} ${c.ga === c.gb ? "con" : "ante"} ${rival}.`];
+        if (c.goles) frases.push(`Los goles fueron de ${e(c.goles)}.`);
+        if (c.asist) frases.push(`Asistencias: ${e(c.asist)}.`);
+        if (c.mvp) frases.push(`La figura del partido fue ${e(c.mvp)}.`);
+        if (c.replay) frases.push(`<a class="text-la-gold underline" href="${e(c.replay)}" target="_blank" rel="noopener">Ver replay</a>`);
+        nuevas.push({ badge: "⚽ Resultado", title, date: fechaLarga(c.fecha),
+          summary: [c.mvp && "MVP: " + e(c.mvp), c.goles && "Goles: " + e(c.goles)].filter(Boolean).join(" · "),
+          body: frases.join(" ") });
+      } else if (c.tipo === "partido") {
+        if (items.some(x => x.tipo === "resultado" && igual(x.rival) === igual(c.rival) && x.fecha > c.fecha)) continue;
+        const datos = [c.dia && "el " + c.dia, c.hora && "a las " + c.hora + " (Chile)", c.estadio && "en " + c.estadio].filter(Boolean).join(" ");
+        nuevas.push({ badge: "🔥 Partido", title: `Partido oficial: LA Galaxy vs ${e(c.rival)}`, date: fechaLarga(c.fecha),
+          summary: e(datos), body: e(`LA Galaxy enfrenta a ${c.rival} ${datos}.`) });
+      }
+    }
+    NEWS.unshift(...nuevas.map((n, i) => ({ ...n, id: 1000 + i, cat: "Partidos", auto: true })));
+    renderNews();
+    document.querySelectorAll("button[onclick=\"navigateTo('noticias')\"]").forEach(b => {
+      if (b.textContent.includes("Ver las")) b.textContent = `Ver las ${NEWS.length} noticias →`;
+    });
+  }
+
   function lgTarjetas(lista) {
     const chicas = { "ꜰ": "f", "ᴇ": "e", "ᴘ": "p", "ɪ": "i" };
     const esc = t => String(t).replace(/[&<>"']/g, c => "&#" + c.charCodeAt(0) + ";");
@@ -1678,6 +1719,7 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
       for (const k in c) if (!ya[k]) ya[k] = c[k];  // junta la información repetida
     }
 
+    lgCronicas([...vistas.values()]);
     const fila = (icono, nombre, valor) => valor ? `<div class="lgn-fila">${icono} <b>${nombre}:</b> ${esc(valor)}</div>` : "";
     return [...vistas.values()].slice(0, 12).map(c => {
       const cuando = c.fecha ? new Date(c.fecha).toLocaleDateString("es-CL", { day: "numeric", month: "short", timeZone: "America/Santiago" }) : "";
