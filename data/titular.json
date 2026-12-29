@@ -13,7 +13,7 @@
     "17.5",
     "gotvyy",
     "la: xzen",
-    "4 - 1 :iacc:"
+    "17.5 x1 - gvtayy x1 - mss x1 - xzen x1"
   ],
   "motivos": {
     "bnji": {
@@ -44,37 +44,37 @@
       "rol": "Subcapitán · DEF",
       "razon": "Convocado para sumar minutos y rotar en el plantel.",
       "forma": 72,
-      "dorsal": "8"
+      "dorsal": "10"
     },
     "pope": {
       "rol": "Plantel · Rotación",
       "razon": "Convocado para sumar minutos y rotar en el plantel.",
       "forma": 72,
-      "dorsal": "9"
+      "dorsal": "11"
     },
     "gordo": {
       "rol": "Plantel · Rotación",
       "razon": "Convocado para sumar minutos y rotar en el plantel.",
       "forma": 72,
-      "dorsal": "10"
+      "dorsal": "12"
     },
     "benja": {
       "rol": "Subcapitán · GK",
       "razon": "Convocado para sumar minutos y rotar en el plantel.",
       "forma": 72,
-      "dorsal": "11"
+      "dorsal": "13"
     },
     "ary r": {
       "rol": "Plantel · Rotación",
       "razon": "Convocado para sumar minutos y rotar en el plantel.",
       "forma": 72,
-      "dorsal": "12"
+      "dorsal": "14"
     },
     "alexitiko": {
       "rol": "Plantel · Rotación",
       "razon": "Convocado para sumar minutos y rotar en el plantel.",
       "forma": 72,
-      "dorsal": "13"
+      "dorsal": "15"
     },
     "xzen": {
       "rol": "EXT / LAT",
@@ -92,13 +92,25 @@
       "rol": "Plantel · Rotación",
       "razon": "Motor creativo y salida limpia (1 A, 0 G en 1 PJ).",
       "forma": 78,
-      "dorsal": "7"
+      "dorsal": "9"
     },
     "juanfer": {
       "rol": "Plantel · Rotación",
       "razon": "Convocado para sumar minutos y rotar en el plantel. A corregir: 1 AG.",
       "forma": 68,
-      "dorsal": "14"
+      "dorsal": "16"
+    },
+    "17.5 x1 - gvtayy x1 - mss x1 - xzen x1": {
+      "rol": "Plantel · Rotación",
+      "razon": "Peso en el marcador (1 G, 0 A en 1 PJ).",
+      "forma": 79,
+      "dorsal": "7"
+    },
+    "la galaxy 4 - 1 the escuadra :theescuadra:": {
+      "rol": "Plantel · Rotación",
+      "razon": "Motor creativo y salida limpia (1 A, 0 G en 1 PJ).",
+      "forma": 78,
+      "dorsal": "8"
     }
   }
 }
