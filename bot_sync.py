@@ -226,15 +226,52 @@ def recalcular_stats():
             stats[nombre]["pg"] += int(inf["gf"] > inf["gc"])
             goles_equipo[nombre] = goles_equipo.get(nombre, 0) + inf["gf"]
 
+    cancha = leer_rendimiento()
+    for nombre, r in cancha.items():  # los que solo aparecen en las recs también cuentan
+        s = stats.setdefault(nombre, {"pj": 0, "pg": 0, "goles": 0, "asist": 0,
+                                      "vallas": 0, "mvp": 0, "destacados": 0, "ag": 0})
+        s["pj"] = max(s["pj"], r["recs"])
+        s.update(r)
+
     for nombre, s in stats.items():
         total = goles_equipo.get(nombre, 0)
         s["participacion"] = min(100, round(100 * (s["goles"] + s["asist"]) / total)) if total else 0
         puntos = (s["goles"] * 3 + s["asist"] * 2 + s["mvp"] * 3
                   + s["destacados"] + s["vallas"])
-        s["nota"] = min(10.0, round(5 + 0.5 * puntos / s["pj"], 1))
+        # influencia 100 = toca el balón lo normal del equipo; suma o resta hasta 1 punto
+        extra = max(-1.0, min(1.0, (s.get("influencia", 100) - 100) / 50))
+        s["nota"] = max(1.0, min(10.0, round(5 + 0.5 * puntos / s["pj"] + extra, 1)))
     save_json(os.path.join(DATA_DIR, "stats.json"), stats)
     calcular_titular(stats)
     return stats
+
+
+def leer_rendimiento():
+    """Resume data/rendimiento.json (lo escribe el bot al analizar las recs)."""
+    data = load_json(os.path.join(DATA_DIR, "rendimiento.json"), {"partidos": {}})
+    suma = {}
+    for partido in data.get("partidos", {}).values():
+        jugadores = partido.get("jugadores", {})
+        cuadros = sum(j["cuadros"] for j in jugadores.values())
+        toques = sum(j["toques"] for j in jugadores.values())
+        if not cuadros or not toques:
+            continue
+        # el que en promedio juega más atrás fue el arquero
+        arquero = min(jugadores, key=lambda n: jugadores[n]["xsum"] / jugadores[n]["cuadros"])
+        for nombre, j in jugadores.items():
+            s = suma.setdefault(nombre, {"recs": 0, "cuadros": 0, "peso": 0.0, "toques": 0,
+                                         "pases": 0, "perdidas": 0, "recuperadas": 0, "arquero": 0})
+            s["recs"] += 1
+            s["arquero"] += int(nombre == arquero and len(jugadores) >= 3)
+            s["cuadros"] += j["cuadros"]
+            s["peso"] += j["toques"] / (toques / cuadros)
+            for campo in ("toques", "pases", "perdidas", "recuperadas"):
+                s[campo] += j[campo]
+    for s in suma.values():
+        s["influencia"] = round(100 * s.pop("peso") / s.pop("cuadros"))
+        entregas = s["pases"] + s["perdidas"]
+        s["precision"] = round(100 * s["pases"] / entregas) if entregas else 0
+    return suma
 
 
 def calcular_titular(stats):
@@ -243,8 +280,11 @@ def calcular_titular(stats):
         return (s["nota"] * min(s["pj"], 5), s["goles"] + s["asist"])
 
     orden = sorted(stats, key=peso, reverse=True)
-    arqueros = sorted((j for j in orden if stats[j]["vallas"]),
-                      key=lambda j: (stats[j]["vallas"], peso(j)), reverse=True)
+    def de_arquero(j):
+        return stats[j]["vallas"] + stats[j].get("arquero", 0)
+
+    arqueros = sorted((j for j in orden if de_arquero(j)),
+                      key=lambda j: (de_arquero(j), peso(j)), reverse=True)
     arquero = arqueros[0] if arqueros else None
     campo = [j for j in orden if j != arquero]
     data = {f"x{n}": campo[:n - 1] + [arquero] if arquero else campo[:n] for n in (5, 7)}
@@ -253,7 +293,9 @@ def calcular_titular(stats):
             "rol": ROLES_BASE.get(j, "Plantel · Rotación"),
             "razon": (f"Nota {stats[j]['nota']} · participa en el {stats[j]['participacion']}% "
                       f"de los goles ({stats[j]['goles']} G, {stats[j]['asist']} A, "
-                      f"{stats[j]['mvp']} MVP en {stats[j]['pj']} PJ)."),
+                      f"{stats[j]['mvp']} MVP en {stats[j]['pj']} PJ)."
+                      + (f" En las recs: influencia {stats[j]['influencia']}, "
+                         f"{stats[j]['precision']}% de pases buenos." if "influencia" in stats[j] else "")),
             "forma": min(99, round(stats[j]["nota"] * 10)),
             "dorsal": str(i),
         }
