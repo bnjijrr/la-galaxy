@@ -1261,49 +1261,80 @@ Descansen y recarguen energías tras una exigente Fecha 1. ¡Volvemos con todo p
       const name = (document.getElementById('kit-name')?.value || "17.5").toUpperCase();
       const num = (document.getElementById('kit-num')?.value || "2").toUpperCase();
       const isHome = kitType === "home";
-      const base = isHome ? "#FFFFFF" : "#001F54";
+      const base = isHome ? "url(#kit-white)" : "url(#kit-navy)";
       const trim = isHome ? "#001F54" : "#FFD200";
       const backColor = isHome ? "#001F54" : "#FFD200";
-      const crestInside = assetCache.logo
-        ? `<image href="${assetCache.logo}" x="166" y="102" width="44" height="48" preserveAspectRatio="xMidYMid meet"/>`
-        : `<g transform="translate(166,102) scale(0.2)">${LA_CREST_SVG.replace(/<svg[^>]*>|<\/svg>/g, '')}</g>`;
+
+      const crestFrontHome = assetCache.logo
+        ? `<image href="${assetCache.logo}" x="172" y="96" width="38" height="42" preserveAspectRatio="xMidYMid meet"/>`
+        : `<g transform="translate(172,96) scale(0.175)">${LA_CREST_SVG.replace(/<svg[^>]*>|<\/svg>/g, '')}</g>`;
+
+      const crestFrontAway = assetCache.logo
+        ? `<image href="${assetCache.logo}" x="116" y="114" width="68" height="76" preserveAspectRatio="xMidYMid meet"/>`
+        : `<g transform="translate(116,114) scale(0.31)">${LA_CREST_SVG.replace(/<svg[^>]*>|<\/svg>/g, '')}</g>`;
 
       document.getElementById('kit-stage').innerHTML = `
         <svg viewBox="0 0 300 320" class="w-full h-auto" xmlns="http://www.w3.org/2000/svg">
-          <path d="M85 45 L115 28 C135 45 165 45 185 28 L215 45 L285 95 L258 145 L220 120 L225 295 L75 295 L80 120 L42 145 L15 95 Z" fill="${base}" stroke="#64748B" stroke-width="2"/>
-          <path d="M115 28 C135 55 165 55 185 28" fill="none" stroke="${trim}" stroke-width="7"/>
-          ${kitSide === 'front' ? (isHome ? `
-            <path d="M60 258 L195 72 L232 72 L98 278 Z" fill="#001F54"/>
-            <path d="M52 248 L187 72 L194 72 L59 258 Z" fill="#FFD200"/>
-            <path d="M98 278 L232 72 L239 72 L105 288 Z" fill="#FFD200"/>
-            <text x="150" y="196" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="800" font-size="19" fill="#001F54" opacity="0.9">HERBALIFE</text>
-            <text x="188" y="96" text-anchor="middle" font-size="8" fill="#FFD200">★★★★★</text>
-            ${crestInside}
-          ` : `
-            <text x="150" y="106" text-anchor="middle" font-size="11" fill="#FFD200">★ ★ ★ ★ ★</text>
-            <g transform="translate(115,112) scale(0.32)">${LA_CREST_SVG.replace(/<svg[^>]*>|<\/svg>/g, '')}</g>
-          `) : `
-            <text x="150" y="122" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="800" font-size="20" fill="${backColor}">${escapeHtml(name)}</text>
-            <text x="150" y="218" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="900" font-size="82" fill="${backColor}">${escapeHtml(num)}</text>
-          `}
+          <defs>
+            <linearGradient id="kit-white" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#FFFFFF"/>
+              <stop offset="65%" stop-color="#F1F5F9"/>
+              <stop offset="100%" stop-color="#CBD5E1"/>
+            </linearGradient>
+            <linearGradient id="kit-navy" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#0A4F8B"/>
+              <stop offset="55%" stop-color="#001F54"/>
+              <stop offset="100%" stop-color="#040E21"/>
+            </linearGradient>
+            <clipPath id="jersey-clip">
+              <path d="M85 45 L115 28 C135 45 165 45 185 28 L215 45 L285 95 L258 145 L220 120 L225 295 L75 295 L80 120 L42 145 L15 95 Z"/>
+            </clipPath>
+          </defs>
+
+          <!-- Silueta principal -->
+          <path d="M85 45 L115 28 C135 45 165 45 185 28 L215 45 L285 95 L258 145 L220 120 L225 295 L75 295 L80 120 L42 145 L15 95 Z" fill="${base}" stroke="#475569" stroke-width="2" stroke-linejoin="round"/>
+
+          <!-- Capas internas recortadas a la forma de la camiseta -->
+          <g clip-path="url(#jersey-clip)">
+            ${kitSide === 'front' ? (isHome ? `
+              <!-- Banda diagonal clásica recortada limpio -->
+              <polygon points="56,285 202,42 238,42 92,285" fill="#001F54"/>
+              <polygon points="48,285 194,42 202,42 56,285" fill="#FFD200"/>
+              <polygon points="92,285 238,42 246,42 100,285" fill="#FFD200"/>
+
+              <!-- Puños y borde inferior -->
+              <path d="M15 95 L42 145" stroke="${trim}" stroke-width="10"/>
+              <path d="M285 95 L258 145" stroke="${trim}" stroke-width="10"/>
+              <rect x="70" y="287" width="160" height="8" fill="${trim}"/>
+
+              <!-- Patrocinador con fondo/contorno para lectura perfecta -->
+              <text x="150" y="192" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="900" font-size="17" fill="#FFFFFF" stroke="#001F54" stroke-width="5" paint-order="stroke" letter-spacing="1.2">HERBALIFE</text>
+
+              <!-- Estrellas y escudo en el pecho izquierdo -->
+              <text x="191" y="91" text-anchor="middle" font-size="7.5" fill="#FFD200" letter-spacing="1">★★★★★</text>
+              ${crestFrontHome}
+            ` : `
+              <!-- Diseño Visita / Tercera -->
+              <path d="M15 95 L42 145" stroke="${trim}" stroke-width="10"/>
+              <path d="M285 95 L258 145" stroke="${trim}" stroke-width="10"/>
+              <rect x="70" y="287" width="160" height="8" fill="${trim}"/>
+              <text x="150" y="104" text-anchor="middle" font-size="10" fill="#FFD200" letter-spacing="2">★ ★ ★ ★ ★</text>
+              ${crestFrontAway}
+              <text x="150" y="220" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="900" font-size="15" fill="#FFD200" letter-spacing="1.5">HERBALIFE</text>
+            `) : `
+              <!-- Espalda -->
+              <path d="M15 95 L42 145" stroke="${trim}" stroke-width="10"/>
+              <path d="M285 95 L258 145" stroke="${trim}" stroke-width="10"/>
+              <rect x="70" y="287" width="160" height="8" fill="${trim}"/>
+              <text x="150" y="114" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="900" font-size="20" fill="${backColor}" letter-spacing="1">${escapeHtml(name)}</text>
+              <text x="150" y="216" text-anchor="middle" font-family="'Montserrat',sans-serif" font-weight="900" font-size="88" fill="${backColor}">${escapeHtml(num)}</text>
+            `}
+          </g>
+
+          <!-- Cuello -->
+          <path d="M115 28 C135 55 165 55 185 28" fill="none" stroke="${trim}" stroke-width="7" stroke-linecap="round"/>
         </svg>
       `;
-    }
-
-    function openReportModal(type) {
-      const html = type === 'ach'
-        ? `<span class="px-2 py-0.5 bg-la-gold text-la-deep rounded text-xs font-bold">ACH #REBIRTH</span>
-           <h3 class="font-display font-bold text-2xl text-white">LA Galaxy 5 - 2 Los Peligrosos FC</h3>
-           <p class="text-sm text-slate-200"><strong>Goles LA:</strong> x3 17.5, x1 gotvyy • <strong>Asistencias:</strong> x2 gotvyy, x1 Fepi, x1 bnjijrr • <strong>Valla:</strong> Fepi (06:31)</p>
-           <p class="text-sm text-slate-300"><strong>Rival:</strong> x2 criemejota, x2 lleray, Prada (06:59)</p>
-           <div class="p-3 bg-la-deep rounded-xl font-mono text-xs text-la-gold">HBReplay-2026-12-23-23h26m.hbr2 (88.91 KB)</div>`
-        : `<span class="px-2 py-0.5 bg-amber-400 text-la-deep rounded text-xs font-bold">2K America Cup • AHPL T8</span>
-           <h3 class="font-display font-bold text-2xl text-white">LA Galaxy 4 - 1 Instituto (4-4 cancha)</h3>
-           <p class="text-sm text-slate-200"><strong>Goles LA:</strong> x3 xzen, x1 Juanfer (AG) • <strong>Asistencias:</strong> x2 AryR, x1 nakamura • <strong>Valla:</strong> Benja Villa (3:22)</p>
-           <p class="text-xs bg-amber-500/15 border border-amber-400/40 p-3 rounded-xl text-amber-100"><strong>Incidente jotaerre':</strong> Jugador de Dark Empires sin cancelar/firmar → descuento de sus 3 participaciones en gol.</p>
-           <div class="p-3 bg-la-deep rounded-xl font-mono text-xs text-la-gold">HBReplay-2026-12-23-22h58m.hbr2 (113.09 KB)</div>`;
-      document.getElementById('report-modal-body').innerHTML = html;
-      showModal('report-modal');
     }
 
     function updateHoyJuega() {
