@@ -4,16 +4,16 @@
     "tipo": "aviso",
     "canal": "📅｜fixtures",
     "fecha": "2026-12-29T05:21:06.632000+00:00",
-    "texto": "**¡HOY JUEGA LA!**  \n||-# asistan todos porfavor me demore mucho haciendo esta guea||",
-    "imagen": "flyers/2026-12-29_0221_HOY_JUEGA_LA_everyone.png"
+    "texto": "**¡HOY JUEGA LA!**\n||-# asistan todos porfavor me demore mucho haciendo esta guea||",
+    "imagen": "flyers/2026-12-29%200221%20HOY%20JUEGA%20LA%20everyone.png"
   },
   {
     "id": "1587216971525652723",
     "tipo": "aviso",
     "canal": "📅｜fixtures",
     "fecha": "2026-12-28T21:13:35.077000+00:00",
-    "texto": "**PROXIMO PARTIDO**  \n-#  Liga ACH",
-    "imagen": "flyers/2026-12-28_1813_PROXIMO_PARTIDO_everyone.png"
+    "texto": "**PROXIMO PARTIDO**\n-# Liga ACH",
+    "imagen": "flyers/2026-12-28%201813%20PROXIMO%20PARTIDO%20everyone.png"
   },
   {
     "id": "1587348447592448065",
@@ -65,21 +65,7 @@
   {
     "tipo": "aviso",
     "canal": "⏰｜horarios",
-    "fecha": "2026-12-25T21:10:36.270587+00:00",
-    "texto": "**🔥 OFI — JUEGA LA GALAXY [LA]**\n:x5ic: :logopl: **LA Galaxy [LA]** vs. **The Escuadra** :CATE:\n📅 **Fecha:** Lunes 28/12\n🕘 **Hora:** 21:30 hrs (Chile)\n🏟️ **Estadio:** Dignity Health Sports Park\nConfirmen asistencia reaccionando con ✅",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "⏰｜horarios",
     "fecha": "2026-12-25T21:00:40.884471+00:00",
-    "texto": "🟠 #2K 🔼 AMERICA CUP | AHPL | [T8] ⚪ #🚨┆fixture-1ra",
-    "imagen": null
-  },
-  {
-    "tipo": "aviso",
-    "canal": "⏰｜horarios",
-    "fecha": "2026-12-25T21:00:40.867210+00:00",
     "texto": "🟠 #2K 🔼 AMERICA CUP | AHPL | [T8] ⚪ #🚨┆fixture-1ra",
     "imagen": null
   },
@@ -90,24 +76,6 @@
     "marcador": "3 - 2",
     "incidente": "",
     "texto": "Partido: LA Galaxy [LA] 3 - 2 Colo-Colo\nG: x2 bnji, x1 fepi\nA: x1 fepi, x1 bnji\nFIGURA: bnji\nINCIDENTE:",
-    "imagen": null
-  },
-  {
-    "tipo": "ofi",
-    "canal": "🗂│registro-de-oficiales",
-    "fecha": "2026-12-25T01:29:16.374585+00:00",
-    "marcador": "",
-    "incidente": "",
-    "texto": "",
-    "imagen": null
-  },
-  {
-    "tipo": "ofi",
-    "canal": "🗂│registro-de-oficiales",
-    "fecha": "2026-12-25T01:29:08.637013+00:00",
-    "marcador": "",
-    "incidente": "",
-    "texto": "",
     "imagen": null
   },
   {
