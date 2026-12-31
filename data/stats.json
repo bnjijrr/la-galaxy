@@ -135,23 +135,11 @@
     "participacion": 50,
     "nota": 5.1
   },
-  "benja": {
-    "pj": 1,
-    "pg": 1,
-    "goles": 0,
-    "asist": 0,
-    "vallas": 1,
-    "mvp": 0,
-    "destacados": 0,
-    "ag": 0,
-    "participacion": 0,
-    "nota": 5.5
-  },
   "bnji": {
     "pj": 3,
     "pg": 3,
-    "goles": 6,
-    "asist": 2,
+    "goles": 2,
+    "asist": 4,
     "vallas": 0,
     "mvp": 2,
     "destacados": 0,
@@ -159,13 +147,13 @@
     "recs": 3,
     "toques": 162,
     "pases": 44,
-    "perdidas": 73,
+    "perdidas": 28,
     "recuperadas": 78,
     "arquero": 0,
     "influencia": 121,
-    "precision": 38,
+    "precision": 73,
     "participacion": 67,
-    "nota": 10.0
+    "nota": 7.7
   },
   "fepi": {
     "pj": 3,
