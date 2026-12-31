@@ -1,5 +1,21 @@
 [
   {
+    "id": "1587339661439672472",
+    "tipo": "aviso",
+    "canal": "📅｜fixtures",
+    "fecha": "2026-12-29T05:21:06.632000+00:00",
+    "texto": "**¡HOY JUEGA LA!**  \n||-# asistan todos porfavor me demore mucho haciendo esta guea||",
+    "imagen": "flyers/2026-12-29_0221_HOY_JUEGA_LA_everyone.png"
+  },
+  {
+    "id": "1587216971525652723",
+    "tipo": "aviso",
+    "canal": "📅｜fixtures",
+    "fecha": "2026-12-28T21:13:35.077000+00:00",
+    "texto": "**PROXIMO PARTIDO**  \n-#  Liga ACH",
+    "imagen": "flyers/2026-12-28_1813_PROXIMO_PARTIDO_everyone.png"
+  },
+  {
     "id": "1587348447592448065",
     "tipo": "ofi",
     "canal": "🗂│registro-de-oficiales",
